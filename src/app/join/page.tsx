@@ -22,7 +22,7 @@ export default function JoinPage() {
               Here&apos;s how to start your own Index
             </h1>
             <p className="mt-5 max-w-measure text-[17px] leading-relaxed">
-              Join in 30 seconds. Add your name and colour, then test your survey link the same day. Live surveys are open and ready to share with your people.
+              Join in 30 seconds. Add your name and color, then test your survey link the same day. Live surveys are open and ready to share with your people.
             </p>
 
             <h2 className="mt-10 text-[24px] font-bold leading-tight tracking-tight">What happens when you join</h2>
@@ -31,7 +31,7 @@ export default function JoinPage() {
                 {
                   n: "01",
                   h: "Set up your page.",
-                  p: "We email you a sign-in link. Add your logo, colour and welcome message, then try the survey yourself. Test answers are never saved.",
+                  p: "We email you a sign-in link. Add your logo, color and welcome message, then try the survey yourself. Test answers are never saved.",
                 },
                 {
                   n: "02",

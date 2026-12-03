@@ -35,7 +35,7 @@ type Fieldable = {
 };
 
 const AUTHORITY_GLOSS: Record<string, string> = {
-  own_organisation: "your organisation",
+  own_organisation: "your organization",
   network_delegated: "granted survey management",
   administrator: "administrator — this will be logged",
   collab: "Collab — this will be logged",
@@ -114,13 +114,13 @@ export default function SurveyWizard({
       {step === 0 && (
         <div className="mt-5">
           <p className="max-w-measure text-[15.5px] leading-relaxed text-ink-2">
-            Every survey is owned by exactly one organisation, so its responses can be counted
-            once and removed on request. Which organisation is this one for?
+            Every survey is owned by exactly one organization, so its responses can be counted
+            once and removed on request. Which organization is this one for?
           </p>
           {orgs === null && <p className="mt-4 text-[15px] text-muted">Loading…</p>}
           {orgs?.length === 0 && (
             <p className="mt-4 max-w-measure text-[15px] leading-relaxed text-ink-2">
-              There is no organisation you may field for yet. A network can field for a member
+              There is no organization you may field for yet. A network can field for a member
               only once that member has granted it, and that consent defaults to off.
             </p>
           )}
@@ -247,13 +247,13 @@ export default function SurveyWizard({
             <Row label="Language" meta={REGISTRY.find((l) => l.code === locale)?.native ?? locale} />
             <Row
               label="Consent"
-              meta={consentDone ? "confirmed" : "not yet confirmed — the links will refuse answers until an organisation admin confirms"}
+              meta={consentDone ? "confirmed" : "not yet confirmed — the links will refuse answers until an organization admin confirms"}
             />
           </Rows>
           {chosen && chosen.authority !== "own_organisation" && (
             <p className="margin-note mt-4 border-l-2 border-vermillion pl-3">
-              You are setting this up on behalf of another organisation. That is allowed and it is
-              recorded — your name, the organisation and the time go into the action log.
+              You are setting this up on behalf of another organization. That is allowed and it is
+              recorded — your name, the organization and the time go into the action log.
             </p>
           )}
         </div>

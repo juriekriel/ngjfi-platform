@@ -189,7 +189,7 @@ function BeatModel() {
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
           Every item in the survey carries exactly one question and one tier. That single tagging
           decision is what lets one short survey be read two completely different ways — by what
-          you are asking about, or by how far it has travelled.
+          you are asking about, or by how far it has traveled.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
           The columns narrow as you move right. That narrowing is the diagnosis: it shows you exactly
@@ -230,7 +230,7 @@ function BeatPhone() {
           on a bad connection.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-          It carries the organisation&apos;s own brand — their logo, their colour, their words. The
+          It carries the organization&apos;s own brand — their logo, their color, their words. The
           Index sits in the footer. To the respondent it is their youth group asking, because it is.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
@@ -239,7 +239,7 @@ function BeatPhone() {
         <p className="margin-note mt-5 border-l-2 border-rule pl-3">
           Respondents are anonymous — no name, no email, no location beyond a country, age as a band.
           We report only on those who have completed the Jesus Following Index. Consent — including parental consent —
-          is handled by the organisation, locally, before anyone reaches this screen.
+          is handled by the organization, locally, before anyone reaches this screen.
         </p>
       </div>
       <div>
@@ -458,7 +458,7 @@ function BeatOrg() {
             <Plate label="Where it's coming from" figure="vi">
               <WorldHeatMap countries={ORG_MAP_SAMPLE} tier="multiplication" />
               <p className="margin-note mt-2">
-                An organisation&apos;s own respondents, by country — never compared to the Collab at
+                An organization&apos;s own respondents, by country — never compared to the Collab at
                 this scope. That comparison lives on the Matrix above and the global picture, not here.
               </p>
             </Plate>
@@ -466,7 +466,7 @@ function BeatOrg() {
           <div className="mt-7">
             <Plate label="Links active" figure="vii">
               <p className="margin-note">
-                Every organisation gets its own shareable links — one per camp, campus or group — each
+                Every organization gets its own shareable links — one per camp, campus or group — each
                 tracked separately but still rolling into the total above.
               </p>
               <div className="mt-3 space-y-2">
@@ -488,7 +488,7 @@ function BeatOrg() {
               </div>
             </Plate>
           </div>
-          <IntegrityNote extra="Sample data — synthetic, labelled, never quoted." />
+          <IntegrityNote extra="Sample data — synthetic, labeled, never quoted." />
         </div>
       </div>
     </div>
@@ -512,21 +512,21 @@ function BeatCollab() {
     <div className="grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-12">
       <div>
         <p className="max-w-measure text-[17px] leading-relaxed">
-          Every organisation&apos;s anonymised results pool into one shared picture. This is the thing
+          Every organization&apos;s anonymized results pool into one shared picture. This is the thing
           no single study could ever buy: the same instrument, run by hundreds of independent
-          organisations, in dozens of countries, every year.
+          organizations, in dozens of countries, every year.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
           A benchmark for a country only appears once enough people there have completed the Jesus Following Index. Up
-          to that point the row shows what it honestly is — a count of organisations taking part, and
+          to that point the row shows what it honestly is — a count of organizations taking part, and
           nothing else.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-          No organisation is ever named against another&apos;s score. There are no league tables, and
+          No organization is ever named against another&apos;s score. There are no league tables, and
           there will not be.
         </p>
         <p className="margin-note mt-5 border-l-2 border-rule pl-3">
-          Coverage beats count. Sixty organisations spread across forty countries unlocks nothing —
+          Coverage beats count. Sixty organizations spread across forty countries unlocks nothing —
           every geography sits below the gate. The same sixty concentrated in ten countries unlocks
           all ten.
         </p>
@@ -578,7 +578,7 @@ function BeatCollab() {
             <JourneyFunnel tiers={d.tiers} />
           </Plate>
         </div>
-        <IntegrityNote extra="Sample data — synthetic, labelled, never quoted." />
+        <IntegrityNote extra="Sample data — synthetic, labeled, never quoted." />
       </div>
     </div>
   );
@@ -620,7 +620,7 @@ function BeatNext() {
         <p className="figcap">Where to next</p>
         <div className="mt-4 flex flex-col gap-6">
           {[
-            { href: "/join", h: "Join the first round →", p: "For organisations and churches." },
+            { href: "/join", h: "Join the first round →", p: "For organizations and churches." },
             { href: "/learn", h: "Read how we got here →", p: "The short version, two minutes." },
           ].map((c) => (
             <Link key={c.href} href={c.href} className="group no-underline">

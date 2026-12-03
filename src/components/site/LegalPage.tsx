@@ -35,7 +35,7 @@ export default function LegalPage({
           </section>
         ))}
         <p className="mt-10 text-[14px] text-ink-2">
-          See also: <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms for organisations</Link>
+          See also: <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms for organizations</Link>
         </p>
       </main>
       <Footer />

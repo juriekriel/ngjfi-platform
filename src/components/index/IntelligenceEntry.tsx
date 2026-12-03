@@ -109,21 +109,21 @@ function CollabTab({
       active="collab"
       email={email}
       title="Collab Intelligence"
-      titleRight={<span className="font-mono text-[12px] text-ink-2">pooled from every organisation · no organisation named</span>}
+      titleRight={<span className="font-mono text-[12px] text-ink-2">pooled from every organization · no organization named</span>}
       scope={
         <div className="grid gap-2.5 lg:grid-cols-5">
           <div className="flex min-h-[150px] flex-col gap-1.5 rounded-2xl border border-ink bg-ink px-3.5 pb-3.5 pt-3 text-paper">
             <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-paper/75">The whole Collab</span>
-            <span className="pt-1.5 text-[16px] font-bold">Every organisation</span>
+            <span className="pt-1.5 text-[16px] font-bold">Every organization</span>
             <span className="text-[12.5px] leading-snug text-paper/75">
-              {published && orgs != null ? `${orgs.toLocaleString()} organisations · ${(collab?.totals?.countries ?? 0).toLocaleString()} countries reached` : "Pooled once published"}
+              {published && orgs != null ? `${orgs.toLocaleString()} organizations · ${(collab?.totals?.countries ?? 0).toLocaleString()} countries reached` : "Pooled once published"}
             </span>
             <span className="mt-auto text-[13px] font-semibold">n {n == null ? "—" : n.toLocaleString()}</span>
           </div>
           <div className="flex flex-col justify-center gap-1.5 rounded-2xl border border-dashed border-rule-2 bg-plate px-4 py-4 lg:col-span-4">
             <span className="text-[15px] font-semibold">The same screen as your dashboard, read across everyone.</span>
             <span className="max-w-3xl text-[13.5px] leading-relaxed text-ink-2">
-              No organisation is named or broken out here. Overlay puts {org.name}&apos;s overall result on top of
+              No organization is named or broken out here. Overlay puts {org.name}&apos;s overall result on top of
               the pool, so you can see where you sit.
             </span>
           </div>
@@ -131,9 +131,9 @@ function CollabTab({
       }
       figures={{
         index,
-        indexNote: published ? `n ${(n ?? 0).toLocaleString()} · every organisation` : "not published yet",
+        indexNote: published ? `n ${(n ?? 0).toLocaleString()} · every organization` : "not published yet",
         n,
-        nNote: published ? `across ${(orgs ?? 0).toLocaleString()} organisations` : "completions so far",
+        nNote: published ? `across ${(orgs ?? 0).toLocaleString()} organizations` : "completions so far",
         activeCountries: collab ? (published ? collab.countries?.length ?? 0 : 0) : null,
         countryGate: gate,
       }}
@@ -147,7 +147,7 @@ function CollabTab({
         reason: `${org.name} doesn't have enough responses to overlay yet`,
       }}
       countries={published ? collab?.countries ?? [] : []}
-      scopeLine={`Of those who completed the Jesus Following Index through any Collab organisation · n ${(n ?? 0).toLocaleString()}`}
+      scopeLine={`Of those who completed the Jesus Following Index through any Collab organization · n ${(n ?? 0).toLocaleString()}`}
       insights={<CollabInsights data={insights} />}
     >
       <CollabExport data={insights} />

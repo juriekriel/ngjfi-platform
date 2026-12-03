@@ -1,7 +1,7 @@
 "use client";
 
 import VersionHistory from "@/components/console/VersionHistory";
-import { instrument } from "@/lib/instrument";
+import { instrument, WELCOME_MINUTES } from "@/lib/instrument";
 import { TEAM_ROLE_LABEL, normaliseRole } from "@/lib/team";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -67,7 +67,7 @@ const TIER_LABEL: Record<string, string> = {
   admin: "Administrator",
   collab: "Collab",
   network: "Network",
-  org: "Organisation",
+  org: "Organization",
 };
 
 export default function Console() {
@@ -207,7 +207,7 @@ function OrgConsole({ short, name }: { short: string; name: string }) {
         <Worklist items={wl?.items ?? []} empty="Nothing pending. Your survey is set up and running." />
       </Band>
 
-      <Band letter="B" title="Surveys" gloss="Your survey, your brand, your links. About seven minutes on a phone." figure={short}>
+      <Band letter="B" title="Surveys" gloss={`Your survey, your brand, your links. About ${WELCOME_MINUTES} minutes on a phone.`} figure={short}>
         <Link href="/build/instrument" className="mb-4 inline-block rounded-lg border border-rule-2 px-4 py-2.5 text-[14px] font-semibold text-ink no-underline hover:border-ink">
             The instrument — items, checks, proposals →
           </Link>
@@ -263,14 +263,14 @@ function OrgConsole({ short, name }: { short: string; name: string }) {
         )}
       </Band>
 
-      <Band letter="D" title="The roll" gloss="Who else at your organisation can see this. Small, deliberately." figure={name}>
+      <Band letter="D" title="The roll" gloss="Who else at your organization can see this. Small, deliberately." figure={name}>
         <Awaiting what="Invitations" why="Adding colleagues arrives with the next build step. For now, ask an administrator to attach someone." />
       </Band>
 
       <Band letter="E" title="Your brand" gloss="Everything a respondent sees: your brand at the top, the Jesus Following Index in the footer, nothing in between that says us." figure="white-label">
         <Awaiting
-          what="Logo, colour, welcome and closing message"
-          why="These exist as columns on your organisation and are already read by the survey. The editing surface is the next build step."
+          what="Logo, color, welcome and closing message"
+          why="These exist as columns on your organization and are already read by the survey. The editing surface is the next build step."
         />
       </Band>
     </div>
@@ -326,7 +326,7 @@ function NetworkConsole({ short, name }: { short: string; name: string }) {
         <Worklist items={wl?.items ?? []} empty="Nothing pending. Every member has fielded and consented." />
       </Band>
 
-      <Band letter="B" title="Surveys" gloss="A network fields through an organisation — always. Responses need an owner that can be counted exactly once, and a network is counted as the sum of its members." figure={short}>
+      <Band letter="B" title="Surveys" gloss="A network fields through an organization — always. Responses need an owner that can be counted exactly once, and a network is counted as the sum of its members." figure={short}>
         {wizard ? (
           <SurveyWizard
             onDone={() => {
@@ -338,11 +338,11 @@ function NetworkConsole({ short, name }: { short: string; name: string }) {
         ) : (
           <>
             <Action primary onClick={() => setWizard(true)}>
-              Field for an organisation →
+              Field for an organization →
             </Action>
             <p className="margin-note mt-4 border-l-2 border-emerald pl-3">
               To run <b>{name}</b>&apos;s own survey — its camp, its event, its audience — {name} needs
-              to exist as an organisation too, and join its own network. That is not a workaround:
+              to exist as an organization too, and join its own network. That is not a workaround:
               a ministry running an event genuinely is a different object from a container holding
               churches, and saying so keeps the arithmetic honest. Its responses then roll into
               this network&apos;s picture automatically.
@@ -376,7 +376,7 @@ function NetworkConsole({ short, name }: { short: string; name: string }) {
 
       <Band letter="D" title="The roll" gloss="The membership, and the two consents that govern it. Being added to a network is not consent to be seen, and it is not consent to be fielded for." figure={`${members.length} member${members.length === 1 ? "" : "s"}`}>
         {members.length === 0 ? (
-          <Awaiting what="No members yet" why="Invite an organisation and it appears here with both consents set to off." />
+          <Awaiting what="No members yet" why="Invite an organization and it appears here with both consents set to off." />
         ) : (
           <Rows>
             {members.map((m) => (
@@ -445,7 +445,7 @@ function CollabConsole() {
     else if (e2)
       setErr(
         /collab_overview/.test(e2.message)
-          ? "The Organisations, Surveys and Development tiles read collab_overview(), which isn't applied to this database yet (migration 0032)."
+          ? "The Organizations, Surveys and Development tiles read collab_overview(), which isn't applied to this database yet (migration 0032)."
           : e2.message,
       );
     if (w) setWl(w as typeof wl);
@@ -473,7 +473,7 @@ function CollabConsole() {
         <Tile
           letter="A"
           figure={`${orgs.length} total`}
-          title="Organisations"
+          title="Organizations"
           selected={section === "organisations"}
           onClick={() => setSection("organisations")}
         >
@@ -560,8 +560,8 @@ function CollabConsole() {
       {section === "organisations" && (
         <Band
           letter="A"
-          title="Organisations"
-          gloss="Every organisation taking part in the live space. A roster, not a reading — no scores and no per-organisation figures here."
+          title="Organizations"
+          gloss="Every organization taking part in the live space. A roster, not a reading — no scores and no per-organization figures here."
           figure={`${orgs.length} total`}
         >
           {orgs.length ? (
@@ -579,7 +579,7 @@ function CollabConsole() {
             </Rows>
           ) : (
             <p className="text-[15px] leading-relaxed text-ink-2">
-              None yet. The live space stays empty on purpose until a real organisation arrives.
+              None yet. The live space stays empty on purpose until a real organization arrives.
             </p>
           )}
         </Band>
@@ -640,7 +640,7 @@ function CollabConsole() {
               />
             ) : (
               <Action primary onClick={() => setWizard(true)}>
-                Field for an organisation →
+                Field for an organization →
               </Action>
             )}
           </div>
@@ -656,7 +656,7 @@ function CollabConsole() {
             <div className="mt-2">
               <Awaiting
                 what="No wave convened yet"
-                why="A wave collects nothing itself — it is a shape campaigns are cut to, which is what makes forty organisations comparable rather than merely simultaneous."
+                why="A wave collects nothing itself — it is a shape campaigns are cut to, which is what makes forty organizations comparable rather than merely simultaneous."
               />
             </div>
           )}
@@ -674,7 +674,7 @@ function CollabConsole() {
             </Link>
           </Band>
 
-          <Band letter="C" title="The roll" gloss="Cohorts, countries and the coverage arithmetic. Concentration beats count: sixty organisations across forty countries unlocks nothing; the same sixty across ten unlocks all ten." figure={`gate ${gate.toLocaleString()}`}>
+          <Band letter="C" title="The roll" gloss="Cohorts, countries and the coverage arithmetic. Concentration beats count: sixty organizations across forty countries unlocks nothing; the same sixty across ten unlocks all ten." figure={`gate ${gate.toLocaleString()}`}>
             <Worklist items={wl?.items ?? []} empty="No completions yet, so no coverage to steer." />
           </Band>
         </div>
@@ -684,7 +684,7 @@ function CollabConsole() {
         <Band
           letter="E"
           title="Consulting Requests"
-          gloss="Every “What does this mean?” from an organisation’s dashboard. Each carries the question and the aggregate view the organisation was looking at — never a respondent’s answers."
+          gloss="Every “What does this mean?” from an organization’s dashboard. Each carries the question and the aggregate view the organization was looking at — never a respondent’s answers."
           figure="from either dashboard tab"
         >
           <ConsultingRequestsBand {...consulting} />
@@ -940,7 +940,7 @@ function PlatformControls({ wl, onChanged }: { wl: Worklist | null; onChanged: (
       <ul className="divide-y divide-rule rounded-xl border border-rule bg-plate px-4 shadow-sm sm:px-5">
         {gateRow({
           k: "critical_mass_gate",
-          label: "Critical-mass gate · organisation, region, city",
+          label: "Critical-mass gate · organization, region, city",
           hint: "Completions before any of these can be named with a score.",
           value: gate,
           setValue: setGate,
@@ -1105,7 +1105,7 @@ function AdminConsole() {
           letter="B"
           figure={`${liveCount} live`}
           title="Surveys out"
-          gloss="Every organisation with a live campaign right now, and how it's going."
+          gloss="Every organization with a live campaign right now, and how it's going."
           selected={section === "surveys"}
           onClick={() => setSection("surveys")}
         />
@@ -1162,7 +1162,7 @@ function AdminConsole() {
         <Band
           letter="E"
           title="Communication"
-          gloss="Updates to every Org Administrator, and the six-step onboarding sequence — each email filled in with that person's name, organisation and links."
+          gloss="Updates to every Org Administrator, and the six-step onboarding sequence — each email filled in with that person's name, organization and links."
           figure="org administrators"
         >
           <CommsBoard sb={sb} />
@@ -1175,7 +1175,7 @@ function AdminConsole() {
       <Band
         letter="B"
         title="Surveys out"
-        gloss="Every organisation with at least one live campaign — open it, pause it, or shut it down from here."
+        gloss="Every organization with at least one live campaign — open it, pause it, or shut it down from here."
         figure={`${liveCount} of ${wl?.organisations.length ?? 0} orgs`}
       >
         {liveCount ? (
@@ -1202,7 +1202,7 @@ function AdminConsole() {
           </Rows>
         ) : (
           <p className="text-[15px] leading-relaxed text-ink-2">
-            No organisation has a live campaign yet.
+            No organization has a live campaign yet.
           </p>
         )}
       </Band>
@@ -1226,13 +1226,13 @@ function AdminConsole() {
             <VersionHistory activeInDatabase={wl?.instrument?.version ?? null} />
           </Band>
 
-          <Band title="Pilot readiness" gloss="Run this before any organisation hands out a real link." figure="pre-flight">
+          <Band title="Pilot readiness" gloss="Run this before any organization hands out a real link." figure="pre-flight">
             <PilotReadiness sb={sb} />
           </Band>
 
           <Band
-            title="Organisations, networks & people"
-            gloss="Open, pause or shut any organisation's survey, manage its links and team, or field a survey on its behalf (logged with your name)."
+            title="Organizations, networks & people"
+            gloss="Open, pause or shut any organization's survey, manage its links and team, or field a survey on its behalf (logged with your name)."
             figure={`${wl?.organisations.length ?? 0} org · ${nets.length} network · ${wl?.people.length ?? 0} people`}
           >
             <div className="mb-5">
@@ -1246,13 +1246,13 @@ function AdminConsole() {
                 />
               ) : (
                 <Action primary onClick={() => setWizard(true)}>
-                  Field a survey for an organisation →
+                  Field a survey for an organization →
                 </Action>
               )}
             </div>
             <div className="grid gap-6 md:grid-cols-[1.6fr_1fr]">
               <div>
-                <p className="figcap mb-2">Organisations</p>
+                <p className="figcap mb-2">Organizations</p>
                 {wl?.organisations.length ? (
                   <Rows>
                     {wl.organisations.map((o) => (
@@ -1317,13 +1317,13 @@ function AdminConsole() {
 
           <Band
             title="Consent register"
-            gloss="Which organisations have confirmed consent, for the organisation and for each survey — for what, by whom and when."
+            gloss="Which organizations have confirmed consent, for the organization and for each survey — for what, by whom and when."
             figure="two levels"
           >
             <ConsentRegister sb={sb} />
           </Band>
 
-          <Band title="Survey completion" gloss="Who started, who finished and where people stop, per organisation. Counts only." figure="completion">
+          <Band title="Survey completion" gloss="Who started, who finished and where people stop, per organization. Counts only." figure="completion">
             <CollabCompletion sb={sb} />
           </Band>
         </div>

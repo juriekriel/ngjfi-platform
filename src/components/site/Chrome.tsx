@@ -3,12 +3,12 @@ import Link from "next/link";
 import { EMERALD, INK, MUTED } from "@/lib/model";
 
 /**
- * The line under the name, wherever the logo appears. Nov 2026: the Collab's
- * goal, in lower case, replaces "a global measure of Jesus-following" — the
- * new name already says what it measures.
+ * The line under the name, wherever the logo appears. Dec 2026: back to
+ * "a global measure of Jesus-following" (Ulrich's edit). The Collab's goal
+ * stays in the footer and the app description, as GOAL_LINE.
  */
-export const LOGO_TAGLINE = "to see every young person have a real opportunity to follow Jesus by 2033.";
-/** The Collab's goal as a sentence. Nov 2026: no longer a front-page banner — it is the logo line now. */
+export const LOGO_TAGLINE = "a global measure of Jesus-following";
+/** The Collab's goal as a sentence — the footer line and the app description; not repeated as a banner. */
 export const GOAL_LINE = "To see every young person have a real opportunity to follow Jesus by 2033.";
 
 /**

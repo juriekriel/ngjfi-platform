@@ -31,7 +31,7 @@ const CARDS = [
   {
     n: "02",
     h: "Yours, under your name",
-    p: "Your logo, your colour, your words, your consent process. To a young person it is their youth group asking — because it is. The Jesus Following Index sits in the footer.",
+    p: "Your logo, your color, your words, your consent process. To a young person it is their youth group asking — because it is. The Jesus Following Index sits in the footer.",
     tier: "response",
   },
   {
@@ -77,7 +77,7 @@ function SignedIn({ orgs, email }: { orgs: MyOrg[]; email?: string }) {
       <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
         {orgs.length === 1
           ? "Straight through to your dashboard."
-          : "You belong to more than one organisation here — pick one."}
+          : "You belong to more than one organization here — pick one."}
       </p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -132,9 +132,9 @@ function SignedOut({ loading }: { loading: boolean }) {
     <>
       <section className="grid gap-10 border-b border-ink py-10 md:grid-cols-[1.3fr_1fr] md:gap-14">
         <div>
-          <p className="figcap">For organisations and churches</p>
+          <p className="figcap">For organizations and churches</p>
           <h1 className="mt-3 text-[36px] leading-[1.05] tracking-tight sm:text-[44px]">
-            What your organisation gets out of it.
+            What your organization gets out of it.
           </h1>
           <p className="mt-5 max-w-measure text-[17px] leading-relaxed">
             Run the Jesus Following Index under your own name and you get back a diagnosis, not a grade —
@@ -143,7 +143,7 @@ function SignedOut({ loading }: { loading: boolean }) {
         </div>
         <aside className="self-end">
           <p className="margin-note border-l-2 border-emerald pl-3">
-            Already running the Jesus Following Index? Sign in from the dashboard link your organisation was set up
+            Already running the Jesus Following Index? Sign in from the dashboard link your organization was set up
             with. {loading ? "Checking…" : "Not signed in right now."}
           </p>
         </aside>
@@ -172,8 +172,8 @@ function SignedOut({ loading }: { loading: boolean }) {
           {[
             ["Is this free?", "Running the Jesus Following Index is free, and it stays free. Your standard report is free. Advanced reports and consulting are paid — and free for Collab members."],
             ["Who owns our data?", "You do. You run the Jesus Following Index under your own brand, with your own consent process, and your results are yours to keep."],
-            ["Can anyone see our results?", "No. Only your team, after verifying with your ministry's email domain. No other organisation sees your numbers, and you never see individual responses — only aggregates."],
-            ["How do you handle under-18s?", "Consent, including parental consent, is handled by your organisation, locally, under your own rules. We never hold identifiable data about a minor centrally."],
+            ["Can anyone see our results?", "No. Only your team, after verifying with your ministry's email domain. No other organization sees your numbers, and you never see individual responses — only aggregates."],
+            ["How do you handle under-18s?", "Consent, including parental consent, is handled by your organization, locally, under your own rules. We never hold identifiable data about a minor centrally."],
           ].map(([q, a]) => (
             <div key={q} className="border-t border-rule pt-3">
               <dt className="text-[17px] leading-snug">{q}</dt>
@@ -186,7 +186,7 @@ function SignedOut({ loading }: { loading: boolean }) {
       <section className="border-t-2 border-ink py-12">
         <div className="grid items-end gap-8 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 className="text-[28px] leading-tight">Ready to bring your organisation in?</h2>
+            <h2 className="text-[28px] leading-tight">Ready to bring your organization in?</h2>
             <p className="mt-3 max-w-measure text-[16px] leading-relaxed text-ink-2">
               We open in small groups, country by country, so each one reaches the sample size a
               benchmark needs.

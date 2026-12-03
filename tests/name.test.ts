@@ -30,10 +30,10 @@ test("no surface still says 'the Jesus Index' or 'the Index'", () => {
   }
 });
 
-test("the masthead line is the goal, and the front page has no duplicate goal banner", () => {
+test("the masthead line is the tagline, and the front page has no duplicate goal banner", () => {
   const chrome = read("src/components/site/Chrome.tsx");
   assert.match(chrome, /The <span className="italic">Jesus<\/span> Following Index/);
-  assert.match(chrome, /LOGO_TAGLINE = "to see every young person have a real opportunity to follow Jesus by 2033\."/);
+  assert.match(chrome, /LOGO_TAGLINE = "a global measure of Jesus-following"/);
   const home = read("src/app/page.tsx");
   assert.ok(!/edition=\{GOAL_LINE\}/.test(home));
   assert.match(read("src/app/manifest.ts"), /name: "The Jesus Following Index"/);

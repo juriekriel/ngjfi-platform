@@ -10,7 +10,7 @@ const walk = (dir: string): string[] =>
 
 test("the front page reads hero → J12 → try it → pitch documents, in one scroll", () => {
   const home = read("src/app/page.tsx");
-  const order = ["Set up your survey", "<J12Journey", 'id="try"', "<LazySurveyDemo", "<PitchDocs", "<Footer"].map((m) => home.indexOf(m));
+  const order = ["Join the Jesus Following Index →", "<J12Journey", 'id="try"', "<LazySurveyDemo", "<PitchDocs", "<Footer"].map((m) => home.indexOf(m));
   order.forEach((i, k) => assert.ok(i > 0, `marker ${k} present`));
   assert.deepEqual([...order].sort((a, b) => a - b), order, "sections are in order");
   assert.match(home, /Do you know where your young people are with Jesus\?/);
@@ -40,7 +40,7 @@ test("the nav says Sign in and Join; the footer carries Our story, Privacy, Term
   assert.match(chrome, /Join the Jesus Following Index\s*</);
   assert.match(chrome, /href="\/see-a-demo">See a Demo</);
   for (const l of ["Our story", "Privacy", "Terms", "Consent"]) assert.ok(chrome.includes(`"${l}"`), l);
-  for (const p of ["learn", "tour", "join", "access", "organisation", "our-story"]) {
+  for (const p of ["learn", "tour", "join", "access", "organization", "our-story"]) {
     assert.match(read(`src/app/${p}/page.tsx`), /<Footer \/>/, `/${p} has the footer`);
   }
 });

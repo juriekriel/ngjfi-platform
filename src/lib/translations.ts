@@ -26,7 +26,7 @@ export type Stage = "live" | "translating" | "prospective" | "aspirational";
 export const STAGES: { key: Stage; label: string; gloss: string }[] = [
   { key: "live", label: "Live", gloss: "Offered to respondents. Complete and approved by a researcher." },
   { key: "translating", label: "Translating", gloss: "Being written or waiting for researcher review. Previewable; never records an answer." },
-  { key: "prospective", label: "Prospective", gloss: "Asked for, by an organisation or the Collab. Not started." },
+  { key: "prospective", label: "Prospective", gloss: "Asked for, by an organization or the Collab. Not started." },
   { key: "aspirational", label: "Aspirational", gloss: "One of the world's main languages, not on the site yet. Nobody has asked." },
 ];
 
@@ -189,7 +189,7 @@ export function surveyText(opts: {
     const f = r.ui(k);
     return mark({ ...f, text: fill(f.text, vars) });
   };
-  const ORG = "[your organisation]";
+  const ORG = "[your organization]";
   const out: string[] = [];
   const pct = Math.round(opts.coverage * 100);
   out.push(`The Jesus Following Index — the survey in ${opts.name} (${code})`);
@@ -260,4 +260,85 @@ export function people(n: number): string {
   if (n >= 1e6) return `${(n / 1e6).toFixed(1)}M`;
   if (n >= 1e3) return `${Math.round(n / 1e3)}K`;
   return String(Math.round(n));
+}
+
+/* ── the translation-request email (Dec 2026) ─────────────────────────── */
+
+/** Ulrich's booking page — where a translator can book a call before starting. */
+export const TRANSLATION_BOOKING_URL =
+  "https://bookings.cloud.microsoft/bookwithme/user/6c542a2c735045f8a191609515aee4e8@nxtmove.global/meetingtype/5HV55hhIMEuG6-lfFo2rMA2?anonymous&ismsaljsauthenabled&ep=mlink";
+export const TRANSLATION_SENDER = {
+  name: "Ulrich Lombard",
+  role: "Collaboration Research Coordinator, Next Gen Global Collab",
+  email: "ulrich@nxtmove.global",
+};
+
+/**
+ * The email that asks a leader to translate (or review) one language, sent
+ * from Ulrich with that language's CSV attached. Reviewing a machine draft
+ * (Translating) and writing from nothing (Prospective, Aspirational) get
+ * different asks; the process is the same one docs/TRANSLATION.md describes.
+ * Holds no respondent data — only the language, the file name and a line count.
+ */
+export function translationEmail(o: {
+  language: string;
+  stage: Stage;
+  file: string;
+  lines: number;
+  minutes: number;
+  /** The live instrument's age range, e.g. "13–30" (AGE_RANGE) — never hard-coded here. */
+  ages?: string | null;
+}): { subject: string; body: string } {
+  const review = o.stage === "translating" || o.stage === "live";
+  const L = o.language;
+  const subject = review
+    ? `Would you review the ${L} Jesus Following Index survey?`
+    : `Would you help translate the Jesus Following Index into ${L}?`;
+  const body = [
+    "Hi,",
+    "",
+    `I'm ${TRANSLATION_SENDER.name}, Collaboration Research Coordinator for the Next Gen Global Collab — a coalition of 30+ ministries working toward one goal: to see every young person have a real opportunity to follow Jesus by 2033.`,
+    "",
+    `The Jesus Following Index is a short, anonymous survey (about ${o.minutes} minutes, on any phone) that helps ministries see where young people${o.ages ? ` aged ${o.ages}` : ""} are with Jesus. It only works if every question means the same thing in every language, so we're asking leaders we trust to help us get ${L} right. Would you be willing to help?`,
+    "",
+    "WHAT'S ATTACHED",
+    `${o.file} — a spreadsheet with one row for each piece of text in the survey (${o.lines} rows).`,
+    o.stage === "live"
+      ? `The "translation" column holds the ${L} text respondents see today. We'd value a fluent ${L} speaker reading every row and correcting anything that is wrong, unclear or unnatural.`
+      : review
+      ? `The "translation" column already holds a first draft, made by machine translation. We need a fluent ${L} speaker to read every row and correct anything that is wrong, unclear or unnatural.`
+      : `The "translation" column is empty, ready for you to fill in.`,
+    "",
+    "HOW IT WORKS",
+    "1. Open the file in Excel, Google Sheets or Numbers.",
+    `2. ${review ? "Check, and correct where needed," : "Fill in"} only the "translation" column. Leave the id, context and english columns exactly as they are.`,
+    "3. Keep anything in {curly brackets} or [square brackets] exactly as written — the survey fills these in or highlights them.",
+    `4. Rows marked "scored" are measured questions. Keep their meaning as close to the English as you can, even if a freer wording sounds nicer. If a question doesn't carry across well, explain why in the "note" column.`,
+    "5. Write the way the young people taking it would naturally speak: clear and everyday, not formal or churchy.",
+    "6. Save the file as CSV, keeping its name, and reply to this email with it attached.",
+    "",
+    "WHAT HAPPENS NEXT",
+    "• One of our researchers checks the scored questions, ideally with a second person translating them back into English.",
+    `• I'll send you a preview link so you can take the survey in ${L} on your own phone. Nothing tapped in a preview is saved.`,
+    o.stage === "live"
+      ? `• Once a researcher approves your changes, they go live for every ministry using the Jesus Following Index.`
+      : `• Once a researcher approves it, ${L} goes live for every ministry using the Jesus Following Index.`,
+    "",
+    "If you'd like to talk it through before you start, please book a time with me here:",
+    TRANSLATION_BOOKING_URL,
+    "",
+    "Thank you for considering this. It makes the survey usable for young people who would otherwise never be asked.",
+    "",
+    "Warmly,",
+    TRANSLATION_SENDER.name,
+    TRANSLATION_SENDER.role,
+    TRANSLATION_SENDER.email,
+    "jfindx.org",
+  ].join("\n");
+  return { subject, body };
+}
+
+/** The email as a mailto: link. Mail apps can't attach a file from a link — the console downloads the CSV alongside. */
+export function mailtoLink(to: string, subject: string, body: string): string {
+  return `mailto:${encodeURIComponent(to.trim())}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, "\r\n"))}`;
 }

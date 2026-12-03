@@ -177,7 +177,7 @@ export default function DashboardPage({ params }: { params: { org: string } }) {
     const res = data as { ok: boolean; reason?: string; email_domain?: string; expected?: string };
     if (res.ok) { setMsg(null); load(); }
     else if (res.reason === "already_claimed")
-      setMsg("This organisation already has its Org Administrator. Ask them to add you from Team & access on their dashboard — then use the sign-in link they send you.");
+      setMsg("This organization already has its Org Administrator. Ask them to add you from Team & access on their dashboard — then use the sign-in link they send you.");
     else setMsg(`Your email domain (${res.email_domain}) doesn't match this ministry's domain (${res.expected}).`);
   }
 
@@ -187,7 +187,7 @@ export default function DashboardPage({ params }: { params: { org: string } }) {
     return (
       <Plain slug={slug}>
         <h2 className="text-lg font-semibold">Ministry sign-in</h2>
-        <p className="mt-1 text-sm text-slate">Use your <b>ministry email</b> (your organisation&apos;s website domain) so we can verify you.</p>
+        <p className="mt-1 text-sm text-slate">Use your <b>ministry email</b> (your organization&apos;s website domain) so we can verify you.</p>
         <div className="mt-4 flex gap-2">
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@yourministry.org"
             aria-label="Ministry email" className="flex-1 rounded-lg border border-rule px-3 py-2 text-sm" />
@@ -245,12 +245,12 @@ export default function DashboardPage({ params }: { params: { org: string } }) {
     else if (roomDash.n === 0 && l.status === "scheduled" && l.active_from)
       empty = {
         title: `This link opens ${new Date(l.active_from).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}`,
-        body: "Nothing has come through it yet, so there is nothing to show — and a zero would be a lie. Its results appear here once enough people finish, and they count toward your organisation's overall results at the same time.",
+        body: "Nothing has come through it yet, so there is nothing to show — and a zero would be a lie. Its results appear here once enough people finish, and they count toward your organization's overall results at the same time.",
       };
     else if (roomDash.suppressed)
       empty = {
         title: `${roomDash.n} of ${roomDash.min_n} needed before this survey shows a score`,
-        body: "Each survey holds to its own floor, because a small survey is exactly where a score could point back to a person. These responses already count toward your organisation's overall results.",
+        body: "Each survey holds to its own floor, because a small survey is exactly where a score could point back to a person. These responses already count toward your organization's overall results.",
       };
     else empty = null;
   }
@@ -318,7 +318,7 @@ export default function DashboardPage({ params }: { params: { org: string } }) {
       scope={
         demoPreview ? (
           <div className="rounded-xl border border-rule bg-plate px-4 py-3 text-[13.5px] text-ink-2">
-            <b className="text-ink">Open preview of a sample organisation.</b> A real ministry&apos;s dashboard is only
+            <b className="text-ink">Open preview of a sample organization.</b> A real ministry&apos;s dashboard is only
             reachable after email verification against its own website domain — and shows aggregates only.
           </div>
         ) : (

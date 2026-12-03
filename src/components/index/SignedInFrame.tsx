@@ -213,8 +213,8 @@ export default function SignedInFrame(p: FrameProps) {
               <WorldHeatMap countries={p.countries} tier={tier} reached={p.reached} gate={p.figures.countryGate} />
               <p className="text-[13px] leading-relaxed text-ink-2">
                 {p.active === "org" && p.reached && p.reached.length > 0
-                  ? `Outlined countries are where your links reached. They light up once ${p.figures.countryGate.toLocaleString()} people there — from any organisation — have completed the Jesus Following Index; your responses count toward that.`
-                  : `A country stays grey until ${p.figures.countryGate.toLocaleString()} people there have completed the Jesus Following Index. Each country is checked on its own.`}
+                  ? `Outlined countries are where your links reached. They light up once ${p.figures.countryGate.toLocaleString()} people there — from any organization — have completed the Jesus Following Index; your responses count toward that.`
+                  : `A country stays gray until ${p.figures.countryGate.toLocaleString()} people there have completed the Jesus Following Index. Each country is checked on its own.`}
               </p>
             </div>
           )}
@@ -349,7 +349,7 @@ export function SignedInHeader({
       )}
       {(brand?.status === "paused" || brand?.status === "closed") && (
         <div className="border-t border-rule bg-vermillion/10 px-5 py-2.5 text-center text-[13.5px] text-ink sm:px-8">
-          <b>{brand.status === "paused" ? "Collection is paused." : "This organisation is closed."}</b> The survey
+          <b>{brand.status === "paused" ? "Collection is paused." : "This organization is closed."}</b> The survey
           isn&apos;t accepting responses. Your results stay here.
         </div>
       )}

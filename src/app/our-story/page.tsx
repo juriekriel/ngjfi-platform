@@ -4,6 +4,7 @@ import { Matrix, Plate } from "@/components/index/Figures";
 import LearnExplorer from "@/app/learn/LearnExplorer";
 import { OPEN_QUESTIONS } from "@/data/history";
 import { NAVY, VERMILLION } from "@/lib/model";
+import { WELCOME_MINUTES } from "@/lib/instrument";
 
 export const metadata = {
   title: "Our story — The Jesus Following Index",
@@ -94,7 +95,7 @@ export default function HistoryPage() {
               </p>
               <p className="margin-note mt-5 border-l-2 border-rule pl-3">
                 DFW pilot, Centiment panel, under-30s, 2025. Cited, not re-published as a platform
-                figure — every score the platform itself reports comes from organisations running the
+                figure — every score the platform itself reports comes from organizations running the
                 Index, gated behind the same critical-mass rule as everything else on this site.
               </p>
             </div>
@@ -128,7 +129,7 @@ export default function HistoryPage() {
               <p className="figcap mt-3 leading-relaxed">
                 Shown on the platform&apos;s 1–5 scale, converted from the pilot&apos;s raw
                 percentage-affirming for comparability with every other score on this site. Navy is
-                level. Vermillion marks the practices that fall away — colour only ever means
+                level. Vermillion marks the practices that fall away — color only ever means
                 something.
               </p>
             </div>
@@ -145,10 +146,10 @@ export default function HistoryPage() {
               <p className="max-w-measure text-[16px] leading-relaxed text-ink-2">
                 The three questions are <i>what</i> we measure. The four tiers are <i>how deep it has
                 gone</i>. Every item in the instrument carries exactly one of each, which is what makes
-                a single seven-minute survey readable through two completely different lenses.
+                a single {WELCOME_MINUTES}-minute survey readable through two completely different lenses.
               </p>
               <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-                Read across a row and you learn how far one question has travelled. Read down a column
+                Read across a row and you learn how far one question has traveled. Read down a column
                 and you learn what an entire group has and has not yet reached. The narrowing between
                 columns is the diagnosis.
               </p>
@@ -179,7 +180,7 @@ export default function HistoryPage() {
                 enough people there have completed the Jesus Following Index.
               </p>
               <p>
-                No organisation ever sees another organisation&apos;s results. No organisation ever sees
+                No organization ever sees another organization&apos;s results. No organization ever sees
                 an individual response — not even its own respondents&apos;. There are no cross-org
                 league tables, and there will not be.
               </p>
@@ -219,7 +220,7 @@ export default function HistoryPage() {
             {[
               { href: "/learn", kicker: "Start here", title: "What is the Jesus Following Index", note: "The short version." },
               { href: "/tour", kicker: "Or", title: "See how it works", note: "A guided walk, one step at a time." },
-              { href: "/join", kicker: "When you are ready", title: "Join the Jesus Following Index", note: "For organisations and churches.", lead: true },
+              { href: "/join", kicker: "When you are ready", title: "Join the Jesus Following Index", note: "For organizations and churches.", lead: true },
             ].map((d) => (
               <Link
                 key={d.href}

@@ -90,9 +90,9 @@ export default function LearnPage() {
               {
                 n: "01",
                 h: "Yours, under your name",
-                p: "Young people see your ministry asking, with your logo and colour. You run consent your way, with us confirming your agreement to consent.",
+                p: "Young people see your ministry asking, with your logo and color. You run consent your way, with us confirming your agreement to consent.",
                 more: [
-                  "Your name, colour and logo on every screen young people see.",
+                  "Your name, color and logo on every screen young people see.",
                   "Your own welcome and closing message, for each survey you send.",
                   "The Jesus Following Index appears only as a small credit in the footer.",
                   "Your results belong to your ministry.",
@@ -135,7 +135,7 @@ export default function LearnPage() {
           <p className="figcap">Where next?</p>
           <div className="mt-5 grid gap-6 sm:grid-cols-3">
             {[
-              { href: "/organisation", h: "What your ministry gets →", p: "Your results under your brand, with comparisons as your area grows." },
+              { href: "/organization", h: "What your ministry gets →", p: "Your results under your brand, with comparisons as your area grows." },
               { href: "/see-a-demo#global", h: "A global picture →", p: "How the global view works, with a demo preview." },
               { href: "/join", h: "Join the Jesus Following Index →", p: "For organizations, churches, and ministries." },
             ].map((c) => (

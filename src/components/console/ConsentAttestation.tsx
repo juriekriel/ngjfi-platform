@@ -81,7 +81,7 @@ export default function ConsentAttestation({
   if (!status) return <p className="text-[13.5px] text-ink-2">Checking consent…</p>;
 
   if (!status.required)
-    return <p className="text-[13.5px] leading-relaxed text-ink-2">This is a sample organisation, so there are no respondents to gather consent from.</p>;
+    return <p className="text-[13.5px] leading-relaxed text-ink-2">This is a sample organization, so there are no respondents to gather consent from.</p>;
 
   if (status.attested && status.current)
     return (
@@ -103,8 +103,8 @@ export default function ConsentAttestation({
       </p>
       <p className="text-[13.5px] leading-relaxed text-ink-2">
         {status.attested
-          ? "The consent statement has been updated since your organisation last confirmed it. Your links keep working; please read and confirm the current version."
-          : "Your links will accept answers once an organisation admin confirms the following — and then confirms each survey you send. Test links work in the meantime."}
+          ? "The consent statement has been updated since your organization last confirmed it. Your links keep working; please read and confirm the current version."
+          : "Your links will accept answers once an organization admin confirms the following — and then confirms each survey you send. Test links work in the meantime."}
       </p>
       <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[13.5px] leading-relaxed text-ink">
         {CONSENT_STATEMENT.map((line) => (
@@ -120,7 +120,7 @@ export default function ConsentAttestation({
               onChange={(e) => setTicked(e.target.checked)}
               className="mt-0.5 h-4 w-4 flex-none accent-[rgb(var(--c-emerald))]"
             />
-            I&apos;ve read “Why consent?”, and on behalf of my organisation I confirm all of the above.
+            I&apos;ve read “Why consent?”, and on behalf of my organization I confirm all of the above.
           </label>
           <button
             type="button"
@@ -137,7 +137,7 @@ export default function ConsentAttestation({
         </>
       ) : (
         <p className="rounded-lg bg-paper-deep px-3 py-2 text-[13.5px] text-ink-2">
-          An organisation admin on your team needs to confirm this.
+          An organization admin on your team needs to confirm this.
         </p>
       )}
     </div>

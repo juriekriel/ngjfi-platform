@@ -95,7 +95,7 @@ export default function LiveSnapshot() {
       <div className="border-t-2 border-emerald pt-3">
         <p className="tabular text-[40px] leading-none">{typeof orgs === "number" ? orgs.toLocaleString("en") : "—"}</p>
         <p className="mt-2 text-[14.5px] leading-snug text-ink-2">
-          {isDemo ? "invented organisations in the demo" : "ministries have run the Jesus Following Index"}
+          {isDemo ? "invented organizations in the demo" : "ministries have run the Jesus Following Index"}
         </p>
       </div>
       <div className="border-t-2 border-emerald pt-3">
@@ -121,7 +121,7 @@ export default function LiveSnapshot() {
           ? `Every figure here is invented. It shows how the view works and says nothing about any real country. With live data, a country appears only once ${gate} people there have completed the Jesus Following Index.`
           : live && live.published === false
             ? `No country is shown yet. A country lights up once ${gate} people there have completed the Jesus Following Index, so no result can point to a small group. Switch to the demo preview to see how the map fills.`
-            : `A country is coloured once ${gate} people there have completed the Jesus Following Index. Colours describe those who took part, not the whole country.`}
+            : `A country is colored once ${gate} people there have completed the Jesus Following Index. Colors describe those who took part, not the whole country.`}
       </p>
     </div>
   );

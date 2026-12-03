@@ -60,7 +60,7 @@ export default function OrgSettings({ sb, orgSlug, onSaved }: { sb: SupabaseClie
     <div className="flex flex-col gap-3">
       {ro && (
         <p className="rounded-xl border border-rule bg-plate px-4 py-3 text-[13.5px] text-ink-2">
-          You can see these settings; an organisation admin on your team can change them.
+          You can see these settings; an organization admin on your team can change them.
         </p>
       )}
       <DashboardTile sb={sb} orgSlug={orgSlug} onSaved={() => onSaved?.()} />
@@ -181,12 +181,12 @@ function LookTile({ sb, orgSlug, s, ro, onSaved }: { sb: SupabaseClient; orgSlug
   }
   return (
     <Tile kicker="What respondents see" title="Name & look">
-      <Field label="Organisation name">
+      <Field label="Organization name">
         <input value={name} onChange={(e) => setName(e.target.value)} disabled={ro} maxLength={80} className={input} />
       </Field>
-      <Field label="Brand colour">
+      <Field label="Brand color">
         <span className="flex items-center gap-2">
-          <input type="color" value={color} onChange={(e) => setColor(e.target.value)} disabled={ro} aria-label="Pick a colour" className="h-10 w-12 cursor-pointer rounded border border-rule-2 bg-plate p-0.5" />
+          <input type="color" value={color} onChange={(e) => setColor(e.target.value)} disabled={ro} aria-label="Pick a color" className="h-10 w-12 cursor-pointer rounded border border-rule-2 bg-plate p-0.5" />
           <input value={color} onChange={(e) => setColor(e.target.value)} disabled={ro} className={`${input} flex-1 font-mono`} />
         </span>
       </Field>
@@ -455,7 +455,7 @@ function DashboardTile({ sb, orgSlug, onSaved }: { sb: SupabaseClient; orgSlug: 
         <p className="rounded-lg bg-paper-deep px-3 py-2 text-[13px] text-ink-2">Choosing panels needs migration 0054, which isn&apos;t applied to this database yet. Everything is shown.</p>
       )}
       {!missing && !canEdit && (
-        <p className="rounded-lg bg-paper-deep px-3 py-2 text-[13px] text-ink-2">An organisation admin on your team can change these.</p>
+        <p className="rounded-lg bg-paper-deep px-3 py-2 text-[13px] text-ink-2">An organization admin on your team can change these.</p>
       )}
       <div className="grid gap-4 md:grid-cols-3">
         {groups.map((g) => (

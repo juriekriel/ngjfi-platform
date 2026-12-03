@@ -34,16 +34,16 @@ import { CaveatMark, CountryCaveat } from "@/components/site/CountryCaveat";
  */
 // Round 5: shown as headings only (HeroBenefits), each line appearing on hover/tap.
 const BENEFITS: { t: string; d: string }[] = [
-  { t: "Anonymous", d: "no one, including you, sees an individual's answers" },
-  { t: "Your brand", d: "your logo, your colour, your words" },
-  { t: "Live results", d: "your dashboard updates with every response, and the data belongs to your ministry." },
+  { t: "Anonymous", d: "No one, including you, sees an individual's answers." },
+  { t: "Your brand", d: "Your logo, your color, your words." },
+  { t: "Live results", d: "Your dashboard updates with every response, and the data belongs to your ministry." },
   { t: "Compare your results", d: "Once enough people in your country take part, see your results beside theirs. Never a verdict on the country." },
-  { t: "See Jesus-following in the next generation", d: "both locally and globally." },
+  { t: "See Jesus-following in the next generation", d: "Both locally and globally." },
 ];
 
 const STEPS: { t: string; d: string }[] = [
   { t: "Join", d: "It takes just two minutes." },
-  { t: "Make it yours", d: "Add your own logo and colour, and create your first survey link." },
+  { t: "Make it yours", d: "Add your own logo and color, and create your first survey link." },
   { t: "Share it with your young people", d: "Use the link or QR code to share it with your youth group, camp, or even in a group chat." },
   { t: "See your results", d: "Your dashboard fills in as answers arrive, showing group results only, never one person's answers." },
   { t: "Compare and plan", d: "Once enough people in your country have taken part, see your results beside theirs." },
@@ -81,7 +81,7 @@ export default function Home() {
                 href="/join"
                 className="rounded-lg border-2 border-emerald bg-emerald px-5 py-3 text-[14px] font-semibold text-plate no-underline hover:bg-emerald-deep"
               >
-                Set up your survey →
+                Join the Jesus Following Index →
               </Link>
               <a
                 href="#try"
@@ -135,7 +135,7 @@ export default function Home() {
                   href="/join"
                   className="rounded-lg border-2 border-emerald bg-emerald px-5 py-3 text-[14px] font-semibold text-plate no-underline hover:bg-emerald-deep"
                 >
-                  Start your own →
+                  Join the Jesus Following Index →
                 </Link>
                 <Link href="/tour" className="rounded-lg border border-ink px-5 py-3 text-[14px] font-semibold text-ink no-underline hover:bg-ink hover:text-paper">
                   How does it work? →

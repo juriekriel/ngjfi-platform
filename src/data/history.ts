@@ -33,7 +33,7 @@ export const ERAS: Era[] = [
     window: "late 2024 → Jan 2025",
     title: "The question nobody could answer",
     standfirst:
-      "A coalition of thirty-plus organisations adopted one goal — everyone in the next generation with a real opportunity to follow Jesus by 2033. A goal that size needs a scoreboard. There wasn't one.",
+      "A coalition of thirty-plus organizations adopted one goal — everyone in the next generation with a real opportunity to follow Jesus by 2033. A goal that size needs a scoreboard. There wasn't one.",
     marker: { figure: "2033", caption: "the first milestone, not the finish line" },
     beats: [
       {
@@ -94,7 +94,7 @@ export const ERAS: Era[] = [
     window: "2025 → early 2026",
     title: "The wall",
     standfirst:
-      "The original plan was a centralised, seven-year, fifty-country study of under-30s, run annually against 200,000 respondents. Three constraints killed it — and it is worth being precise about which, because the pivot only makes sense against them.",
+      "The original plan was a centralized, seven-year, fifty-country study of under-30s, run annually against 200,000 respondents. Three constraints killed it — and it is worth being precise about which, because the pivot only makes sense against them.",
     marker: { figure: "$43M", caption: "what a comparable 22-country study actually cost" },
     beats: [
       {
@@ -110,7 +110,7 @@ export const ERAS: Era[] = [
       {
         when: "Method",
         title: "Forcing it would have destroyed the thing it was for",
-        body: "A global study on an inadequate budget means snowball sampling and systematic selection bias — which wrecks comparability across years and regions. Comparability was the entire point. OneHope's research team signalled real hesitancy about the model.",
+        body: "A global study on an inadequate budget means snowball sampling and systematic selection bias — which wrecks comparability across years and regions. Comparability was the entire point. OneHope's research team signaled real hesitancy about the model.",
         consequence: "The honest conclusion: the study as designed could not be done well, and doing it badly was worse than not doing it.",
       },
     ],
@@ -121,7 +121,7 @@ export const ERAS: Era[] = [
     window: "May 2026",
     title: "The pivot — from research project to shared standard",
     standfirst:
-      "Stop being an expensive data-gathering entity. Become the backbone organisation that manages a global metric standard — and give the measure away.",
+      "Stop being an expensive data-gathering entity. Become the backbone organization that manages a global metric standard — and give the measure away.",
     marker: { figure: "$350K", caption: "what the standard costs, against millions for the study" },
     beats: [
       {
@@ -132,7 +132,7 @@ export const ERAS: Era[] = [
       {
         when: "The economics",
         title: "Everything gets easier at once",
-        body: "Cost falls from millions to roughly $350K. Regulatory liability moves to the partners who already hold the parental-consent relationships. And funders get something fundable: a platform, a training pipeline and a publication — not an open-ended field-research cheque.",
+        body: "Cost falls from millions to roughly $350K. Regulatory liability moves to the partners who already hold the parental-consent relationships. And funders get something fundable: a platform, a training pipeline and a publication — not an open-ended field-research check.",
       },
       {
         when: "The instrument",
@@ -143,7 +143,7 @@ export const ERAS: Era[] = [
       {
         when: "The assets",
         title: "Three things, not one",
-        body: "The dashboard every organisation reads its own results in. A pipeline of certified facilitators — two hundred by 2029, reaching a hundred thousand young people. And an annual anchor publication: State of Jesus Following in the Next Generation, first edition 2028.",
+        body: "The dashboard every organization reads its own results in. A pipeline of certified facilitators — two hundred by 2029, reaching a hundred thousand young people. And an annual anchor publication: State of Jesus Following in the Next Generation, first edition 2028.",
       },
     ],
   },
@@ -153,18 +153,18 @@ export const ERAS: Era[] = [
     window: "May 2026",
     title: "Who actually carries it",
     standfirst:
-      "In parallel the operational base grew from three pilot organisations to ten committed Year-1 partners, each with a named executive lead.",
+      "In parallel the operational base grew from three pilot organizations to ten committed Year-1 partners, each with a named executive lead.",
     marker: { figure: "±4.4%", caption: "target regional margin of error, at n = 400–500" },
     beats: [
       {
         when: "The partners",
-        title: "Ten organisations, named and committed",
+        title: "Ten organizations, named and committed",
         body: "NXT Move · Word of Life · KDEC/GKPN · OneHope · Global Children's Forum · Convoy of Hope · Dare2Share · Cru · World Evangelical Alliance · Youth for Christ / YouthCompass.",
       },
       {
         when: "The infrastructure",
         title: "Research direction, technical partner, operational engine",
-        body: "Dr. Matthew Niermann as Research Director. Eido Research as technical partner — 100+ faith-based organisations and 500,000+ respondents processed. The Institute for Great Commission Research at CBU as operational engine. Ulrich Lombard as Collaboration Research Coordinator, the day-to-day bridge.",
+        body: "Dr. Matthew Niermann as Research Director. Eido Research as technical partner — 100+ faith-based organizations and 500,000+ respondents processed. The Institute for Great Commission Research at CBU as operational engine. Ulrich Lombard as Collaboration Research Coordinator, the day-to-day bridge.",
       },
       {
         when: "The method",
@@ -185,12 +185,12 @@ export const ERAS: Era[] = [
       {
         when: "The decisions",
         title: "Public repo, versioned schema, anonymous respondents",
-        body: "Next.js and TypeScript on Netlify, Supabase for Postgres, row-level security and auth. Database schema lives as versioned migrations in the repo, never hand-edited. White-labelling is path-based. Respondents are anonymous with no account; organisation admins are verified by matching their email domain to their website.",
+        body: "Next.js and TypeScript on Netlify, Supabase for Postgres, row-level security and auth. Database schema lives as versioned migrations in the repo, never hand-edited. White-labeling is path-based. Respondents are anonymous with no account; organization admins are verified by matching their email domain to their website.",
       },
       {
         when: "What works",
         title: "The whole loop, end to end",
-        body: "The respondent survey in English and Spanish, one question per screen, white-labelled. The organisation dashboard with index score, journey funnel, both lenses, the 3 × 4 matrix and annual trend — aggregates only. Collab Intelligence across every organisation. A scoring engine with a SQL mirror so the database and the app can never disagree.",
+        body: "The respondent survey in English and Spanish, one question per screen, white-labeled. The organization dashboard with index score, journey funnel, both lenses, the 3 × 4 matrix and annual trend — aggregates only. Collab Intelligence across every organization. A scoring engine with a SQL mirror so the database and the app can never disagree.",
       },
       {
         when: "Instrument v1",
@@ -218,7 +218,7 @@ export const OPEN_QUESTIONS: { q: string; why: string }[] = [
   },
   {
     q: "Should a skipped question count as zero, or as not-asked?",
-    why: "Now that the survey adapts, Formation and Multiplication describe the people who reached those tiers rather than the whole sample. That makes the funnel honest per-item and harder to compare between organisations. Currently: not-asked.",
+    why: "Now that the survey adapts, Formation and Multiplication describe the people who reached those tiers rather than the whole sample. That makes the funnel honest per-item and harder to compare between organizations. Currently: not-asked.",
   },
   {
     q: "The Jesus Following Index starts at 13–30 — which cohort comes second?",

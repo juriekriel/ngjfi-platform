@@ -158,7 +158,7 @@ export default function SurveyPage() {
                 Try it on the phone →
               </Link>
               <Link href="/join" className="rounded-lg border border-ink px-5 py-3 text-[14px] font-semibold text-ink no-underline hover:bg-ink hover:text-paper">
-                Start your own →
+                Join the Jesus Following Index →
               </Link>
             </div>
           </div>
@@ -265,7 +265,7 @@ export default function SurveyPage() {
           <GradientRule className="mb-8" />
           <h2 className="text-[27px] font-bold leading-tight tracking-tight">Ready to hear from your young people?</h2>
           <p className="mt-3 max-w-measure text-[16px] leading-relaxed text-ink-2">
-            Put your own logo and colour on it, share one link, and watch your dashboard fill in as answers arrive.
+            Put your own logo and color on it, share one link, and watch your dashboard fill in as answers arrive.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

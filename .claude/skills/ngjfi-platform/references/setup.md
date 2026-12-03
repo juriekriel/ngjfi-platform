@@ -130,7 +130,7 @@ and open the URL it prints.
 
 ## Supabase access
 
-Both collaborators are members of the **NextGen Global Collab** organisation on Supabase
+Both collaborators are members of the **Next Gen Global Collab** organisation on Supabase
 (project `ngjfi-platform`, ref `whtbfhbhkhwfmeekvmxq`):
 
 - Jurie — Owner

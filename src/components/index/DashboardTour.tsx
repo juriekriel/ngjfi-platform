@@ -22,6 +22,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { WELCOME_MINUTES } from "@/lib/instrument";
 
 type Step = {
   target?: string;
@@ -153,7 +154,7 @@ export default function DashboardTour({
               This makes a new link with its own QR code. Tick <b>Test</b> to try it yourself first — test answers never count anywhere and are deleted
               after a week.
             </p>
-            <p>About seven minutes on a phone, works on a weak signal, and nobody needs an account.</p>
+            <p>About {WELCOME_MINUTES} minutes on a phone, works on a weak signal, and nobody needs an account.</p>
           </>
         ),
       },
@@ -204,7 +205,7 @@ export default function DashboardTour({
         title: "Overlay the Collab",
         body: (
           <p>
-            Lay the pooled picture from every ministry in the NextGen Global Collab over your own, cell by cell. Comparison uses all {orgName} surveys together — a
+            Lay the pooled picture from every ministry in the Next Gen Global Collab over your own, cell by cell. Comparison uses all {orgName} surveys together — a
             single survey is never compared on its own.
           </p>
         ),

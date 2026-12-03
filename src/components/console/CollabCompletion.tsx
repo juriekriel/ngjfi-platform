@@ -30,7 +30,7 @@ export default function CollabCompletion({ sb }: { sb: SupabaseClient | null }) 
 
   if (err) return <p className="text-[14px] text-vermillion">{err}</p>;
   if (!rows) return <p className="text-[14px] text-ink-2">Loading…</p>;
-  if (rows.length === 0) return <p className="text-[14px] text-ink-2">No live organisations yet.</p>;
+  if (rows.length === 0) return <p className="text-[14px] text-ink-2">No live organizations yet.</p>;
 
   const t = rows.reduce((a, r) => ({ s: a.s + r.started, c: a.c + r.completed, b: a.b + r.rate_base }), { s: 0, c: 0, b: 0 });
   return (
@@ -38,7 +38,7 @@ export default function CollabCompletion({ sb }: { sb: SupabaseClient | null }) 
       <table className="w-full min-w-[34rem] text-[13.5px]">
         <thead>
           <tr className="text-left text-[11px] uppercase tracking-wider text-muted">
-            <th className="py-1 font-medium">Organisation</th>
+            <th className="py-1 font-medium">Organization</th>
             <th className="py-1 text-right font-medium">Started</th>
             <th className="py-1 text-right font-medium">Finished</th>
             <th className="py-1 text-right font-medium">Rate</th>
@@ -58,7 +58,7 @@ export default function CollabCompletion({ sb }: { sb: SupabaseClient | null }) 
             </tr>
           ))}
           <tr className="font-semibold">
-            <td className="py-1.5">All live organisations</td>
+            <td className="py-1.5">All live organizations</td>
             <td className="tabular py-1.5 text-right">{t.s}</td>
             <td className="tabular py-1.5 text-right">{t.c}</td>
             <td className="tabular py-1.5 text-right">{t.b > 0 ? pct(t.c / t.b) : "—"}</td>
@@ -68,7 +68,7 @@ export default function CollabCompletion({ sb }: { sb: SupabaseClient | null }) 
       </table>
       <p className="mt-2 text-[12px] text-muted">
         Rates count only surveys started more than two days ago, and show once 10 have had time to finish. The attention
-        check is for researchers — organisations never see it.
+        check is for researchers — organizations never see it.
       </p>
     </div>
   );

@@ -183,7 +183,7 @@ export default function AccessForm() {
           </>
         ) : (
           <>
-            Use your organisation&apos;s email address — the one on your website domain. That is what
+            Use your organization&apos;s email address — the one on your website domain. That is what
             the platform verifies against.
           </>
         )}

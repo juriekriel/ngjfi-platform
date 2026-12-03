@@ -152,7 +152,7 @@ export default function ConsultDrawer({
               />
             </label>
             <p className="border-l-2 border-rule pl-3 text-[13px] leading-relaxed text-ink-2">
-              What is sent: your question, your organisation&apos;s name, your sign-in email and the
+              What is sent: your question, your organization&apos;s name, your sign-in email and the
               view above. No respondent&apos;s answers go with it — there are none to send.
             </p>
             {status === "error" && err && <p className="text-[13px] text-vermillion">{err}</p>}

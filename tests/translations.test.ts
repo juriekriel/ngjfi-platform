@@ -158,3 +158,24 @@ test("translated screen text keeps every {placeholder}", () => {
     for (const [k, v] of Object.entries(ui)) assert.equal(ph(v as string), ph(en.ui[k] ?? ""), `${l.code} ui:${k}`);
   }
 });
+
+test("translation email: from Ulrich, names the CSV, explains the process, carries the booking link", async () => {
+  const { translationEmail, mailtoLink, TRANSLATION_BOOKING_URL } = await import("../src/lib/translations.ts");
+  const draft = translationEmail({ language: "French", stage: "translating", file: "jfindx-survey-fr-v7.csv", lines: 210, minutes: 7, ages: "13–30" });
+  assert.match(draft.subject, /review the French/);
+  assert.match(draft.body, /aged 13–30/);
+  assert.match(draft.body, /jfindx-survey-fr-v7\.csv/);
+  assert.match(draft.body, /machine translation/);
+  assert.match(draft.body, /Ulrich Lombard/);
+  assert.match(draft.body, /reply to this email with it attached/);
+  assert.match(draft.body, /\{curly brackets\}/);
+  assert.match(draft.body, /"scored"/);
+  assert.ok(draft.body.includes(TRANSLATION_BOOKING_URL));
+  assert.ok(!/\b[Tt]he Index\b/.test(draft.body), "always the full name");
+  const fresh = translationEmail({ language: "Hausa", stage: "aspirational", file: "jfindx-survey-ha-v7-starter.csv", lines: 210, minutes: 7 });
+  assert.match(fresh.subject, /translate the Jesus Following Index into Hausa/);
+  assert.match(fresh.body, /column is empty/);
+  const link = mailtoLink(" leader@example.org ", draft.subject, draft.body);
+  assert.ok(link.startsWith("mailto:leader%40example.org?subject="));
+  assert.ok(decodeURIComponent(link.split("&body=")[1]).includes(TRANSLATION_BOOKING_URL));
+});

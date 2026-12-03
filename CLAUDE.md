@@ -22,7 +22,7 @@ These instructions replace the August 2026 version. They describe the platform a
 
 ## 1. What we are building
 
-A **progressive web app** at **jfindx.org**: a multi-tenant, white-labelled, crowdsourced faith-engagement measurement platform for the **Next Gen Global Collab** (30+ ministries). Its public name is **The Jesus Following Index**, always in full (never "the Index"); the line under the name is the Collab's goal, **"to see every young person have a real opportunity to follow Jesus by 2033."** It serves the Collab's goal: *to see every young person have a real opportunity to follow Jesus by 2033.*
+A **progressive web app** at **jfindx.org**: a multi-tenant, white-labelled, crowdsourced faith-engagement measurement platform for the **Next Gen Global Collab** (30+ ministries). Its public name is **The Jesus Following Index**, always in full (never "the Index"); the line under the name is **"a global measure of Jesus-following"**. It serves the Collab's goal: *to see every young person have a real opportunity to follow Jesus by 2033.*
 
 It launches measuring young people aged 13–30 and is designed from day one to grow into a tracker for every life stage.
 
@@ -153,11 +153,12 @@ Several people build here. The repo is the single source of truth.
 
 Clean research-dashboard aesthetic. Every colour lives once, in `:root` in `src/app/globals.css` (`docs/PALETTE.md`); never restate a hex in a component.
 
-- **Name and lockup:** "The *Jesus* Following Index" in the serif wordmark (Newsreader, italic *Jesus*), with **"to see every young person have a real opportunity to follow Jesus by 2033."** underneath (Nov 2026; no separate goal banner below the masthead, it would repeat the line), beside the rising mark (`public/icon-mark.svg`). Use `LOGO_TAGLINE` and `GOAL_LINE` from `src/components/site/Chrome.tsx`; never retype them.
+- **Name and lockup:** "The *Jesus* Following Index" in the serif wordmark (Newsreader, italic *Jesus*), with **"a global measure of Jesus-following"** underneath (Dec 2026; the goal sits in the footer, with no separate goal banner), beside the rising mark (`public/icon-mark.svg`). Use `LOGO_TAGLINE` and `GOAL_LINE` from `src/components/site/Chrome.tsx`; never retype them.
 - **Goal line:** "To see every young person have a real opportunity to follow Jesus by 2033."
 - **Colours:** ink `#22252B` · page `#F5F6F8` · cards `#FFFFFF` · rules `#E2E5EA` · coral `#FF7A47` (the single working colour; the code token is still named `emerald`) · green `#3F9D72` ("up" only) · blue `#2F80C4` (levels and benchmarks only) · violet `#8B5CF6` (a domain accent) · red `#C8283B` ("down" only). Coral → violet appears in the mark and the masthead buttons.
 - **Map levels:** strong ≥ 58 · emerging 42–57 · early < 42 · grey for no data.
 - **Type:** Inter Tight for every control and body text; tracked uppercase only for data captions; Newsreader only for the wordmark lockup; JetBrains Mono for tabular numbers.
+- **Spelling and names (Dec 2026):** US spelling in everything a person reads (organization, color, labeled, gray, program). Code identifiers, database names (`organisations`, `brand_color`, `own_organisation`) and locked instrument files keep their existing spelling. The Collab is always **Next Gen Global Collab**. One label for every link to /join: **"Join the Jesus Following Index →"**. Survey length is never typed: use `WELCOME_MINUTES` (or `NEXT_PUBLIC_SURVEY_MINUTES` on light client pages).
 - **UX:** mobile-first respondent flow; progressive disclosure; white-label cleanly overrides organisation-facing surfaces.
 
 ## 10. Definition of done

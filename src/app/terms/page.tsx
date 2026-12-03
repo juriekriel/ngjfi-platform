@@ -1,15 +1,15 @@
 import LegalPage from "@/components/site/LegalPage";
 
 export const metadata = {
-  title: "Terms for organisations — The Jesus Following Index",
-  description: "What an organisation agrees to when it runs the Jesus Following Index. Draft for review.",
+  title: "Terms for organizations — The Jesus Following Index",
+  description: "What an organization agrees to when it runs the Jesus Following Index. Draft for review.",
 };
 
 /** DRAFT terms for participating organisations — pending counsel and the Collab. */
 export default function TermsPage() {
   return (
     <LegalPage
-      kicker="Terms for organisations"
+      kicker="Terms for organizations"
       title="Running the Jesus Following Index as your own"
       updated="October 2026"
       sections={[
@@ -17,8 +17,8 @@ export default function TermsPage() {
           heading: "What you get",
           body: (
             <p>
-              The Jesus Following Index is free to run. You get the survey under your own name and colours, your own dashboard of grouped
-              results, and — once enough organisations near you take part — a comparison with your country and the
+              The Jesus Following Index is free to run. You get the survey under your own name and colors, your own dashboard of grouped
+              results, and — once enough organizations near you take part — a comparison with your country and the
               world.
             </p>
           ),
@@ -50,9 +50,9 @@ export default function TermsPage() {
           heading: "The shared picture",
           body: (
             <p>
-              Anonymous answers from every participating organisation are pooled so that everyone can see the same
-              picture. The public picture never names an organisation, and nothing is shown for a place until enough
-              people there have taken part. No organisation is ever ranked against another.
+              Anonymous answers from every participating organization are pooled so that everyone can see the same
+              picture. The public picture never names an organization, and nothing is shown for a place until enough
+              people there have taken part. No organization is ever ranked against another.
             </p>
           ),
         },
@@ -69,7 +69,7 @@ export default function TermsPage() {
           heading: "Removing answers",
           body: (
             <p>
-              Organisations cannot delete their own responses — if they could, the shared picture would stop being
+              Organizations cannot delete their own responses — if they could, the shared picture would stop being
               trustworthy. If answers were collected in error (for example, a link shared with the wrong group), ask the
               Collab and an administrator will remove them, with the reason recorded.
             </p>
@@ -79,7 +79,7 @@ export default function TermsPage() {
           heading: "Who runs it",
           body: (
             <p>
-              The Jesus Following Index is run for the Next Gen Global Collab by its backbone organisation. Who acts as controller of the
+              The Jesus Following Index is run for the Next Gen Global Collab by its backbone organization. Who acts as controller of the
               pooled data, and under which law, is being settled with counsel and will be stated here before pilots
               begin.
             </p>

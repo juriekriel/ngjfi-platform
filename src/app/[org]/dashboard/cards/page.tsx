@@ -6,7 +6,7 @@
  * A sheet of cards a ministry prints and hands out or pins up at a camp:
  * its name and colour, one line of invitation, a QR code for exactly one
  * link (the whole house, or one room), the short address for people who
- * can't scan, and the two promises (about 7 minutes; anonymous). Printed
+ * can't scan, and the two promises (about WELCOME_MINUTES minutes; anonymous). Printed
  * from the browser — A4 or US Letter, 1, 4 or 8 cards per sheet.
  *
  * QR codes are drawn on the device (QrCode.tsx). Room names show only for
@@ -18,6 +18,8 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { getSupabaseBrowser } from "@/lib/supabaseClient";
 import QrCode from "@/components/index/QrCode";
+/** Survey length from the live instrument, set at build time in next.config.mjs (keeps the instrument out of this bundle). */
+const WELCOME_MINUTES = process.env.NEXT_PUBLIC_SURVEY_MINUTES;
 
 type Org = { name: string; brand_color: string | null; logo_url: string | null };
 
@@ -68,7 +70,7 @@ function Cards({ org: slug }: { org: string }) {
         <p className="font-mono text-[11px] uppercase tracking-wider text-ink-2">{name} · printable cards</p>
         <h1 className="mt-2 text-[24px] font-bold tracking-tight">This survey needs consent first</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
-          Its QR cards appear once an organisation admin has confirmed consent for your organisation and for this survey —
+          Its QR cards appear once an organization admin has confirmed consent for your organization and for this survey —
           on the survey&apos;s card in your dashboard. No consent, no participation.
         </p>
         <a href={`/${slug}/dashboard`} className="mt-5 inline-block rounded-lg bg-ink px-4 py-2.5 text-[14px] font-semibold text-paper no-underline">
@@ -137,7 +139,7 @@ function Cards({ org: slug }: { org: string }) {
             </div>
             <div className="w-full">
               <p className={`${perSheet === 8 ? "text-[10px]" : "text-[13px]"} font-mono font-medium`}>{short}</p>
-              <p className={`${perSheet === 8 ? "text-[9px]" : "text-[12px]"} mt-1 text-ink-2`}>About 7 minutes · anonymous · works offline</p>
+              <p className={`${perSheet === 8 ? "text-[9px]" : "text-[12px]"} mt-1 text-ink-2`}>About {WELCOME_MINUTES} minutes · anonymous · works offline</p>
               {perSheet !== 8 && <p className="mt-2 font-mono text-[9px] uppercase tracking-wider text-muted">powered by The Jesus Following Index · jfindx.org</p>}
             </div>
           </article>

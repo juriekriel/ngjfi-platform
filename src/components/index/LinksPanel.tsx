@@ -275,13 +275,13 @@ export function LinkForm({
         <div>
           <label htmlFor="link-welcome" className="font-mono text-[9px] uppercase tracking-wider text-muted">Welcome · before question one</label>
           <textarea id="link-welcome" rows={3} maxLength={600} value={welcome} onChange={(e) => setWelcome(e.target.value)}
-            placeholder="Leave empty for your organisation's welcome"
+            placeholder="Leave empty for your organization's welcome"
             className="mt-1 w-full rounded-lg border border-rule px-3 py-2 text-sm" />
         </div>
         <div>
           <label htmlFor="link-closing" className="font-mono text-[9px] uppercase tracking-wider text-muted">Closing · after the last answer</label>
           <textarea id="link-closing" rows={3} maxLength={600} value={closing} onChange={(e) => setClosing(e.target.value)}
-            placeholder="Leave empty for your organisation's thank-you"
+            placeholder="Leave empty for your organization's thank-you"
             className="mt-1 w-full rounded-lg border border-rule px-3 py-2 text-sm" />
           <p className="mt-1 text-[12px] leading-snug text-muted">
             Shown to everyone who answers through this link. Don&apos;t include names or contact details of young people.

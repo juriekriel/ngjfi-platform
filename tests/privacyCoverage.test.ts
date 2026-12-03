@@ -35,7 +35,7 @@ test("/privacy names every session field the active instrument stores", () => {
 });
 
 test("/privacy also names what every session records regardless of the instrument", () => {
-  for (const words of ["language you used", "when you answered", "version of the survey", "organisation"]) {
+  for (const words of ["language you used", "when you answered", "version of the survey", "organization"]) {
     assert.ok(page.includes(words), `/privacy should mention "${words}"`);
   }
 });

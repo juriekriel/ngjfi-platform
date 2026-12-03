@@ -47,7 +47,7 @@ export default function CoverageMap() {
         viewBox={`0 0 ${WORLD_VIEWBOX.w} ${WORLD_VIEWBOX.h}`}
         className="mt-3 w-full"
         role="img"
-        aria-label="World map, countries shaded by how many organisations there have already joined the waitlist"
+        aria-label="World map, countries shaded by how many organizations there have already joined the waitlist"
       >
         {WORLD_FEATURES.map((f, i) => {
           const n = f.c ? byCode.get(f.c) : undefined;
