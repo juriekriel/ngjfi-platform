@@ -158,6 +158,7 @@ Clean research-dashboard aesthetic. Every colour lives once, in `:root` in `src/
 - **Colours:** ink `#22252B` · page `#F5F6F8` · cards `#FFFFFF` · rules `#E2E5EA` · coral `#FF7A47` (the single working colour; the code token is still named `emerald`) · green `#3F9D72` ("up" only) · blue `#2F80C4` (levels and benchmarks only) · violet `#8B5CF6` (a domain accent) · red `#C8283B` ("down" only). Coral → violet appears in the mark and the masthead buttons.
 - **Map levels:** strong ≥ 58 · emerging 42–57 · early < 42 · grey for no data.
 - **Type:** Inter Tight for every control and body text; tracked uppercase only for data captions; Newsreader only for the wordmark lockup; JetBrains Mono for tabular numbers.
+- **Spelling and names (Dec 2026):** US spelling in everything a person reads (organization, color, labeled, gray, program). Code identifiers, database names (`organisations`, `brand_color`, `own_organisation`) and locked instrument files keep their existing spelling. The Collab is always **Next Gen Global Collab**. One label for every link to /join: **"Join the Jesus Following Index →"**. Survey length is never typed: use `WELCOME_MINUTES` (or `NEXT_PUBLIC_SURVEY_MINUTES` on light client pages).
 - **UX:** mobile-first respondent flow; progressive disclosure; white-label cleanly overrides organisation-facing surfaces.
 
 ## 10. Definition of done

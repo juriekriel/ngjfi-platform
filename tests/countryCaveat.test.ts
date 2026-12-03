@@ -43,7 +43,7 @@ test("every country map carries the caveat, because the map itself renders it", 
 
 test("the front page: who it's for, what you do, what they see, and the caveat beside country comparisons", () => {
   const home = read("src/app/page.tsx");
-  assert.match(home, /Set up your survey →/);
+  assert.match(home, /Join the Jesus Following Index →/);
   assert.ok(!home.includes("Start your journey"), "the main button names the leader's action, not a faith journey");
   assert.match(home, /\{AGE_RANGE\}/, "the age range comes from the instrument, never typed");
   assert.ok(!/1[0-9]–[2-9][0-9]/.test(home), "no age range typed into the front page");

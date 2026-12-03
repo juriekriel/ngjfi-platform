@@ -30,7 +30,7 @@ function csvCell(v: string | number | null): string {
 /** Builds a CSV of per-item aggregates and triggers a browser download. */
 export function exportItemsCsv(dash: ExportDash, filenameStem: string): void {
   const rows: string[][] = [
-    ["organisation", "season_start", "season_end", "n_total", "item_key", "item_label", "domain", "tier", "mean_1_5", "item_n"],
+    ["organization", "season_start", "season_end", "n_total", "item_key", "item_label", "domain", "tier", "mean_1_5", "item_n"],
   ];
   const seasonStart = dash.season?.start ?? "";
   const seasonEnd = dash.season?.end ?? "";

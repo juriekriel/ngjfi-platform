@@ -1,7 +1,7 @@
 # NGJFI Platform — *the Jesus Following Index*
 
 The **Next Gen Jesus-Following Index**: a multi-tenant, white-labelled, crowdsourced
-faith-engagement measurement platform for the NextGen Global Collab. One shared survey
+faith-engagement measurement platform for the Next Gen Global Collab. One shared survey
 instrument, a per-organisation dashboard, and an aggregate "Collab Intelligence" layer —
 privacy-first, translation-ready, and careful never to overclaim.
 

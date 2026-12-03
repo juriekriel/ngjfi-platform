@@ -35,7 +35,7 @@ const ui = Inter_Tight({
 export const metadata: Metadata = {
   title: "The Jesus Following Index",
   description:
-    "One instrument any organisation can run as their own, so the whole movement finally reads the same scoreboard. Built by the Next Gen Global Collab on the road to 2033.",
+    "One instrument any organization can run as their own, so the whole movement finally reads the same scoreboard. Built by the Next Gen Global Collab on the road to 2033.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

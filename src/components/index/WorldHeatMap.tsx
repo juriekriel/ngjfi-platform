@@ -60,7 +60,7 @@ export default function WorldHeatMap({
         viewBox={`0 0 ${WORLD_VIEWBOX.w} ${WORLD_VIEWBOX.h}`}
         className="w-full"
         role="img"
-        aria-label="World map, countries coloured by score where enough responses have been collected"
+        aria-label="World map, countries colored by score where enough responses have been collected"
       >
         {WORLD_FEATURES.map((f, i) => {
           const active = f.c ? byCode.has(f.c) : false;

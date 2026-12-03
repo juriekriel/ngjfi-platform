@@ -27,16 +27,16 @@ test("the front page: no under-18s tile, no figures, a door to the demo", () => 
   assert.ok(!code(home).includes('t: "Safe for under-18s"'), "no under-18s benefit tile");
   assert.ok(!/from "@\/lib\/sample"/.test(home + read("src/components/site/SeeADemoCard.tsx")), "no sample figures on the front page");
   assert.match(home, /<SeeADemoCard/);
-  for (const v of ["ministry", "organisation", "church"]) assert.match(read("src/components/site/SeeADemoCard.tsx"), new RegExp(`view: "${v}"`));
+  for (const v of ["ministry", "organization", "church"]) assert.match(read("src/components/site/SeeADemoCard.tsx"), new RegExp(`view: "${v}"`));
 });
 
 test("/see-a-demo: three tabs, the global view, and the call to action — in that order", () => {
   const demo = code(read("src/app/see-a-demo/DemoExperience.tsx"));
   for (const s of ["SAMPLE_MINISTRY", "SAMPLE_ORG", "SAMPLE_CHURCH"]) assert.ok(demo.includes(s), s);
-  for (const t of ['tab: "Ministry"', 'tab: "Organisation"', 'tab: "Church"']) assert.ok(demo.includes(t), t);
+  for (const t of ['tab: "Ministry"', 'tab: "Organization"', 'tab: "Church"']) assert.ok(demo.includes(t), t);
   assert.match(demo, /See it as a:/);
   assert.match(demo, /role="tablist"/);
-  const order = ['role="tablist"', "<Season", "<LazyLiveSnapshot", "You can see this for your", "Join free"].map((m) => demo.indexOf(m));
+  const order = ['role="tablist"', "<Season", "<LazyLiveSnapshot", "You can see this for your", "Join the Jesus Following Index →"].map((m) => demo.indexOf(m));
   order.forEach((i, k) => assert.ok(i > 0, `marker ${k}`));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.match(demo, /href="\/join"/);

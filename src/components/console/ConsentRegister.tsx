@@ -63,7 +63,7 @@ function matches(f: string, o: OrgRow, s: Survey): boolean {
 }
 
 function csv(rows: OrgRow[]): string {
-  const head = ["organisation", "org_consent", "org_consent_by", "org_consent_at", "survey", "state", "countries", "age_bands", "includes_minors", "method", "ethics_reference", "local_advice_reference", "confirmed_by", "confirmed_at", "statement_version", "why_consent_version", "revoked_at", "revoke_reason"];
+  const head = ["organization", "org_consent", "org_consent_by", "org_consent_at", "survey", "state", "countries", "age_bands", "includes_minors", "method", "ethics_reference", "local_advice_reference", "confirmed_by", "confirmed_at", "statement_version", "why_consent_version", "revoked_at", "revoke_reason"];
   // Quote every cell, and defuse anything a spreadsheet would run as a formula
   // (references and reasons are typed by organisation admins).
   const q = (v: unknown) => {
@@ -134,8 +134,8 @@ export default function ConsentRegister({ sb }: { sb: SupabaseClient | null }) {
         <table className="w-full min-w-[44rem] text-[13.5px]">
           <thead>
             <tr className="text-left text-[11px] uppercase tracking-wider text-muted">
-              <th className="py-1.5 font-medium">Organisation</th>
-              <th className="py-1.5 font-medium">Organisation consent</th>
+              <th className="py-1.5 font-medium">Organization</th>
+              <th className="py-1.5 font-medium">Organization consent</th>
               <th className="py-1.5 text-right font-medium">Surveys</th>
               <th className="py-1.5 text-right font-medium">Consented</th>
               <th className="py-1.5 text-right font-medium">Not</th>
@@ -204,7 +204,7 @@ export default function ConsentRegister({ sb }: { sb: SupabaseClient | null }) {
       </div>
       <p className="text-[12px] text-muted">
         Staff names and dates only — nothing about any young person. Consent records themselves stay with each
-        organisation.
+        organization.
       </p>
     </div>
   );

@@ -90,7 +90,7 @@ export default function SharedViewPage({ params }: { params: { token: string } }
     return (
       <Notice
         title="This link isn't available"
-        body="It may have expired or been switched off by the organisation that shared it. Ask them for a new one."
+        body="It may have expired or been switched off by the organization that shared it. Ask them for a new one."
       />
     );
 
@@ -199,8 +199,8 @@ export default function SharedViewPage({ params }: { params: { token: string } }
               <WorldHeatMap countries={map.countries} tier={tier} reached={map.reached} gate={map.country_gate} />
               <p className="text-[13px] leading-relaxed text-ink-2">
                 {map.published
-                  ? `Each country's colour is everyone there who has completed the Jesus Following Index — from any organisation — and appears once ${map.country_gate.toLocaleString()} have. `
-                  : "Country colours appear once the Collab publishes its shared view. "}
+                  ? `Each country's color is everyone there who has completed the Jesus Following Index — from any organization — and appears once ${map.country_gate.toLocaleString()} have. `
+                  : "Country colors appear once the Collab publishes its shared view. "}
                 Outlined countries are where {inRoom ? "this survey" : org.name} reached {floor.toLocaleString()} or more people.
               </p>
             </div>
@@ -209,7 +209,7 @@ export default function SharedViewPage({ params }: { params: { token: string } }
               <p className="text-[20px] font-semibold">{d.n} of {floor} needed before we show a score</p>
               <p className="max-w-lg text-[14.5px] leading-relaxed text-ink-2">
                 {inRoom
-                  ? "A single survey holds its own floor, because a small group is exactly where a score could point back to a person. These responses already count toward the organisation's overall results."
+                  ? "A single survey holds its own floor, because a small group is exactly where a score could point back to a person. These responses already count toward the organization's overall results."
                   : "A floor the whole platform holds to. Below this many people an average risks pointing back to one or two real young people, so nothing derived is shown."}
               </p>
             </div>

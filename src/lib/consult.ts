@@ -33,7 +33,7 @@ export type ConsultContext = {
 };
 
 export function consultContext(v: ConsultView): ConsultContext {
-  const scope = v.tab === "collab" ? "Collab Intelligence · every organisation" : v.roomName ? `${v.orgName} · ${v.roomName}` : `${v.orgName} · all surveys`;
+  const scope = v.tab === "collab" ? "Collab Intelligence · every organization" : v.roomName ? `${v.orgName} · ${v.roomName}` : `${v.orgName} · all surveys`;
   const viewLabel =
     v.view === "heatmap"
       ? `Heat map, ${v.tierLabel}`
@@ -59,7 +59,7 @@ export function consultSuggestions(v: ConsultView): string[] {
   const tier = v.tierLabel;
   if (v.view === "heatmap")
     return [
-      "Why is our country still grey on the map?",
+      "Why is our country still gray on the map?",
       `What does ${tier} look like in the countries that are active?`,
       "How do we help our country reach the threshold?",
     ];
@@ -73,12 +73,12 @@ export function consultSuggestions(v: ConsultView): string[] {
     return [
       "Why do some localities reach their target once and then drop?",
       "What helps a locality re-engage year on year?",
-      "Which languages should we prioritise translating next?",
+      "Which languages should we prioritize translating next?",
     ];
   if (v.tab === "collab")
     return [
       "Why does Multiplication drop so sharply across the Collab?",
-      "Where do organisations usually differ most?",
+      "Where do organizations usually differ most?",
       "What should we focus on next season?",
     ];
   return [

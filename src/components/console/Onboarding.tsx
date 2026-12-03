@@ -103,7 +103,7 @@ export function ApplicationsBand({
     <Band
       letter="A"
       title="Applications"
-      gloss="Everyone who has asked to come in — through “Join the Jesus Following Index”, an access request, or by setting their ministry up themselves. Each becomes a working organisation with one action."
+      gloss="Everyone who has asked to come in — through “Join the Jesus Following Index”, an access request, or by setting their ministry up themselves. Each becomes a working organization with one action."
       figure={apps ? `${apps.join.length + apps.access.length + apps.pending_orgs.length} waiting` : "…"}
     >
       {err && <p className="text-[13px] text-vermillion">{err}</p>}
@@ -127,7 +127,7 @@ export function ApplicationsBand({
       ) : (
         <div className="mb-4">
           <Action primary onClick={() => setCreating({ kind: "new", name: "", email: "", country: "" })}>
-            + Add an organisation
+            + Add an organization
           </Action>
         </div>
       )}
@@ -174,7 +174,7 @@ export function ApplicationsBand({
                     meta={when(a.created_at)}
                   >
                     <span className="flex gap-2">
-                      <button onClick={() => setCreating({ kind: "join", id: a.id, name: a.org_name, email: a.email, country: a.country ?? "" })} className="rounded-md bg-emerald px-2.5 py-1 text-[12.5px] font-semibold text-plate hover:bg-emerald-deep">Create organisation</button>
+                      <button onClick={() => setCreating({ kind: "join", id: a.id, name: a.org_name, email: a.email, country: a.country ?? "" })} className="rounded-md bg-emerald px-2.5 py-1 text-[12.5px] font-semibold text-plate hover:bg-emerald-deep">Create organization</button>
                       <button onClick={() => decline("join", a.id)} className="rounded-md border border-rule-2 px-2.5 py-1 text-[12.5px] font-semibold text-ink-2 hover:border-ink hover:text-ink">Decline</button>
                     </span>
                   </Row>
@@ -192,7 +192,7 @@ export function ApplicationsBand({
                 {apps.access.map((a) => (
                   <Row key={a.id} label={<><b>{a.email}</b>{a.reason && <span className="mt-0.5 block text-[12.5px] text-ink-2">{a.reason}</span>}</>} meta={when(a.created_at)}>
                     <span className="flex gap-2">
-                      <button onClick={() => setCreating({ kind: "access", id: a.id, name: "", email: a.email, country: "" })} className="rounded-md bg-emerald px-2.5 py-1 text-[12.5px] font-semibold text-plate hover:bg-emerald-deep">Create organisation</button>
+                      <button onClick={() => setCreating({ kind: "access", id: a.id, name: "", email: a.email, country: "" })} className="rounded-md bg-emerald px-2.5 py-1 text-[12.5px] font-semibold text-plate hover:bg-emerald-deep">Create organization</button>
                       <button onClick={() => decline("access", a.id)} className="rounded-md border border-rule-2 px-2.5 py-1 text-[12.5px] font-semibold text-ink-2 hover:border-ink hover:text-ink">Decline</button>
                     </span>
                   </Row>
@@ -202,7 +202,7 @@ export function ApplicationsBand({
               <p className="mt-1 text-[14px] text-ink-2">None.</p>
             )}
             <p className="mt-2 text-[12.5px] text-ink-2">
-              To attach a requester to an organisation that already exists, open it under “The roll” and add them to its team.
+              To attach a requester to an organization that already exists, open it under “The roll” and add them to its team.
             </p>
           </section>
         </div>
@@ -256,16 +256,16 @@ export function CreateOrgForm({
 
   return (
     <form onSubmit={submit} className="mb-6 rounded-xl border-2 border-ink bg-plate p-4 sm:p-5">
-      <p className="text-[16px] font-semibold">New organisation</p>
-      <p className="mt-1 text-[13px] text-ink-2">Creates the organisation, an active survey on the current instrument, and invites the owner.</p>
+      <p className="text-[16px] font-semibold">New organization</p>
+      <p className="mt-1 text-[13px] text-ink-2">Creates the organization, an active survey on the current instrument, and invites the owner.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <Field label="Organisation name">
+        <Field label="Organization name">
           <input required value={name} onChange={(e) => { setName(e.target.value); if (!shortTouched) setShort(suggestShortName(e.target.value)); }} className="w-full rounded-lg border border-rule-2 px-3 py-2 text-[14px]" />
         </Field>
         <Field label="Short name · its survey link, printed on QR cards — can't be changed later">
           <input required value={short} onChange={(e) => { setShortTouched(true); setShort(e.target.value.toLowerCase()); }} pattern="[a-z][a-z0-9-]{1,31}" className="w-full rounded-lg border border-rule-2 px-3 py-2 font-mono text-[14px]" />
         </Field>
-        <Field label="Owner's email · invited as organisation admin">
+        <Field label="Owner's email · invited as organization admin">
           <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-lg border border-rule-2 px-3 py-2 text-[14px]" />
         </Field>
         <Field label="Website domain · lets colleagues join by email domain">
@@ -285,7 +285,7 @@ export function CreateOrgForm({
       {err && <p className="mt-2 text-[13px] text-vermillion">{err}</p>}
       <div className="mt-4 flex gap-2">
         <button type="submit" disabled={busy} className="rounded-lg bg-emerald px-4 py-2.5 text-[14px] font-semibold text-plate hover:bg-emerald-deep disabled:opacity-50">
-          {busy ? "Creating…" : "Create organisation"}
+          {busy ? "Creating…" : "Create organization"}
         </button>
         <button type="button" onClick={onCancel} className="rounded-lg border border-rule-2 px-4 py-2.5 text-[14px] font-semibold text-ink hover:border-ink">Cancel</button>
       </div>
@@ -399,7 +399,7 @@ export function OrgManagePanel({ shortName, onChanged }: { shortName: string; on
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Website domain"><input value={row.website_domain ?? ""} onChange={set("website_domain")} className="rounded-lg border border-rule-2 px-3 py-2 text-[14px]" /></Field>
               <Field label="Country"><input value={row.country ?? ""} onChange={set("country")} className="rounded-lg border border-rule-2 px-3 py-2 text-[14px]" /></Field>
-              <Field label="Brand colour"><input value={row.brand_color ?? ""} onChange={set("brand_color")} placeholder="#1f5f8b" className="rounded-lg border border-rule-2 px-3 py-2 font-mono text-[14px]" /></Field>
+              <Field label="Brand color"><input value={row.brand_color ?? ""} onChange={set("brand_color")} placeholder="#1f5f8b" className="rounded-lg border border-rule-2 px-3 py-2 font-mono text-[14px]" /></Field>
               <Field label="Collab membership">
                 <select value={row.membership_tier ?? "external"} onChange={set("membership_tier")} className="rounded-lg border border-rule-2 bg-plate px-3 py-2 text-[14px]">
                   <option value="collab_member">Collab member</option>
@@ -491,14 +491,14 @@ export function NoHouse() {
     if (error) return setErr(error.message);
     const r = data as { ok: boolean; email_domain?: string; expected?: string };
     if (r.ok) window.location.href = `/${slug}/dashboard`;
-    else setErr(`Your email domain (${r.email_domain}) doesn't match that organisation's (${r.expected}).`);
+    else setErr(`Your email domain (${r.email_domain}) doesn't match that organization's (${r.expected}).`);
   }
 
   return (
     <Band
       letter="—"
-      title="Let's find your organisation"
-      gloss="You are signed in, but not yet attached to an organisation. Here is what you can do next."
+      title="Let's find your organization"
+      gloss="You are signed in, but not yet attached to an organization. Here is what you can do next."
     >
       {err && <p className="mb-3 text-[13.5px] text-vermillion">{err}</p>}
       {!ob && !err && <p className="text-[14px] text-muted">Checking…</p>}
@@ -507,7 +507,7 @@ export function NoHouse() {
         <div className="max-w-2xl space-y-5">
           {ob.domain_matches.length > 0 && (
             <div className="rounded-xl border-2 border-emerald bg-plate p-4">
-              <p className="text-[16px] font-semibold">Your email matches {ob.domain_matches.length === 1 ? "an organisation" : "these organisations"}</p>
+              <p className="text-[16px] font-semibold">Your email matches {ob.domain_matches.length === 1 ? "an organization" : "these organizations"}</p>
               <ul className="mt-2 space-y-2">
                 {ob.domain_matches.map((m) => (
                   <li key={m.slug} className="flex items-center justify-between gap-3">
@@ -544,7 +544,7 @@ export function NoHouse() {
               <div className="rounded-xl border border-rule bg-plate p-4">
                 <p className="text-[16px] font-semibold">Use your ministry email to set up</p>
                 <p className="mt-1 text-[14px] leading-relaxed text-ink-2">
-                  {ob.email} is a personal address, so we can&apos;t tie it to an organisation automatically. Sign in
+                  {ob.email} is a personal address, so we can&apos;t tie it to an organization automatically. Sign in
                   with your ministry&apos;s email, or <a href="/join">apply to join</a> and the Collab will set you up.
                 </p>
               </div>
@@ -679,7 +679,7 @@ export function SetupCalls() {
                 <>
                   <b>{c.org_name}</b> <span className="text-ink-2">· {c.role} · {c.email}</span>
                   <span className="mt-0.5 block text-[12.5px] text-ink-2">
-                    {[c.setup_call === "yes" ? "Yes" : "Maybe", c.country, c.reach_band, c.languages?.join("/"), c.status === "onboarded" ? "organisation created" : null]
+                    {[c.setup_call === "yes" ? "Yes" : "Maybe", c.country, c.reach_band, c.languages?.join("/"), c.status === "onboarded" ? "organization created" : null]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>

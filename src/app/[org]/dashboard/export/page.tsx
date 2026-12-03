@@ -102,7 +102,7 @@ export default function ExportPage() {
               Global heat map · {TIER_LABEL[tier]}
             </h3>
             <p className="mt-1 text-xs text-slate">
-              A country only appears in colour once enough people there have completed the Jesus Following Index.
+              A country only appears in color once enough people there have completed the Jesus Following Index.
             </p>
             <div className="mt-3">
               <WorldHeatMap countries={intel?.countries ?? []} tier={tier} />

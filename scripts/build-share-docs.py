@@ -12,7 +12,7 @@ coral eyebrows, JetBrains Mono for figures, the serif lockup only for the name.
 Content is drawn only from what the platform actually does (CLAUDE.md, the
 live instrument, the dashboards as built, the privacy notice and the consent
 resource at jfindx.org/resources/consent) — no invented statistics. The one
-dashboard figure shown is labelled "Demo figures". The sample question and its
+dashboard figure shown is labeled "Demo figures". The sample question and its
 answer labels are read from the LIVE instrument (src/lib/instrument.ts imports
 the same file) and the build fails if the survey length in the copy drifts
 from it ("About 8 minutes" today).
@@ -61,7 +61,7 @@ QR = (ROOT / "public/share/jfindx-qr.png").as_uri()
 J12_ROWS = [("Follow", "personal faith"), ("Mission", "outward"), ("World", "lived impact")]
 J12_COLS = ["Exposure", "Response", "Formation", "Multiplication"]
 J12_WORDS = [["heard of Jesus", "believes in Jesus", "being shaped", "helps others believe"],
-             ["aware of the call", "convinced it's theirs", "practising witness", "mobilising others"],
+             ["aware of the call", "convinced it's theirs", "practicing witness", "mobilizing others"],
              ["sees faith should matter", "believes faith matters", "choices reshaped", "changing their spheres"]]
 
 e = html.escape
@@ -272,7 +272,7 @@ def stages(d):
       <div class="grid4">
         <div class="stage st1"><div class="k">Stage 1</div><div class="t">Exposure</div><p>Hears of Jesus and senses faith should matter</p></div>
         <div class="stage st2"><div class="k">Stage 2</div><div class="t">Response</div><p>Believes, and owns the call personally</p></div>
-        <div class="stage st3"><div class="k">Stage 3</div><div class="t">Formation</div><p>Is being shaped, practises witness, makes new choices</p></div>
+        <div class="stage st3"><div class="k">Stage 3</div><div class="t">Formation</div><p>Is being shaped, practices witness, makes new choices</p></div>
         <div class="stage st4"><div class="k">Stage 4 &middot; the goal</div><div class="t">Multiplication</div><p>Helps others believe and changes the world around them</p></div>
       </div>
       <div class="success">Our measure of success: <span>Jesus-following that multiplies.</span></div>''')
@@ -293,7 +293,7 @@ def safe(d):
       <div class="grid4">
         <div class="card soft">{ICON["lock"]}<h3>Fully anonymous</h3><p>No names, emails, phone numbers, birthdays or IP addresses stored with answers. Age is a band.</p></div>
         <div class="card soft">{ICON["group"]}<h3>Groups only</h3><p>You never see one person&rsquo;s answers. No score shows under 10 people.</p></div>
-        <div class="card soft">{ICON["home"]}<h3>Your name on it</h3><p>Young people see your ministry&rsquo;s name, colour and logo, not ours.</p></div>
+        <div class="card soft">{ICON["home"]}<h3>Your name on it</h3><p>Young people see your ministry&rsquo;s name, color and logo, not ours.</p></div>
         <div class="card soft">{ICON["check"]}<h3>Consent built in</h3><p>Confirmed for your ministry and for every survey. Parental consent for 13&ndash;17s is gathered and held by you.</p></div>
       </div>
       <p class="note">Under 13 or over 30? The survey thanks them at the first question and keeps nothing. Consent guide, parent letter and script: <b>jfindx.org/resources/consent</b></p>''')
@@ -314,7 +314,7 @@ def phone_join():
     return f'''<div class="phone"><div class="in"><div class="word" style="font-size:22px">The <i>Jesus</i> Following Index</div>
       <div style="font-weight:800;font-size:28px;margin-top:18px">Join, free</div>
       <div class="lab">Your ministry email</div><div class="field">you@church.org</div>
-      <div class="lab">Organisation</div><div class="field">e.g. Northside Church</div>
+      <div class="lab">Organization</div><div class="field">e.g. Northside Church</div>
       <div class="lab">Your role</div><div class="field">e.g. Youth pastor</div>
       <div class="btn grad" style="margin-top:72px">Join &rarr;</div></div></div>'''
 
@@ -343,8 +343,8 @@ def how1(d):
     d.add(f'''<div class="split"><div class="l"><div class="eyebrow" style="margin-top:60px">How it works &middot; 1 of 2</div>
       <h1 class="md">From &ldquo;I&rsquo;m interested&rdquo; to your own page.</h1>
       <div class="steps">
-        <div class="step"><div class="num">1</div><div><h3>Join, free</h3><p>At jfindx.org/join: your ministry email, organisation and role. Sign in by email link, no password.</p></div></div>
-        <div class="step"><div class="num">2</div><div><h3>Set up, with help</h3><p>Your logo, colour and welcome. Confirm consent, then press &ldquo;+ Start a new survey&rdquo; for each group.</p></div></div>
+        <div class="step"><div class="num">1</div><div><h3>Join, free</h3><p>At jfindx.org/join: your ministry email, organization and role. Sign in by email link, no password.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h3>Set up, with help</h3><p>Your logo, color and welcome. Confirm consent, then press &ldquo;+ Start a new survey&rdquo; for each group.</p></div></div>
       </div></div><div class="phones">{phone_join()}{phone_page()}</div></div>''')
 
 def how2(d):
@@ -370,7 +370,7 @@ def pattern(d):
       <h1>The missing leg of Collective Impact.</h1>
       <p class="lead">Stanford&rsquo;s Collective Impact names five conditions a coalition needs. The Collab has four. The Jesus Following Index builds the fifth: <b>shared measurement</b>.</p>
       <div class="grid3">
-        <div class="card"><h3>Gallup Q12</h3><p>Twelve questions in a four-level hierarchy, run by organisations across 50+ industries and benchmarked against a global database.</p></div>
+        <div class="card"><h3>Gallup Q12</h3><p>Twelve questions in a four-level hierarchy, run by organizations across 50+ industries and benchmarked against a global database.</p></div>
         <div class="card"><h3>Global Flourishing Study</h3><p>Harvard, Baylor and Gallup: a shared index across 22 countries. The model of a common measure, if not the budget.</p></div>
         <div class="card"><h3>World Vision &middot; Hope &amp; Love</h3><p>A validated tool measuring how children experience God&rsquo;s love, released in 2025. The faith sector already does this.</p></div>
       </div>''')
@@ -383,7 +383,7 @@ def road(d):
       <h1 style="color:#fff">One measure, owned by everyone. About $1M through 2033.</h1>
       <div class="grid4" style="margin-top:40px">
         <div class="card"><h3>The Collab</h3><p>Owns the project, the relationships and the people.</p></div>
-        <div class="card"><h3>NXT Move</h3><p>The Collab&rsquo;s appointed backbone organisation; stewards the Jesus Following Index.</p></div>
+        <div class="card"><h3>NXT Move</h3><p>The Collab&rsquo;s appointed backbone organization; stewards the Jesus Following Index.</p></div>
         <div class="card"><h3>Eido Research</h3><p>The survey and intelligence engine.</p></div>
         <div class="card"><h3>Every ministry</h3><p>Runs it free, keeps its own results, adds to the shared picture.</p></div>
       </div>
@@ -420,7 +420,7 @@ def demo1(d):
       <div class="cols2"><div>{st[0]}{st[1]}</div><div>{st[2]}{st[3]}</div></div>''')
 
 def demo2(d):
-    steps = [("Answer on the phone", "Scan the QR. Point out your colour, name and welcome, one question per screen, and the anonymity promise. Switch to airplane mode halfway: it keeps working."),
+    steps = [("Answer on the phone", "Scan the QR. Point out your color, name and welcome, one question per screen, and the anonymity promise. Switch to airplane mode halfway: it keeps working."),
              ("Reload the laptop", "The test card&rsquo;s count goes up. Test answers never reach a score; on a real survey a score appears once 10 people have answered."),
              ("Show the views", "Toggle the J12 matrix, the Unengaged matrix and the heat map. Open &ldquo;Edit your dashboard&rdquo;, then Collab Intelligence for the pooled picture."),
              ("Ask &ldquo;What does this mean?&rdquo;", "Pick a suggested question. It goes to a Collab facilitator with the view attached: that&rsquo;s where a score becomes a strategy.")]
@@ -433,9 +433,9 @@ def demo2(d):
 def promises(d):
     items = [("Of those who completed it", "Results describe the people who answered, never a whole population. Every score shows how many people it rests on."),
              ("Nothing that points at a person", "No score under 10 people. No city or area under 400, no country under 2,000."),
-             ("Aggregates only", "No organisation sees an individual&rsquo;s answers, including its own young people&rsquo;s."),
+             ("Aggregates only", "No organization sees an individual&rsquo;s answers, including its own young people&rsquo;s."),
              ("Kept only as long as needed", "Identifying details removed after 60 days; cleaned answers kept up to 5 years, then only grouped totals."),
-             ("Consent before collection", "Confirmed for the organisation and for every survey. No consent, no participation."),
+             ("Consent before collection", "Confirmed for the organization and for every survey. No consent, no participation."),
              ("Never locked in code", "Questions are researcher-owned and versioned; every answer stays tied to the version it was given under.")]
     cards = "".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in items)
     d.add(f'''<div class="eyebrow">The integrity line</div>
@@ -449,8 +449,8 @@ def leadership():
           "One shared, anonymous measure that any ministry, down to a single local church, can run for free, so the whole movement reads the same picture.",
           "Leadership pitch", "Next Gen Global Collab · on the road to 2033")
     opportunity(d); what_is(d); stages(d); j12(d); walls(d); pattern(d); safe(d); promises(d); gives(d); how1(d); how2(d); road(d)
-    invite(d, [("Join, free.", "One minute at jfindx.org/join: your ministry email, organisation, role."),
-               ("Set up your page.", "Your logo, colour and welcome; confirm consent."),
+    invite(d, [("Join, free.", "One minute at jfindx.org/join: your ministry email, organization, role."),
+               ("Set up your page.", "Your logo, color and welcome; confirm consent."),
                ("Send your first survey.", "A link or QR code for each group. Results appear as they answer.")])
     goal(d)
     return d.write("JesusIndex-leadership-pitch.pdf", "The Jesus Following Index — leadership pitch")
@@ -494,16 +494,16 @@ def two_pager():
           <p class="small" style="margin-top:6px;font-size:16px">One question per screen on any phone; works offline once opened. Those not yet following Jesus answer their own questions, scored apart.</p>
         </div></div>''', foot=True)
     steps = [("Join and sign in", "Join at jfindx.org, then sign in with your ministry email: no password. You get your own branded survey and dashboard."),
-             ("Confirm consent", "For your organisation, then for each survey you send, including how parental consent was gathered for 13&ndash;17s. No consent, no participation."),
+             ("Confirm consent", "For your organization, then for each survey you send, including how parental consent was gathered for 13&ndash;17s. No consent, no participation."),
              ("Start a survey for each group", "Choose the J12 or the Full survey, add your welcome, and set when it opens and closes. Each has its own results."),
              ("Read it, and ask", "The J12 matrix, the Unengaged matrix and a heat map, live. &ldquo;What does this mean?&rdquo; sends your question to a Collab facilitator.")]
     st = "".join(f'<div class="step compact" style="margin-bottom:16px"><div class="num">{n}</div><div><h3 style="font-size:22px">{a}</h3><p style="font-size:17.5px">{b}</p></div></div>' for n, (a, b) in enumerate(steps, 1))
     pr = [("Of those who completed it", "Never a whole population; every score shows its n."),
           ("Nothing that points at a person", "A score at 10 people; a city at 400; a country at 2,000."),
-          ("Aggregates only", "No organisation ever sees one person&rsquo;s answers."),
+          ("Aggregates only", "No organization ever sees one person&rsquo;s answers."),
           ("Kept only as long as needed", "Identifying details removed after 60 days; cleaned answers up to 5 years."),
           ("Minors protected at the edge", "Consent, including parental, gathered and held by each ministry."),
-          ("Your brand, not ours", "Your name, colour and logo; the Jesus Following Index sits in the footer.")]
+          ("Your brand, not ours", "Your name, color and logo; the Jesus Following Index sits in the footer.")]
     pc = "".join(f'<div class="card" style="padding:16px 18px"><h3 style="font-size:19px">{a}</h3><p style="font-size:16px;margin-top:4px">{b}</p></div>' for a, b in pr)
     d.add(f'''<div style="display:flex;margin-top:-30px">
         <div style="flex:0 0 600px;width:600px;margin-right:50px"><div class="eyebrow" style="font-size:16px">How it works</div>

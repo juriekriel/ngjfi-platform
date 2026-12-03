@@ -95,7 +95,7 @@ export async function POST(req: Request) {
       const hit = byKey.get(recipientKey({ email: a.email, org_id: a.org_id }));
       if (!hit)
         return NextResponse.json(
-          { error: `${a.email} isn't an Org Administrator of that organisation. Add them from Applications → the organisation first.` },
+          { error: `${a.email} isn't an Org Administrator of that organization. Add them from Applications → the organization first.` },
           { status: 400 },
         );
       audience.push(a.name?.trim() ? { ...hit, name: a.name.trim() } : hit);

@@ -25,8 +25,8 @@ import { getSupabaseBrowser } from "@/lib/supabaseClient";
  * team at once.
  */
 
-/** A real contact for the "You're in" screen; unset → "reply to the welcome email". */
-const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
+/** A real contact for the "You're in" screen. Dec 2026: Ulrich, unless Netlify sets another. */
+const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "ulrich@nxtmove.global";
 
 const REACH_BANDS = ["Under 100", "100–500", "500–2,000", "2,000–10,000", "10,000+"];
 
@@ -169,7 +169,7 @@ export default function JoinForm() {
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-[15.5px] leading-relaxed text-ink-2">
           <li>
             <Link href="/access" className="font-semibold text-ink underline underline-offset-2">Sign in</Link>{" "}
-            with your ministry email to set up your page: your logo, colour and welcome.
+            with your ministry email to set up your page: your logo, color and welcome.
           </li>
           <li>Try your survey with a test link. Test answers are never saved.</li>
           <li>
@@ -257,7 +257,7 @@ export default function JoinForm() {
             onChange={(e) => setEmail(e.target.value)} placeholder="you@yourministry.org" />
         </div>
         <div>
-          <label className={label} htmlFor="org">Organisation, church or ministry name</label>
+          <label className={label} htmlFor="org">Organization, church or ministry name</label>
           <input id="org" required className={`${field} mt-1.5`} value={org} onChange={(e) => setOrg(e.target.value)}
             placeholder="e.g. Riverside Youth, First Baptist Dallas, Young Life Argentina" />
           

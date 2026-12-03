@@ -25,7 +25,7 @@ export const STAGES = [
   { key: "launch", label: "Launch", blurb: "Set up, consent, the first survey — and the pitch documents to share." },
   { key: "support", label: "Support and Encouragement", blurb: "Check in, and make it easy to ask for help." },
   { key: "reading", label: "Reading your Data", blurb: "Read the results, compare with Collab Intelligence, ask for consulting." },
-  { key: "global", label: "Global Perspective", blurb: "Part of something bigger: the organisations and countries taking part." },
+  { key: "global", label: "Global Perspective", blurb: "Part of something bigger: the organizations and countries taking part." },
 ] as const;
 
 export type Stage = (typeof STAGES)[number]["key"];
@@ -78,7 +78,7 @@ export type CommsRecipient = {
 /** Every placeholder a template may use, and what fills it. Shown as chips in the composer. */
 export const PLACEHOLDERS: { key: string; label: string }[] = [
   { key: "first_name", label: "Their first name (or “there”)" },
-  { key: "org_name", label: "Their organisation" },
+  { key: "org_name", label: "Their organization" },
   { key: "dashboard_url", label: "Their dashboard" },
   { key: "tour_url", label: "Dashboard walkthrough" },
   { key: "survey_url", label: "Their survey link" },
@@ -91,7 +91,7 @@ export const PLACEHOLDERS: { key: string; label: string }[] = [
   { key: "pitch_url", label: "Leadership pitch page" },
   { key: "demo_url", label: "See a Demo" },
   { key: "intelligence_url", label: "Collab Intelligence" },
-  { key: "org_count", label: "Organisations taking part (live)" },
+  { key: "org_count", label: "Organizations taking part (live)" },
   { key: "country_count", label: "Countries they're in (live)" },
   { key: "country_list", label: "Those countries, by name (live)" },
   { key: "completion_count", label: "Surveys completed, worldwide (live)" },

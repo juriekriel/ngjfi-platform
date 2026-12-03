@@ -8,6 +8,7 @@
  */
 import { useState } from "react";
 import { PITCH_DOCS } from "@/components/site/PitchDocs";
+import { WELCOME_MINUTES } from "@/lib/instrument";
 
 // The same three PDFs as the front page's "Pitch documents" (one list, so the
 // two can't drift), plus the QR code for jfindx.org.
@@ -22,7 +23,7 @@ const FILES = [
 ];
 
 export default function ShareJfindx({ orgName }: { orgName: string }) {
-  const blurb = `${orgName} is using the Jesus Following Index — a seven-minute, anonymous survey that shows how young people are following Jesus, and where they stop moving. It's free for ministries and built with the Next Gen Global Collab. See jfindx.org.`;
+  const blurb = `${orgName} is using the Jesus Following Index — a ${WELCOME_MINUTES}-minute, anonymous survey that shows how young people are following Jesus, and where they stop moving. It's free for ministries and built with the Next Gen Global Collab. See jfindx.org.`;
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex flex-col gap-3">

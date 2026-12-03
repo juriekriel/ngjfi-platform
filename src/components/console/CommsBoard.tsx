@@ -269,7 +269,7 @@ export default function CommsBoard({ sb }: { sb: SupabaseClient | null }) {
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] text-ink-2">
         <span>
           <b className="tabular text-ink">{people?.length ?? "…"}</b> Org Administrator{people?.length === 1 ? "" : "s"} across{" "}
-          <b className="tabular text-ink">{orgCount}</b> organisation{orgCount === 1 ? "" : "s"}
+          <b className="tabular text-ink">{orgCount}</b> organization{orgCount === 1 ? "" : "s"}
           {invitedCount ? ` · ${invitedCount} invited, not signed in yet` : ""}
         </span>
         <label className="flex items-center gap-1.5">
@@ -278,7 +278,7 @@ export default function CommsBoard({ sb }: { sb: SupabaseClient | null }) {
         </label>
         <label className="flex items-center gap-1.5">
           <input type="checkbox" checked={sandbox} onChange={(e) => setSandbox(e.target.checked)} />
-          Include sandbox organisations
+          Include sandbox organizations
         </label>
       </div>
 
@@ -369,7 +369,7 @@ function Board({
   if (!people.length)
     return (
       <p className="rounded-xl border border-rule bg-plate px-4 py-5 text-[14.5px] leading-relaxed text-ink-2 shadow-sm">
-        No Org Administrators yet. As soon as an organisation is created and its administrator invited — or someone claims an organisation —
+        No Org Administrators yet. As soon as an organization is created and its administrator invited — or someone claims an organization —
         they appear here, with step 1 of each stage waiting.
       </p>
     );
@@ -614,7 +614,7 @@ function Composer({
                   list="comms-people"
                   autoComplete="off"
                   className={input}
-                  placeholder="Start typing an email or an organisation…"
+                  placeholder="Start typing an email or an organization…"
                   value={draft.email}
                   onChange={(e) => setDraft((d) => ({ ...d, email: e.target.value }))}
                 />
@@ -627,14 +627,14 @@ function Composer({
                 </datalist>
                 {email && !matches.length && (
                   <p className="mt-1 text-[12.5px] text-ink-2">
-                    Not an Org Administrator yet. Add them to their organisation first (A · Applications → the organisation), then they&apos;ll appear here.
+                    Not an Org Administrator yet. Add them to their organization first (A · Applications → the organization), then they&apos;ll appear here.
                   </p>
                 )}
               </div>
               {matches.length > 1 && (
                 <div className="sm:col-span-2">
                   <label className={label} htmlFor="comms-org">
-                    Organisation
+                    Organization
                   </label>
                   <select id="comms-org" className={input} value={draft.org_id ?? ""} onChange={(e) => setDraft((d) => ({ ...d, org_id: e.target.value }))}>
                     {matches.map((m) => (
@@ -660,7 +660,7 @@ function Composer({
                     />
                   </div>
                   <div>
-                    <span className={label}>Organisation</span>
+                    <span className={label}>Organization</span>
                     <p className="py-2 text-[14.5px] font-semibold">{target.org_name}</p>
                   </div>
                   <label className="flex items-center gap-1.5 text-[13px] text-ink-2 sm:col-span-2">
@@ -680,7 +680,7 @@ function Composer({
               )}
               <p>
                 <b className="tabular text-ink">{audience.length}</b> {audience.length === 1 ? "person" : "people"}, each with their own email and their own
-                organisation&apos;s name and links. Anyone added as an Org Administrator before you press Send is included.
+                organization&apos;s name and links. Anyone added as an Org Administrator before you press Send is included.
               </p>
             </div>
           )}
@@ -729,7 +729,7 @@ function Composer({
           {needsFacts && (
             <p className="mt-2 text-[12.5px] leading-relaxed text-ink-2">
               {facts
-                ? `Live figures, read from the database when you press Send: ${facts.org_count} organisations, ${new Set(facts.countries).size} countries, ${facts.completion_count} completed surveys. Organisations only — the sandbox is never counted.`
+                ? `Live figures, read from the database when you press Send: ${facts.org_count} organizations, ${new Set(facts.countries).size} countries, ${facts.completion_count} completed surveys. Organizations only — the sandbox is never counted.`
                 : "This message quotes live figures. They couldn't be loaded here (is migration 0063 applied?), so it can't be sent yet."}
             </p>
           )}

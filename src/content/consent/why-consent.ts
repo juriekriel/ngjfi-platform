@@ -18,11 +18,11 @@ export const WHY_CONSENT = {
     { strong: "answers stay private", rest: ", so no one can trace them back to a person" },
   ],
   local:
-    "The Jesus Following Index never asks for names, emails or consent forms. That's deliberate: consent is gathered by you, locally, where you know the young people and the law. The platform can't check it for you, so we ask you to confirm it, for your organisation and again for each survey you send.",
+    "The Jesus Following Index never asks for names, emails or consent forms. That's deliberate: consent is gathered by you, locally, where you know the young people and the law. The platform can't check it for you, so we ask you to confirm it, for your organization and again for each survey you send.",
   rule: "No consent, no participation. Until you confirm, your survey link can't record answers.",
   countries:
     "Rules differ by country. See the country reference before you send, and check your own law, denomination and safeguarding policy.",
 } as const;
 
 export const CONSENT_DISCLAIMER =
-  "This is a reference, not legal advice. It summarises our understanding of each country's rules as of October 2026, mostly from law-firm summaries and official sources. Laws change, and individual country laws, regional laws, denominational rules and safeguarding policies may differ from or go beyond what is listed here. Items marked “to confirm” or “assume” were not verified against the law itself. Each organisation remains responsible for meeting the law and policies that apply to it. If in doubt, take local legal advice before you send a survey.";
+  "This is a reference, not legal advice. It summarizes our understanding of each country's rules as of October 2026, mostly from law-firm summaries and official sources. Laws change, and individual country laws, regional laws, denominational rules and safeguarding policies may differ from or go beyond what is listed here. Items marked “to confirm” or “assume” were not verified against the law itself. Each organization remains responsible for meeting the law and policies that apply to it. If in doubt, take local legal advice before you send a survey.";

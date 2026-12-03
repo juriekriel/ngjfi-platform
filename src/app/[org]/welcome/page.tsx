@@ -7,7 +7,7 @@
  *
  * Deliberately a SEPARATE route from /[org] (the survey itself). /[org]'s own
  * in-flow welcome screen (Survey.tsx, i === -1) is compact by design — it's
- * the first screen of a six-minute form, and has to get out of the way fast.
+ * the first screen of a short form, and has to get out of the way fast.
  * This page is the thing an organisation actually shares on social media, a
  * church bulletin, or a flyer: it can take its time, explain what the Jesus Following Index
  * is to someone who has never heard of it, and only THEN invite them in.
@@ -25,6 +25,8 @@ import Link from "next/link";
 import { getSupabaseBrowser } from "@/lib/supabaseClient";
 import { RisingMark } from "@/components/site/Chrome";
 import { J12Grid } from "@/components/index/Figures";
+/** Survey length from the live instrument, set at build time in next.config.mjs (keeps the instrument out of this bundle). */
+const WELCOME_MINUTES = process.env.NEXT_PUBLIC_SURVEY_MINUTES;
 
 type Org = {
   name: string;
@@ -72,7 +74,7 @@ export default function OrgWelcomePage({ params }: { params: { org: string } }) 
       <main className="mx-auto max-w-2xl px-5 py-24 text-center">
         <h1 className="text-[24px] leading-tight">This link doesn&apos;t go anywhere.</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
-          There&apos;s no organisation at this address — check the link you were given.
+          There&apos;s no organization at this address — check the link you were given.
         </p>
       </main>
     );
@@ -118,7 +120,7 @@ export default function OrgWelcomePage({ params }: { params: { org: string } }) 
         >
           Take the Jesus Following Index →
         </Link>
-        <p className="mt-3 text-[13px] text-ink-2">About 7 minutes, on your phone. No name, no email.</p>
+        <p className="mt-3 text-[13px] text-ink-2">About {WELCOME_MINUTES} minutes, on your phone. No name, no email.</p>
 
         <div className="mt-16 border-t border-rule pt-10 text-left">
           <div className="flex items-center gap-3">
@@ -126,7 +128,7 @@ export default function OrgWelcomePage({ params }: { params: { org: string } }) 
             <p className="text-[15px] font-semibold text-ink">What is the Jesus Following Index?</p>
           </div>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
-            One shared instrument, run by hundreds of organisations like {orgName} around the world —
+            One shared instrument, run by hundreds of organizations like {orgName} around the world —
             three questions about faith, mission and lived impact, at four depths from first hearing
             the story to helping someone else believe it. {orgName}&apos;s own results stay private to
             their team; the pooled, anonymous picture is what lets the whole movement finally read the

@@ -58,8 +58,8 @@ export const MATRIX_PHRASE: Record<string, Record<string, string>> = {
   mission: {
     exposure: "aware of the call",
     response: "convinced it's theirs",
-    formation: "practising witness",
-    multiplication: "mobilising others",
+    formation: "practicing witness",
+    multiplication: "mobilizing others",
   },
   world: {
     exposure: "sees faith should matter",

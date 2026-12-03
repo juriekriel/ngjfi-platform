@@ -34,10 +34,10 @@ const J12_MIN = itemSetMinutes("j12");
 export const PRIVACY_CONTACT_EMAIL = "ulrich@nxtmove.global";
 
 const ADVICE = [
-  ["China", "Surveys connected to an overseas organisation need a licensed local institution and project approval. Online religious content needs a permit.", "Survey consent is blocked until a local-advice reference is recorded"],
+  ["China", "Surveys connected to an overseas organization need a licensed local institution and project approval. Online religious content needs a permit.", "Survey consent is blocked until a local-advice reference is recorded"],
   ["Saudi Arabia", "Non-Muslims are banned from proselytising, and conversion from Islam is prohibited", "Blocked until a local-advice reference is recorded. Expatriate congregations only, if at all"],
   ["Pakistan", "Blasphemy laws, and documented violence against Christians", "Blocked until a local-advice reference is recorded. Free text strongly discouraged"],
-  ["Egypt", "Contempt-of-religion law is actively enforced; sensitive data needs a licence", "Warning on the consent step; existing church communities only"],
+  ["Egypt", "Contempt-of-religion law is actively enforced; sensitive data needs a license", "Warning on the consent step; existing church communities only"],
   ["Vietnam", "Religious activity is state-registered, and online religious activity is under new rules", "Warning on the consent step; registered churches only"],
   ["Ethiopia", "Personal data must be stored in Ethiopia", "Warning on the consent step; allowed only because answers are anonymous"],
   ["Bangladesh", "Some data must stay in-country; the new law's status is still settling", "Warning on the consent step"],
@@ -145,12 +145,12 @@ function T({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
 
 /** The org's name where one is given (white-label), else a blank to fill in. */
 export default function ConsentResource({ orgName, accent = "#ff7a47" }: { orgName?: string; accent?: string }) {
-  const org = orgName ?? "[Organisation name]";
+  const org = orgName ?? "[Organization name]";
   return (
     <div className="consent-resource" style={{ ["--print-accent" as string]: accent } as React.CSSProperties}>
       <PrintBrand org={orgName} />
       <p className="text-[16px] leading-relaxed text-ink-2">
-        <b className="text-ink">For organisations running the Jesus Following Index with young people aged 13–30.</b>{" "}
+        <b className="text-ink">For organizations running the Jesus Following Index with young people aged 13–30.</b>{" "}
         No young person answers the Jesus Following Index unless someone responsible has said yes first. This resource explains why, how
         consent works on the platform, what the rules look like in {CONSENT_COUNTRIES.length} countries, and gives you
         the materials to do it well.
@@ -178,13 +178,13 @@ export default function ConsentResource({ orgName, accent = "#ff7a47" }: { orgNa
       <Sec id="how" title="2 · How consent works on the Jesus Following Index">
         <p>Consent is confirmed <b>twice</b>. A survey link records nothing until both are in place.</p>
         <T head={["Level", "When", "Who confirms", "What they confirm"]} rows={[
-          [<b key="1">1. Your organisation</b>, "Once, and again whenever the statement changes", "An organisation admin", "The organisation statement (5.1)"],
-          [<b key="2">2. Each survey you send</b>, "Before every link or QR code goes out", "An organisation admin", "The survey statement (5.2): the countries it runs in, the age groups invited, how parental consent was gathered, any ethics approval and any local legal advice"],
+          [<b key="1">1. Your organization</b>, "Once, and again whenever the statement changes", "An organization admin", "The organization statement (5.1)"],
+          [<b key="2">2. Each survey you send</b>, "Before every link or QR code goes out", "An organization admin", "The survey statement (5.2): the countries it runs in, the age groups invited, how parental consent was gathered, any ethics approval and any local legal advice"],
         ]} />
         <ul className="list-disc pl-5">
           <li><b>No consent, no participation.</b> A link without both confirmations shows young people a polite “This survey isn't open yet” screen and records nothing. Test links still work, and record only to test data.</li>
           <li><b>You can't send what isn't consented.</b> A new survey link shows its URL and QR code only after its consent step.</li>
-          <li><b>Visible to the Jesus Following Index administrators.</b> A consent register shows every organisation and every survey: consented or not, for what, by whom and when, with the full history. It holds staff names and dates only, never anything about a young person.</li>
+          <li><b>Visible to the Jesus Following Index administrators.</b> A consent register shows every organization and every survey: consented or not, for what, by whom and when, with the full history. It holds staff names and dates only, never anything about a young person.</li>
         </ul>
       </Sec>
 
@@ -195,11 +195,11 @@ export default function ConsentResource({ orgName, accent = "#ff7a47" }: { orgNa
           [<b key="2">Parental or guardian consent</b>, "Active and verifiable, not assumed. Often it must be in place before the young person even sees the survey."],
           [<b key="3">The young person's own agreement</b>, "Plain language a 13-year-old understands: what it is, and that it's voluntary."],
           [<b key="4">Data protection</b>, "Stricter rules for children's data, and in some countries limits on sending it abroad."],
-          [<b key="5">Recruitment</b>, "Going through churches and youth organisations that already hold consent structures, not social-media ads aimed at minors."],
+          [<b key="5">Recruitment</b>, "Going through churches and youth organizations that already hold consent structures, not social-media ads aimed at minors."],
           [<b key="6">Safeguarding</b>, "A plan for sensitive answers, support for anyone distressed, and knowing local reporting duties."],
         ]} />
-        <p>One practical consequence: <b>there&apos;s no compliant way to recruit 13-year-olds directly through social media at scale.</b> Consent has to come through people and organisations who already know the young person.</p>
-        <p><b>That&apos;s how the Jesus Following Index works.</b> The survey reaches young people only through churches and ministries that know them, and those organisations gather consent locally. It never reaches young people through open social-media recruitment. That&apos;s why both levels of consent are required, and why a survey can&apos;t run without them.</p>
+        <p>One practical consequence: <b>there&apos;s no compliant way to recruit 13-year-olds directly through social media at scale.</b> Consent has to come through people and organizations who already know the young person.</p>
+        <p><b>That&apos;s how the Jesus Following Index works.</b> The survey reaches young people only through churches and ministries that know them, and those organizations gather consent locally. It never reaches young people through open social-media recruitment. That&apos;s why both levels of consent are required, and why a survey can&apos;t run without them.</p>
       </Sec>
 
       <Sec id="responsibilities" title="4 · Your responsibilities">
@@ -207,7 +207,7 @@ export default function ConsentResource({ orgName, accent = "#ff7a47" }: { orgNa
         <ol className="list-decimal pl-5">
           <li><b>Checked what your context requires</b>: your country&apos;s law (section 6), your denomination&apos;s policy and your own safeguarding policy. Where any of them requires a parent&apos;s or guardian&apos;s consent for 13–17-year-olds, you have it before they take part.</li>
           <li><b>Shared links only with the age groups you confirmed</b>, and never with anyone under 13.</li>
-          <li><b>Made taking part voluntary.</b> No one is rewarded for taking part or penalised for not taking part. Anyone can stop at any time, and the personal questions about faith and gender offer “Prefer not to say”.</li>
+          <li><b>Made taking part voluntary.</b> No one is rewarded for taking part or penalized for not taking part. Anyone can stop at any time, and the personal questions about faith and gender offer “Prefer not to say”.</li>
           <li><b>Given people privacy while they answer.</b> Let them use their own phone, or a space where no one can see their screen. Leaders don&apos;t look over shoulders or ask anyone what they answered.</li>
           <li><b>Kept your own records.</b> Store consent forms and attendance lists securely, in line with your safeguarding policy. Never upload them to the Jesus Following Index or link them to survey answers.</li>
           <li><b>Prepared for disclosures.</b> If a young person raises something that concerns you, follow your safeguarding policy as you would anywhere else. The survey itself is anonymous and can&apos;t be used to follow anyone up.</li>
@@ -215,7 +215,7 @@ export default function ConsentResource({ orgName, accent = "#ff7a47" }: { orgNa
       </Sec>
 
       <Sec id="statements" title="5 · The statements you confirm">
-        <h3 className="text-[16px] font-semibold text-ink">5.1 Your organisation · version {CONSENT_STATEMENT_VERSION}</h3>
+        <h3 className="text-[16px] font-semibold text-ink">5.1 Your organization · version {CONSENT_STATEMENT_VERSION}</h3>
         <ul className="list-disc rounded-lg border border-rule bg-paper-deep py-3 pl-8 pr-4 text-[14.5px]">
           {CONSENT_STATEMENT.map((l) => <li key={l}>{l}</li>)}
         </ul>
@@ -252,7 +252,7 @@ export default function ConsentResource({ orgName, accent = "#ff7a47" }: { orgNa
         <p className="text-[13.5px] italic">For 13–17-year-olds wherever your law, denomination or safeguarding policy requires a parent&apos;s or guardian&apos;s consent. Print it on your own letterhead. Keep signed forms yourself. Do not send them to the Jesus Following Index.</p>
         <p><b className="text-ink">Dear parent or guardian,</b></p>
         <p>On <b>[date]</b> at <b>[event / group]</b>, {org} will invite young people to take part in the <b>Jesus Following Index</b>. It&apos;s a short anonymous survey, about {FULL_MIN} minutes on their own phone, used by churches and ministries around the world to understand young people&apos;s faith and what helps it grow.</p>
-        <p><b className="text-ink">What your child will be asked:</b> questions about what they believe, how they practise their faith, how they relate to others, and what has shaped them. A few questions ask about their age group, gender (optional) and country. No question asks for anything that identifies them, and no question asks them to type their own words.</p>
+        <p><b className="text-ink">What your child will be asked:</b> questions about what they believe, how they practice their faith, how they relate to others, and what has shaped them. A few questions ask about their age group, gender (optional) and country. No question asks for anything that identifies them, and no question asks them to type their own words.</p>
         <p><b className="text-ink">What is not collected:</b> their name, email, phone number, date of birth, photo or IP address. Answers can&apos;t be traced back to your child, and {org} sees grouped results only.</p>
         <p><b className="text-ink">How long answers are kept:</b> full answers for 60 days. After that, details that could point to a person are removed, and the cleaned answers are kept for up to 5 years for research. After that, only grouped totals remain.</p>
         <p><b className="text-ink">Taking part is voluntary.</b> Your child can stop at any time, and saying no has no consequences. The personal questions about faith and gender offer “Prefer not to say”.</p>
@@ -279,7 +279,7 @@ export default function ConsentResource({ orgName, accent = "#ff7a47" }: { orgNa
       <Sec id="checklist" title="10 · Checklist for the day">
         <ul className="flex flex-col gap-1">
           {[
-            "Your organisation's consent is confirmed on the platform (Survey settings → Consent).",
+            "Your organization's consent is confirmed on the platform (Survey settings → Consent).",
             "This survey's consent is confirmed: countries, age groups, parental-consent method, and local advice where required.",
             "Parent/guardian forms collected where required, and stored by you.",
             "Link or QR code tested with a test link first.",
@@ -292,7 +292,7 @@ export default function ConsentResource({ orgName, accent = "#ff7a47" }: { orgNa
 
       <Sec id="disclaimer" title="11 · Disclaimer and contact">
         <p className="consent-callout rounded-xl border border-emerald/50 bg-emerald/10 px-4 py-3 text-[14px] text-ink"><b className="text-ink">{CONSENT_DISCLAIMER.split(".")[0]}.</b>{CONSENT_DISCLAIMER.slice(CONSENT_DISCLAIMER.indexOf(".") + 1)}</p>
-        <p>Questions about consent, the Jesus Following Index or your data: <a href={`mailto:${PRIVACY_CONTACT_EMAIL}`} className="font-semibold text-ink underline decoration-emerald underline-offset-2">{PRIVACY_CONTACT_EMAIL}</a>. Full privacy notice: jfindx.org/privacy · Terms for organisations: jfindx.org/terms</p>
+        <p>Questions about consent, the Jesus Following Index or your data: <a href={`mailto:${PRIVACY_CONTACT_EMAIL}`} className="font-semibold text-ink underline decoration-emerald underline-offset-2">{PRIVACY_CONTACT_EMAIL}</a>. Full privacy notice: jfindx.org/privacy · Terms for organizations: jfindx.org/terms</p>
       </Sec>
 
       <Sec id="sources" title="Sources">

@@ -26,7 +26,7 @@ export type Stage = "live" | "translating" | "prospective" | "aspirational";
 export const STAGES: { key: Stage; label: string; gloss: string }[] = [
   { key: "live", label: "Live", gloss: "Offered to respondents. Complete and approved by a researcher." },
   { key: "translating", label: "Translating", gloss: "Being written or waiting for researcher review. Previewable; never records an answer." },
-  { key: "prospective", label: "Prospective", gloss: "Asked for, by an organisation or the Collab. Not started." },
+  { key: "prospective", label: "Prospective", gloss: "Asked for, by an organization or the Collab. Not started." },
   { key: "aspirational", label: "Aspirational", gloss: "One of the world's main languages, not on the site yet. Nobody has asked." },
 ];
 
@@ -189,7 +189,7 @@ export function surveyText(opts: {
     const f = r.ui(k);
     return mark({ ...f, text: fill(f.text, vars) });
   };
-  const ORG = "[your organisation]";
+  const ORG = "[your organization]";
   const out: string[] = [];
   const pct = Math.round(opts.coverage * 100);
   out.push(`The Jesus Following Index — the survey in ${opts.name} (${code})`);

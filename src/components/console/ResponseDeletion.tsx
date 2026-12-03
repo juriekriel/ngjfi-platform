@@ -100,7 +100,7 @@ export default function ResponseDeletion({ shortName, onChanged }: { shortName: 
     <div className="mt-4 rounded-xl border-2 border-vermillion/40 bg-plate p-4">
       <p className="figcap text-vermillion">Delete responses · administrators only · no undo</p>
       <p className="mt-1 text-[13px] leading-relaxed text-ink-2">
-        For clearing test runs and mistakes. Choose a link, a time window, or both — never the whole organisation at once.
+        For clearing test runs and mistakes. Choose a link, a time window, or both — never the whole organization at once.
         Every deletion is written to the action log with your reason.
       </p>
 

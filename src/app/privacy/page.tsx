@@ -40,7 +40,7 @@ export default function PrivacyPage() {
                 with young people aged 13 to 30, under their own name. This page explains what happens to the answers.
               </p>
               <p>
-                It covers the people who answer the survey (&ldquo;respondents&rdquo;) and the staff of organisations who
+                It covers the people who answer the survey (&ldquo;respondents&rdquo;) and the staff of organizations who
                 use the dashboard. The two are kept completely apart.
               </p>
             </>
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
                 <li>your gender, only if you choose to give it</li>
                 <li>the country you say you live in</li>
                 <li>the language you used, when you answered, and which version of the survey you answered</li>
-                <li>which organisation&apos;s link you used</li>
+                <li>which organization&apos;s link you used</li>
               </ul>
               <p>
                 We do not store your internet (IP) address with your answers. Like every website, the companies that
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
           body: (
             <>
               <p>
-                <b>The organisation that gave you the link only ever sees grouped results</b> — averages and counts across
+                <b>The organization that gave you the link only ever sees grouped results</b> — averages and counts across
                 many people — never one person&apos;s answers. A group that is too small to hide an individual (fewer than
                 ten people, by default) shows a count but no result.
               </p>
@@ -118,8 +118,8 @@ export default function PrivacyPage() {
           body: (
             <>
             <p>
-              Each organisation is responsible for getting the consent its context requires before sharing its link —
-              including a parent&apos;s or guardian&apos;s consent for under-18s wherever that is required. Organisations
+              Each organization is responsible for getting the consent its context requires before sharing its link —
+              including a parent&apos;s or guardian&apos;s consent for under-18s wherever that is required. Organizations
               confirm they have done this before their survey can accept answers. They keep their consent records
               themselves; the Jesus Following Index never holds them.
             </p>
@@ -146,7 +146,7 @@ export default function PrivacyPage() {
                 <li>
                   <b>After 60 days:</b> we remove anything that could help point to a person. The exact time becomes
                   just the month, your city or area is deleted (we keep only your country), the words you typed yourself
-                  are deleted, and the link you used is folded into the organisation&apos;s overall survey.
+                  are deleted, and the link you used is folded into the organization&apos;s overall survey.
                 </li>
                 <li>
                   <b>Up to 5 years:</b> we keep these cleaned answers to check and improve how the Jesus Following Index is scored.
@@ -163,7 +163,7 @@ export default function PrivacyPage() {
           heading: "If you run the dashboard",
           body: (
             <p>
-              Organisation staff sign in with a work email address. We store that address, your name if you give it, your
+              Organization staff sign in with a work email address. We store that address, your name if you give it, your
               role, and a log of actions such as creating a survey link or confirming consent. We use it only to run the
               Index and to contact you about it.
             </p>
@@ -174,7 +174,7 @@ export default function PrivacyPage() {
           body: (
             <p>
               Because answers are anonymous, we cannot find, show or delete one person&apos;s answers — there is nothing
-              linking them to you. Questions about this page can go to the organisation that gave you the survey, or to
+              linking them to you. Questions about this page can go to the organization that gave you the survey, or to
               the Next Gen Global Collab.
             </p>
           ),

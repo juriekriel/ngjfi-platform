@@ -141,9 +141,9 @@ export async function POST(req: Request) {
     `<p>Welcome — <b>${escapeHtml(orgName)}</b> is in. The Jesus Following Index is free for ministries, and it stays free.</p>
      <p>What happens next:</p>
      <ol>
-       <li><a href="https://jfindx.org/access">Sign in</a> with your ministry email to set up your page — your logo, colour and welcome.</li>
+       <li><a href="https://jfindx.org/access">Sign in</a> with your ministry email to set up your page — your logo, color and welcome.</li>
        <li>Try your survey with a test link. Answers on a test link are never kept.</li>
-       <li>Read the <a href="https://jfindx.org/resources/consent">consent resource</a> and confirm consent — for your organisation, and for each survey you send.</li>
+       <li>Read the <a href="https://jfindx.org/resources/consent">consent resource</a> and confirm consent — for your organization, and for each survey you send.</li>
        <li>Share the <a href="https://jfindx.org/#pitch">pitch documents</a> with your team and leaders.</li>
      </ol>
      <p>Questions? Just reply to this email.</p>

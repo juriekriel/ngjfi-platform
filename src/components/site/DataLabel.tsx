@@ -12,7 +12,7 @@
  * surface that can show demo figures renders one of these.
  */
 
-export const DEMO_WORDS = "These are not real ministries, churches, or organisations. This is presented for illustrative purposes only.";
+export const DEMO_WORDS = "These are not real ministries, churches, or organizations. This is presented for illustrative purposes only.";
 
 export function DataLabel({ kind, n, className = "" }: { kind: "live" | "demo"; n?: number | null; className?: string }) {
   if (kind === "demo")

@@ -9,7 +9,7 @@ import { J12Grid } from "@/components/index/Figures";
  */
 const DOORS = [
   { view: "ministry", label: "Ministry" },
-  { view: "organisation", label: "Organisation" },
+  { view: "organization", label: "Organization" },
   { view: "church", label: "Church" },
 ] as const;
 

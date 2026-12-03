@@ -31,7 +31,7 @@ import { SAMPLE_CHURCH, SAMPLE_MINISTRY, SAMPLE_ORG, itemLabel, sampleDashboard,
 import { DOMAINS, DOMAIN_SHORT, MATRIX_PHRASE, TIERS, TIER_LABEL, fig } from "@/lib/model";
 import { ITEM_SETS } from "@/lib/instrument";
 
-type ViewKey = "ministry" | "organisation" | "church";
+type ViewKey = "ministry" | "organization" | "church";
 
 type DemoView = {
   key: ViewKey;
@@ -56,12 +56,12 @@ const VIEWS: DemoView[] = [
     survey: "j12",
     rooms: "Campus groups · Summer camp · Online small groups",
     intro: "runs student groups on several campuses, a summer camp and online small groups.",
-    invite: "Staff share one link in each campus group chat; the camp prints the QR code on its programme.",
+    invite: "Staff share one link in each campus group chat; the camp prints the QR code on its program.",
   },
   {
-    key: "organisation",
-    tab: "Organisation",
-    noun: "organisation",
+    key: "organization",
+    tab: "Organization",
+    noun: "organization",
     org: SAMPLE_ORG,
     who: "A network of churches",
     survey: "full",
@@ -83,15 +83,17 @@ const VIEWS: DemoView[] = [
 ];
 
 const short = (o: SampleOrg) => o.name.replace(/\s*\(sample\)$/, "");
-const isView = (v: string | null): v is ViewKey => v === "ministry" || v === "organisation" || v === "church";
+const isView = (v: string | null): v is ViewKey => v === "ministry" || v === "organization" || v === "church";
+/** Links shared before Dec 2026 used the British spelling. */
+const legacyView = (v: string | null) => (v === "organisation" ? "organization" : v);
 
 export default function DemoExperience() {
-  const [key, setKey] = useState<ViewKey>("organisation");
+  const [key, setKey] = useState<ViewKey>("organization");
 
   // Deep link: /see-a-demo?view=church. Read on mount (no Suspense boundary
   // needed), and keep the address bar in step so a tab can be shared.
   useEffect(() => {
-    const v = new URLSearchParams(window.location.search).get("view");
+    const v = legacyView(new URLSearchParams(window.location.search).get("view"));
     if (isView(v)) setKey(v);
   }, []);
   const choose = (v: ViewKey) => {
@@ -112,7 +114,7 @@ export default function DemoExperience() {
           See the Jesus Following Index at work
         </h1>
         <p className="mt-4 max-w-measure text-[18px] leading-relaxed text-ink-2">
-          Ministry, church, or as an organization - you get to decide the view. Scroll through a complete dashboard experience for: setting up your survey, inviting your young people, and reading your results. And, as a bonus, see a global view of others&apos; results as a comparison.
+          Pick the view that fits you — a ministry, a church or an organization. Then scroll through the whole dashboard: setting up your survey, inviting your young people and reading your results. At the end, see how everyone else&apos;s results look worldwide, for comparison.
         </p>
         <div className="mt-5">
           <DataLabel kind="demo" />
@@ -177,7 +179,7 @@ export default function DemoExperience() {
               href="/join"
               className="rounded-lg border-2 border-emerald bg-emerald px-6 py-3.5 text-[15px] font-semibold text-plate no-underline hover:bg-emerald-deep"
             >
-              Join free →
+              Join the Jesus Following Index →
             </Link>
             <Link href="/tour" className="text-[14.5px] font-semibold text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
               Learn more about the Jesus Following Index

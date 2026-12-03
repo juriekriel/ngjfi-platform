@@ -94,8 +94,8 @@ export default function PilotReadiness({ sb }: { sb: SupabaseClient | null }) {
         )}
       </div>
       <p className="text-[12.5px] text-muted">
-        Live space: {r.data_spaces.live.orgs} organisations, {r.data_spaces.live.sessions} sessions · Sandbox:{" "}
-        {r.data_spaces.demo.orgs} organisations · checked {new Date(r.checked_at).toLocaleString()} ·{" "}
+        Live space: {r.data_spaces.live.orgs} organizations, {r.data_spaces.live.sessions} sessions · Sandbox:{" "}
+        {r.data_spaces.demo.orgs} organizations · checked {new Date(r.checked_at).toLocaleString()} ·{" "}
         <button type="button" onClick={load} className="font-semibold text-ink underline underline-offset-2">
           run again
         </button>

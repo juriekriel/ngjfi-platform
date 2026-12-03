@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "The Jesus Following Index",
     short_name: "Jesus Following Index",
-    description: "To see every young person have a real opportunity to follow Jesus by 2033.",
+    description: "The Jesus Following Index: a global measure of Jesus-following.",
     start_url: "/",
     display: "standalone",
     background_color: "#FFFFFF",
