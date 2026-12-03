@@ -15,6 +15,11 @@
  *   CSV          → the translation sheet, identical to
  *                  `node scripts/translation-sheet.mjs export <code>`, so it
  *                  can be translated and imported with that script.
+ *   Email        → (Dec 2026) a drafted request from Ulrich to a leader who
+ *                  could translate or review the language, with the process
+ *                  and his booking link. Opens in the sender's own mail app
+ *                  and downloads the CSV alongside — a mailto: link can't
+ *                  attach a file, so the panel says to attach it.
  *
  * At the top: how far the site has got through the world's main languages
  * (src/data/languages.world.json), one cell per language.
@@ -33,7 +38,7 @@ import reachJson from "@/data/languages.reach.json";
 import enFile from "@/data/i18n/en.json";
 import { REGISTRY, loadLang, loadLangFile, type Lang, type LangFile } from "@/lib/i18n";
 import { chain } from "@/lib/i18nCore";
-import { WELCOME_MINUTES, fieldedItems, instrument } from "@/lib/instrument";
+import { AGE_RANGE, WELCOME_MINUTES, fieldedItems, instrument } from "@/lib/instrument";
 import {
   STAGES,
   byPriority,
@@ -46,6 +51,8 @@ import {
   surveyText,
   toCsv,
   worldRows,
+  mailtoLink,
+  translationEmail,
   type Reach,
   type SheetItem,
   type Stage,
@@ -182,9 +189,41 @@ export default function Translations() {
     });
   }
 
-  function csvFor(r: Row) {
+  function sheetFor(r: Row) {
     const own = (r.onSite && r.code !== "en" ? files?.[r.code] : undefined) ?? { ui: {}, items: {} };
-    return toCsv(sheetRows(r.code, ALL_ITEMS, EN_UI, own));
+    return sheetRows(r.code, ALL_ITEMS, EN_UI, own);
+  }
+  function csvFor(r: Row) {
+    return toCsv(sheetFor(r));
+  }
+  const csvName = (r: Row) => fileName(r.code, instrument.version, "csv", !r.onSite);
+
+  // The email draft (one at a time), editable before it goes.
+  const [mailing, setMailing] = useState<string | null>(null);
+  const [mailTo, setMailTo] = useState("");
+  const [mailSubject, setMailSubject] = useState("");
+  const [mailBody, setMailBody] = useState("");
+  const [mailNote, setMailNote] = useState<string | null>(null);
+  function toggleEmail(r: Row) {
+    if (mailing === r.code) return setMailing(null);
+    const d = translationEmail({ language: r.name, stage: r.stage, file: csvName(r), lines: sheetFor(r).length - 1, minutes: WELCOME_MINUTES, ages: AGE_RANGE });
+    setMailSubject(d.subject);
+    setMailBody(d.body);
+    setMailNote(null);
+    setMailing(r.code);
+  }
+  function openInMail(r: Row) {
+    download(csvName(r), csvFor(r), "text/csv;charset=utf-8");
+    window.location.href = mailtoLink(mailTo, mailSubject, mailBody);
+    setMailNote(`${csvName(r)} downloaded — attach it to the email before you send.`);
+  }
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(`Subject: ${mailSubject}\n\n${mailBody}`);
+      setMailNote("Copied. Paste it into a new email and attach the CSV.");
+    } catch {
+      setMailNote("Couldn't copy — select the text above and copy it by hand.");
+    }
   }
 
   const btn =
@@ -434,12 +473,83 @@ export default function Translations() {
                             type="button"
                             className={btn}
                             disabled={!files}
-                            onClick={() => download(fileName(r.code, instrument.version, "csv", !r.onSite), csvFor(r), "text/csv;charset=utf-8")}
+                            onClick={() => download(csvName(r), csvFor(r), "text/csv;charset=utf-8")}
                           >
                             {r.onSite ? "CSV" : "Starter CSV"}
                           </button>
+                          {r.code !== "en" && (
+                            <button
+                              type="button"
+                              className={btn}
+                              disabled={!files}
+                              aria-expanded={mailing === r.code}
+                              title={`Ask a leader to ${r.stage === "translating" || r.stage === "live" ? "review" : "translate"} ${r.name}`}
+                              onClick={() => toggleEmail(r)}
+                            >
+                              {mailing === r.code ? "Close email" : "Email"}
+                            </button>
+                          )}
                         </div>
                       </div>
+
+                      {mailing === r.code && (
+                        <div className="mt-4 space-y-3 rounded-xl bg-paper-deep p-5">
+                          <p className="text-[13.5px] leading-relaxed text-ink-2">
+                            A request from Ulrich to {r.stage === "translating" || r.stage === "live" ? "review" : "translate"} <b className="text-ink">{r.name}</b>. Edit it if you
+                            like. <b className="text-ink">Open in mail app</b> downloads <span className="font-mono text-[12.5px]">{csvName(r)}</span> and opens
+                            the draft — attach the file before you send. Send it from Ulrich&apos;s account so replies reach him.
+                          </p>
+                          <label className="block text-[12.5px] font-semibold text-ink">
+                            To <span className="font-normal text-muted">(optional — you can add it in your mail app)</span>
+                            <input
+                              type="email"
+                              value={mailTo}
+                              onChange={(e) => setMailTo(e.target.value)}
+                              placeholder="leader@example.org"
+                              className="mt-1 block w-full max-w-md rounded-lg border border-rule-2 bg-plate px-3 py-2 text-[14px] font-normal"
+                            />
+                          </label>
+                          <label className="block text-[12.5px] font-semibold text-ink">
+                            Subject
+                            <input
+                              value={mailSubject}
+                              onChange={(e) => setMailSubject(e.target.value)}
+                              className="mt-1 block w-full rounded-lg border border-rule-2 bg-plate px-3 py-2 text-[14px] font-normal"
+                            />
+                          </label>
+                          <label className="block text-[12.5px] font-semibold text-ink">
+                            Message
+                            <textarea
+                              value={mailBody}
+                              onChange={(e) => setMailBody(e.target.value)}
+                              rows={16}
+                              className="mt-1 block w-full rounded-lg border border-rule-2 bg-plate px-3 py-2 font-normal text-[13.5px] leading-relaxed"
+                            />
+                          </label>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => openInMail(r)}
+                              className="rounded-lg bg-emerald px-4 py-2 text-[13.5px] font-semibold text-plate hover:bg-emerald-deep"
+                            >
+                              Open in mail app
+                            </button>
+                            <button type="button" className={btn} onClick={copyEmail}>
+                              Copy email
+                            </button>
+                            <button
+                              type="button"
+                              className={btn}
+                              onClick={() => download(csvName(r), csvFor(r), "text/csv;charset=utf-8")}
+                            >
+                              Download CSV
+                            </button>
+                          </div>
+                          <p role="status" className="text-[12.5px] text-ink-2">
+                            {mailNote ?? "If your mail app opens empty (some cut off long links), use Copy email and paste it instead."}
+                          </p>
+                        </div>
+                      )}
 
                       {isOpen && (
                         <div className="mt-4 grid gap-6 rounded-xl bg-paper-deep p-5 md:grid-cols-[340px_1fr]">

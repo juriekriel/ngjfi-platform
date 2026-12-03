@@ -235,7 +235,7 @@ class Deck:
         return len(self.slides)
 
 def lockup(dark=True):
-    return f'<div class="lock">{MARK}<div><div class="word">The <i>Jesus</i> Following Index</div><div class="tag">To see every young person have a real opportunity to follow Jesus by 2033.</div></div></div>'
+    return f'<div class="lock">{MARK}<div><div class="word">The <i>Jesus</i> Following Index</div><div class="tag">A global measure of Jesus-following</div></div></div>'
 
 def cover(d, headline, sub, pill, meta):
     d.add(f'''{lockup()}
