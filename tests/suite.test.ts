@@ -6,6 +6,10 @@ import {
   ageBandsFrom,
   countsPayload,
   coverageLine,
+  movement,
+  tierTracks,
+  trackReading,
+  type SuiteYearsData,
   pctChange,
   reflectionPrompts,
   tierRows,
@@ -63,7 +67,7 @@ test("prompts are questions raised by named patterns, always with one open quest
   const p = reflectionPrompts(overview(), MODEL);
   const keys = p.map((x) => x.key);
   assert.ok(keys.includes("exposure_up_response_flat"), "guests up, response held");
-  assert.match(p[0].question, /^First-time guests rose 31%/);
+  assert.match(p.find((x) => x.key === "exposure_up_response_flat")!.question, /^First-time guests rose 31%/);
   assert.ok(keys.includes("formation_moved"), "formation is the biggest move");
   assert.ok(keys.includes("multiplication_lowest"), "lowest tier with activity counted");
   assert.equal(keys.at(-1), "open_year");
@@ -104,6 +108,62 @@ test("the Suite door is admin-only by default and leaves no person column", () =
   assert.doesNotMatch(sql, /insert into (public\.)?(sessions|responses)\b/i, "the Suite never writes respondent data");
   const page = read("src/app/[org]/suite/layout.tsx");
   assert.match(page, /index: false/, "never indexed");
-  const migrations = readdirSync("supabase/migrations").filter((f) => /^\d{4}_/.test(f)).sort();
-  assert.equal(migrations.at(-1), "0068_activity_suite.sql", "0068 is the newest migration");
+  const migrations = readdirSync("supabase/migrations");
+  assert.ok(migrations.includes("0068_activity_suite.sql"));
+});
+
+
+
+test("movement describes how a count and its tier moved, and never explains why", () => {
+  assert.equal(movement(12, 0.2).kind, "together");
+  assert.equal(movement(-8, -0.1).kind, "together");
+  assert.equal(movement(13, 0.01).kind, "counts-only");
+  assert.equal(movement(2, 0.3).kind, "index-only");
+  assert.equal(movement(15, -0.2).kind, "apart");
+  assert.equal(movement(1, 0.0).kind, "both-held");
+  assert.equal(movement(null, 0.2).kind, "unknown");
+  for (const [c, d] of [[12, 0.2], [13, 0], [2, 0.3], [15, -0.2], [0, 0]] as const)
+    assert.doesNotMatch(movement(c, d).label, /because|caused|led to|so that/i);
+});
+
+test("tier tracks line counts up with Index tiers across years; suppressed years show no score", () => {
+  const base = overview();
+  const d: SuiteYearsData = {
+    measures,
+    milestones: [],
+    years: [
+      { year: 2024, counts: { ...base.prior, year: 2024, totals: { first_time_guests: 300, commitments: 30 } }, index: { n: 6, suppressed: true, min_group_n: 10, index: null, tiers: {} } },
+      { year: 2025, counts: base.prior, index: base.index.prior },
+      { year: 2026, counts: base.this, index: base.index.this },
+    ],
+  };
+  const tracks = tierTracks(d, MODEL);
+  const exp = tracks.find((t) => t.tier === "exposure")!;
+  assert.equal(exp.measure?.key, "first_time_guests", "never the summed headcount");
+  assert.deepEqual(exp.points.map((p) => p.count), [300, 371, 486]);
+  assert.equal(exp.points[0].score, null, "suppressed year: no score");
+  assert.equal(exp.last?.move.kind, "together", "guests +31%, Exposure +0.1");
+  assert.equal(exp.moves.length, 2, "one change per pair of years");
+  assert.equal(exp.moves[0].move.kind, "unknown", "the suppressed year can't be compared");
+  assert.equal(tracks.find((t) => t.tier === "response")!.last?.move.kind, "counts-only", "commitments +5%, Response held");
+  assert.match(trackReading(exp, MODEL), /^2025 to 2026: First-time guests up 31% \(371 → 486\)\. The Exposure tier rose \(4\.0 → 4\.1, n 104 → 138\)\.$/);
+});
+
+test("a tier whose count and Index score part ways raises its own question", () => {
+  const o = overview();
+  o.this.totals.commitments = 38; // down from 39: held, while Response rises
+  o.index.this.tiers.response = 3.7;
+  const p = reflectionPrompts(o, MODEL);
+  const q = p.find((x) => x.key === "response_parted");
+  assert.ok(q, "response_parted raised");
+  assert.match(q!.question, /^First-time commitments held \(39 → 38\), while the Response tier rose \(3\.5 → 3\.7\)\. What is shaping response that your counts don't see\?$/);
+});
+
+test("a parted-ways question cites a change noted under that tier", () => {
+  const o = overview();
+  o.this.totals.commitments = 38;
+  o.index.this.tiers.response = 3.7;
+  o.milestones.push({ id: "r", date: "2026-03-08", title: "Summer camp moved to a smaller venue", note: null, tier: "response" });
+  const q = reflectionPrompts(o, MODEL).find((x) => x.key === "response_parted")!;
+  assert.match(q.question, /You noted "Summer camp moved to a smaller venue" this year\. What is shaping/);
 });

@@ -20,6 +20,8 @@ export type SuiteMeasure = {
   section: "attendance" | "responses" | "groups";
   tier: Tier | null;
   by_age_band: boolean;
+  /** 'sum' adds a year up; 'latest' takes each gathering's last count (a snapshot). 0069. */
+  rollup?: "sum" | "latest";
   custom: boolean;
 };
 
@@ -44,6 +46,8 @@ export type SuiteMilestone = { id: string; date: string; title: string; note: st
 
 export type SuiteOverview = {
   year: number;
+  /** Set while the year is running ("9 Dec"): last year is then read to the same date (0069). */
+  year_to_date?: string | null;
   measures: SuiteMeasure[];
   this: SuiteYear;
   prior: SuiteYear;
@@ -67,10 +71,11 @@ export function pctChange(now: number | null | undefined, before: number | null 
   return Math.round(((now - before) / before) * 100);
 }
 
-export function pctText(p: number | null): string {
+export function pctText(p: number | null, toDate?: string | null): string {
+  const when = toDate ? `last year to ${toDate}` : "last year";
   if (p == null) return "no earlier year to compare";
-  if (p === 0) return "no change on last year";
-  return `${p > 0 ? "up" : "down"} ${Math.abs(p)}% on last year`;
+  if (p === 0) return `no change on ${when}`;
+  return `${p > 0 ? "up" : "down"} ${Math.abs(p)}% on ${when}`;
 }
 
 /** An Index tier or score difference on the 1–5 scale, or null. */
@@ -148,6 +153,29 @@ export function reflectionPrompts(o: SuiteOverview, model: SuiteModel): Prompt[]
   const out: Prompt[] = [];
   const fmt = (v: number) => v.toFixed(1);
 
+  // 0. Within one tier, the count and the Jesus Following Index score parted ways this year.
+  for (const r of rows) {
+    if (!r.measure || r.countPct == null || r.scoreDelta == null || r.score == null || r.scoreBefore == null) continue;
+    const m = movement(r.countPct, r.scoreDelta);
+    if (m.kind !== "counts-only" && m.kind !== "index-only" && m.kind !== "apart") continue;
+    const cd = countDirection(r.countPct);
+    const counted = `${r.measure.label} ${cd === "held" ? "held" : cd === "up" ? `rose ${r.countPct}%` : `fell ${Math.abs(r.countPct)}%`} (${num(r.countBefore)} → ${num(r.count)})`;
+    const id = indexDirection(r.scoreDelta);
+    const scored = `the ${TIER_LABEL[r.tier]} tier ${id === "held" ? "held" : id === "up" ? "rose" : "fell"} (${fmt(r.scoreBefore)} → ${fmt(r.score)})`;
+    const noted = o.milestones.filter((x) => x.tier === r.tier);
+    const lead = noted.length ? ` You noted "${noted[noted.length - 1].title}" this year.` : "";
+    out.push({
+      key: `${r.tier}_parted`,
+      tag: `${TIER_LABEL[r.tier]} · ${m.label.toLowerCase()}`,
+      question:
+        m.kind === "index-only"
+          ? `${counted}, while ${scored}.${lead} What is shaping ${TIER_LABEL[r.tier].toLowerCase()} that your counts don't see?`
+          : m.kind === "counts-only"
+            ? `${counted}, while ${scored}.${lead} What would it take for that activity to show in how people answer?`
+            : `${counted}, while ${scored}.${lead} What might explain them moving in opposite directions?`,
+    });
+  }
+
   // 1. A count rose at one tier while the next tier's Index score held or fell.
   for (let i = 0; i < rows.length - 1; i++) {
     const a = rows[i];
@@ -170,7 +198,7 @@ export function reflectionPrompts(o: SuiteOverview, model: SuiteModel): Prompt[]
     const ms = o.milestones.filter((m) => m.tier === big.tier || m.tier == null);
     const hint = ms.length
       ? ` You noted ${ms.length === 1 ? `"${ms[0].title}"` : `${ms.length} changes`} this year.`
-      : " You haven't noted any changes this year yet.";
+      : ` You haven't noted a change under ${TIER_LABEL[big.tier]} this year.`;
     out.push({
       key: `${big.tier}_moved`,
       tag: `${TIER_LABEL[big.tier]} ${big.scoreDelta! > 0 ? "↑" : "↓"} · biggest move`,
@@ -249,4 +277,100 @@ export function countsPayload(
     out.push({ measure, age_band, value: n });
   }
   return out;
+}
+
+/* ── Alongside the Jesus Following Index: several years at once (0069) ──── */
+
+export type SuiteYearsData = {
+  measures: SuiteMeasure[];
+  /** Set when the current year is in view: every year's counts run 1 January to this date (0069). */
+  year_to_date?: string | null;
+  years: { year: number; counts: SuiteYear; index: SuiteIndexYear }[];
+  milestones: SuiteMilestone[];
+};
+
+/** Below this, a count's change is read as "held" (whole percent). */
+export const COUNT_FLAT_PCT = 5;
+
+export type Direction = "up" | "down" | "held" | "unknown";
+export type Movement = "together" | "apart" | "counts-only" | "index-only" | "both-held" | "unknown";
+
+export function countDirection(pct: number | null): Direction {
+  if (pct == null) return "unknown";
+  return pct >= COUNT_FLAT_PCT ? "up" : pct <= -COUNT_FLAT_PCT ? "down" : "held";
+}
+export function indexDirection(d: number | null): Direction {
+  if (d == null) return "unknown";
+  return d >= FLAT ? "up" : d <= -FLAT ? "down" : "held";
+}
+
+/** How a count and its Index tier moved between two years. Describes; never explains. */
+export function movement(countPct: number | null, scoreD: number | null): { kind: Movement; label: string } {
+  const c = countDirection(countPct);
+  const i = indexDirection(scoreD);
+  if (c === "unknown" || i === "unknown") return { kind: "unknown", label: "Not enough to compare" };
+  if (c === "held" && i === "held") return { kind: "both-held", label: "Both held steady" };
+  if (c === i) return { kind: "together", label: "Moved together" };
+  if (i === "held") return { kind: "counts-only", label: "Counts moved, Index held" };
+  if (c === "held") return { kind: "index-only", label: "Index moved, counts held" };
+  return { kind: "apart", label: "Moved apart" };
+}
+
+export type TierTrack = {
+  tier: Tier;
+  measure: SuiteMeasure | null;
+  points: { year: number; count: number | null; score: number | null; n: number | null; usable: boolean }[];
+  /** Every year-to-year change, oldest first. */
+  moves: TierMove[];
+  /** The latest change (the last of moves), or null with one year only. */
+  last: TierMove | null;
+};
+export type TierMove = { from: number; to: number; countPct: number | null; scoreDelta: number | null; move: { kind: Movement; label: string } };
+
+/**
+ * One track per tier across the years: what was counted (the first measure
+ * tagged to the tier that has data in any year; never the summed headcount)
+ * beside the Jesus Following Index tier score, and how the last two years moved.
+ */
+export function tierTracks(d: SuiteYearsData, model: SuiteModel): TierTrack[] {
+  return model.tiers.map((tier) => {
+    const tagged = d.measures.filter((m) => m.tier === tier && m.key !== "headcount");
+    const measure = tagged.find((m) => d.years.some((y) => (y.counts.totals[m.key] ?? 0) > 0)) ?? tagged[0] ?? null;
+    const points = d.years.map((y) => {
+      const usable = indexUsable(y.index);
+      return {
+        year: y.year,
+        count: measure ? y.counts.totals[measure.key] ?? null : null,
+        score: usable ? y.index.tiers[tier] ?? null : null,
+        n: y.index.n,
+        usable,
+      };
+    });
+    const moves: TierMove[] = points.slice(1).map((b, i) => {
+      const a = points[i];
+      const countPct = pctChange(b.count, a.count);
+      const sd = scoreDelta(b.score, a.score);
+      return { from: a.year, to: b.year, countPct, scoreDelta: sd, move: movement(countPct, sd) };
+    });
+    return { tier, measure, points, moves, last: moves.at(-1) ?? null };
+  });
+}
+
+/** One sentence per tier, in plain words, for the reading under each track. */
+export function trackReading(t: TierTrack, model: SuiteModel): string {
+  if (!t.last) return "One year so far: the comparison starts next year.";
+  const { from, to, countPct, scoreDelta: sd } = t.last;
+  const a = t.points[t.points.length - 2];
+  const b = t.points[t.points.length - 1];
+  const what = t.measure ? t.measure.label : "Nothing counted at this tier";
+  const counted = !t.measure
+    ? `${what}.`
+    : countPct == null
+      ? `${what}: ${num(b.count)} in ${to}.`
+      : `${what} ${countDirection(countPct) === "held" ? "held" : countPct > 0 ? `up ${countPct}%` : `down ${Math.abs(countPct)}%`} (${num(a.count)} → ${num(b.count)}).`;
+  const label = model.labels[t.tier];
+  const idx = sd == null
+    ? `The ${label} tier can't be compared: ${!a.usable || !b.usable ? "a year had too few completions" : "no score"}.`
+    : `The ${label} tier ${indexDirection(sd) === "held" ? "held" : sd > 0 ? "rose" : "fell"} (${a.score!.toFixed(1)} → ${b.score!.toFixed(1)}, n ${a.n} → ${b.n}).`;
+  return `${from} to ${to}: ${counted} ${idx}`;
 }
