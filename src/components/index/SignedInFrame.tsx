@@ -282,7 +282,7 @@ export function Seg({ on, onClick, children }: { on: boolean; onClick: () => voi
 
 /**
  * The organisation's brand at the top — white-label means theirs — and the
- * only two tabs. Branding is read from the organisation's public row (the
+ * two tabs (a third, Ministry Suite, only where suite_access() allows it). Branding is read from the organisation's public row (the
  * same columns the respondent survey already reads).
  */
 export function SignedInHeader({
@@ -293,9 +293,23 @@ export function SignedInHeader({
 }: {
   sb: SupabaseClient;
   org: { slug: string; name: string };
-  active: "org" | "collab";
+  active: "org" | "collab" | "suite";
   email: string | null;
 }) {
+  // Door 4 (0068): the Ministry Suite tab exists only for someone the database
+  // lets in — platform administrators, or an invited organisation's team.
+  // Before 0068 is applied the call fails and the tab simply isn't there.
+  const [suiteOpen, setSuiteOpen] = useState(false);
+  useEffect(() => {
+    let live = true;
+    sb.rpc("suite_access", { p_org_slug: org.slug }).then(
+      ({ data }) => live && setSuiteOpen(Boolean((data as { allowed?: boolean } | null)?.allowed)),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [sb, org.slug]);
   const [brand, setBrand] = useState<{ logo_url: string | null; brand_color: string | null; status?: string } | null>(null);
 
   useEffect(() => {
@@ -328,12 +342,15 @@ export function SignedInHeader({
           <nav aria-label="Dashboards" className="flex items-stretch gap-1">
             <Tab href={`/${org.slug}/dashboard`} on={active === "org"}><span className="sm:hidden">Dashboard</span><span className="hidden sm:inline">{org.name} dashboard</span></Tab>
             <Tab href="/intelligence" on={active === "collab"}><span className="sm:hidden">Collab</span><span className="hidden sm:inline">Collab Intelligence</span></Tab>
+            {(suiteOpen || active === "suite") && (
+              <Tab href={`/${org.slug}/suite`} on={active === "suite"}><span className="sm:hidden">Suite</span><span className="hidden sm:inline">Ministry Suite</span></Tab>
+            )}
           </nav>
         </div>
         <div className="flex items-center gap-2 py-3">
           {/* Survey settings lives beside "+ New link" (RoomCards) — one entry
               point, not two. The header keeps a way home to the platform. */}
-          {active === "org" && (
+          {active !== "collab" && (
             <Link href="/" className="whitespace-nowrap px-3 py-2.5 text-[14px] font-semibold text-ink-2 no-underline hover:text-ink">
               ← Back to the Jesus Following Index
             </Link>
