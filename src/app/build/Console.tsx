@@ -33,6 +33,7 @@ import { ApplicationsBand, NoHouse, OrgManagePanel, useApplications } from "@/co
 import CommsBoard, { useCommsCount } from "@/components/console/CommsBoard";
 import Translations from "@/components/console/Translations";
 import { LANGUAGE_FIGURES } from "@/lib/translationFigures";
+import SuiteDoor, { useSuiteOrgs } from "@/components/console/SuiteDoor";
 
 /**
  * The Jesus Following Index — the authenticated engine, at every tier.
@@ -1021,7 +1022,9 @@ function AdminConsole() {
   const [wizard, setWizard] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [selectedOrg, setSelectedOrg] = useState<string | null>(null);
-  const [section, setSection] = useState<"applications" | "surveys" | "console" | "comms" | "translations">("surveys");
+  const [section, setSection] = useState<"applications" | "surveys" | "console" | "comms" | "translations" | "suite">("surveys");
+  // Door 4 (0068): administrators only; the list refuses anyone else in the database.
+  const suite = useSuiteOrgs(sb);
   const applications = useApplications();
   const commsCount = useCommsCount(sb);
 
@@ -1145,7 +1148,27 @@ function AdminConsole() {
           selected={section === "translations"}
           onClick={() => setSection("translations")}
         />
+
+        <Tile
+          letter="G"
+          figure={suite.missing ? "not set up" : suite.orgs == null ? "…" : `${suite.orgs.filter((o) => o.enabled).length} opened`}
+          title="Ministry Suite"
+          gloss="Door 4 · administrators only. Attendance, events and responses beside the Jesus Following Index."
+          selected={section === "suite"}
+          onClick={() => setSection("suite")}
+        />
       </div>
+
+      {section === "suite" && (
+        <Band
+          letter="G"
+          title="Ministry Suite"
+          gloss="Door 4. Each organization's counts — gatherings, events, responses, groups — beside its Jesus Following Index results, and a yearly reflection on why they moved. Counts only: nothing here is about a person."
+          figure="administrators only"
+        >
+          <SuiteDoor sb={sb} {...suite} />
+        </Band>
+      )}
 
       {section === "translations" && (
         <Band
