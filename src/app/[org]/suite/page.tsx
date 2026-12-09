@@ -35,8 +35,13 @@ import {
   reflectionPrompts,
   sectionTotal,
   tierRows,
+  tierTracks,
+  trackReading,
+  type Movement,
   type SuiteMeasure,
   type SuiteOverview,
+  type SuiteYearsData,
+  type TierTrack,
 } from "@/lib/suite";
 
 const MODEL = { tiers: TIERS, labels: TIER_LABEL };
@@ -51,7 +56,7 @@ type Access = {
 };
 type Series = { id: string; name: string; kind: "gathering" | "event" | "group"; cadence: string | null };
 type Setup = { measures: SuiteMeasure[]; series: Series[] };
-type View = "overview" | "record" | "reflection" | "setup";
+type View = "overview" | "alongside" | "record" | "reflection" | "setup";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -122,6 +127,7 @@ function Suite({ sb, org, preview, email }: { sb: SupabaseClient; org: NonNullab
 
   const tabs: { key: View; label: string }[] = [
     { key: "overview", label: "Overview" },
+    { key: "alongside", label: "Counts and Index" },
     { key: "record", label: "Record counts" },
     { key: "reflection", label: "Reflection" },
     { key: "setup", label: "Setup" },
@@ -176,6 +182,8 @@ function Suite({ sb, org, preview, email }: { sb: SupabaseClient; org: NonNullab
           <p className="text-[15px] text-muted">Loading…</p>
         ) : view === "overview" ? (
           <Overview ov={ov} onRecord={() => setView("record")} onReflect={() => setView("reflection")} sb={sb} slug={slug} onChanged={load} />
+        ) : view === "alongside" ? (
+          <Alongside sb={sb} slug={slug} year={year} onReflect={() => setView("reflection")} />
         ) : view === "record" ? (
           <Record sb={sb} slug={slug} setup={setup} onSaved={load} onSetup={() => setView("setup")} />
         ) : view === "reflection" ? (
@@ -249,11 +257,11 @@ function Overview({ ov, onRecord, onReflect, sb, slug, onChanged }: {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Figure label="Avg weekly headcount" value={num(ov.this.avg_weekly_headcount)}
-          note={pctText(pctChange(ov.this.avg_weekly_headcount, ov.prior.avg_weekly_headcount))}
+          note={pctText(pctChange(ov.this.avg_weekly_headcount, ov.prior.avg_weekly_headcount), ov.year_to_date)}
           sub={`Recorded by your team · ${ov.this.weeks_recorded} week${ov.this.weeks_recorded === 1 ? "" : "s"}`} />
         <Figure label="First-time guests" value={num(ov.this.totals.first_time_guests ?? null)}
-          note={pctText(pctChange(ov.this.totals.first_time_guests, ov.prior.totals.first_time_guests))} />
-        <Figure label="Responses recorded" value={responses.toLocaleString()} note={pctText(pctChange(responses, responsesBefore))}
+          note={pctText(pctChange(ov.this.totals.first_time_guests, ov.prior.totals.first_time_guests), ov.year_to_date)} />
+        <Figure label="Responses recorded" value={responses.toLocaleString()} note={pctText(pctChange(responses, responsesBefore), ov.year_to_date)}
           sub={ov.measures.filter((m) => m.section === "responses" && ov.this.totals[m.key]).map((m) => `${ov.this.totals[m.key]} ${m.label.toLowerCase()}`).join(" · ") || undefined} />
         <Figure label={`Jesus Following Index · ${ov.year}`} value={usable ? (idx.index as number).toFixed(1) : "—"}
           note={usable ? `n ${idx.n} · of those who have completed it` : `${idx.n ?? 0} of ${idx.min_group_n ?? 10} needed before a score`}
@@ -287,7 +295,7 @@ function Overview({ ov, onRecord, onReflect, sb, slug, onChanged }: {
                             <>
                               <span className="tabular text-[16px] font-bold">{num(r.count)}</span>{" "}
                               <span className="text-ink-2">{r.measure.label.toLowerCase()}</span>
-                              <div className="text-[12px] text-muted">{pctText(r.countPct)}</div>
+                              <div className="text-[12px] text-muted">{pctText(r.countPct, ov.year_to_date)}</div>
                             </>
                           ) : (
                             <span className="text-muted">No measure tagged to this tier</span>
@@ -436,6 +444,153 @@ function Milestones({ ov, sb, slug, onChanged }: { ov: SuiteOverview; sb: Supaba
   );
 }
 
+/* ── Counts and Index: several years side by side (0069) ──────────────── */
+
+const MOVE_STYLE: Record<Movement, string> = {
+  together: "bg-emerald/10 text-ink border-emerald/40",
+  "both-held": "bg-paper-deep text-ink-2 border-rule",
+  "counts-only": "bg-violet/10 text-ink border-violet/40",
+  "index-only": "bg-violet/10 text-ink border-violet/40",
+  apart: "bg-violet/10 text-ink border-violet/40",
+  unknown: "bg-paper-deep text-muted border-rule",
+};
+const ASKS: Movement[] = ["counts-only", "index-only", "apart"];
+
+function Alongside({ sb, slug, year, onReflect }: { sb: SupabaseClient; slug: string; year: number; onReflect: () => void }) {
+  const [d, setD] = useState<SuiteYearsData | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    sb.rpc("suite_years", { p_org_slug: slug, p_from: year - 2, p_to: year }).then(({ data, error }) => {
+      if (!live) return;
+      if (error) setErr(error.message);
+      else setD(data as SuiteYearsData);
+    });
+    return () => {
+      live = false;
+    };
+  }, [sb, slug, year]);
+
+  if (err) return <p className="text-[14px] text-vermillion">{err}</p>;
+  if (!d) return <p className="text-[15px] text-muted">Loading…</p>;
+
+  const tracks = tierTracks(d, MODEL);
+  const last = tracks.find((t) => t.last)?.last;
+  const together = tracks.filter((t) => t.last?.move.kind === "together").length;
+  const asks = tracks.filter((t) => t.last && ASKS.includes(t.last.move.kind));
+
+  return (
+    <div className="flex flex-col gap-5">
+      <Card>
+        <p className="figcap">How your counts and the Jesus Following Index moved{last ? ` · ${last.from} to ${last.to}` : ""}</p>
+        <p className="mt-2 text-[19px] font-bold leading-snug tracking-tight">
+          {last
+            ? `${together} of 4 tiers moved together with what you counted. ${asks.length ? `${asks.map((t) => TIER_LABEL[t.tier]).join(" and ")} didn't: ${asks.map((t) => t.last!.move.label).join("; ")}.` : "None parted ways."}`
+            : "Two years of counts and Index results are needed to compare."}
+        </p>
+        <p className="mt-2 max-w-measure text-[14px] text-ink-2">
+          Each tier sets what you counted (bars, its own scale) beside the Jesus Following Index tier score of those who completed it (dots, 1–5).
+          They are read side by side, never divided. Moving together doesn&apos;t prove one caused the other; moving apart is a question, not a verdict.
+        </p>
+        {d.year_to_date && (
+          <p className="mt-1.5 text-[13px] text-muted">
+            Counts run 1 January to {d.year_to_date} in every year, so a year still running is compared like with like. Index scores are each year&apos;s wave.
+          </p>
+        )}
+        {asks.length > 0 && <button type="button" className={`${btnQuiet} mt-3`} onClick={onReflect}>Ask about it in Reflection →</button>}
+      </Card>
+
+      <div className="grid gap-5 lg:grid-cols-2">
+        {tracks.map((t) => <TrackCard key={t.tier} t={t} ask={!!t.last && ASKS.includes(t.last.move.kind)} />)}
+      </div>
+
+      <Card title="What you changed, by year">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {d.years.map((y) => {
+            const ms = d.milestones.filter((m) => m.date.startsWith(String(y.year)));
+            return (
+              <div key={y.year}>
+                <p className="figcap">{y.year}</p>
+                {ms.length ? (
+                  <ul className="mt-1.5 flex flex-col gap-1.5 text-[14px]">
+                    {ms.map((m) => <li key={m.id}>{m.title}{m.tier && <span className="text-muted"> · {TIER_LABEL[m.tier]}</span>}</li>)}
+                  </ul>
+                ) : (
+                  <p className="mt-1.5 text-[14px] text-muted">Nothing noted.</p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+function TrackCard({ t, ask }: { t: TierTrack; ask: boolean }) {
+  // Two bands on the same year columns: the Jesus Following Index tier score
+  // (1–5) on top, what was counted below. Never drawn on one scale.
+  const W = 440, L = 12, R = 12, IT = 44, IH = 54, CT = IT + IH + 58, CH = 60, H = CT + CH + 30;
+  const n = t.points.length;
+  const slot = (W - L - R) / n;
+  const cx = (i: number) => L + slot * i + slot / 2;
+  const maxC = Math.max(1, ...t.points.map((p) => p.count ?? 0));
+  const barH = (v: number) => (v / maxC) * CH;
+  const yS = (s: number) => IT + (1 - (s - 1) / 4) * IH;
+  const scored = t.points.map((p, i) => ({ ...p, i })).filter((p) => p.score != null);
+  const move = t.last?.move ?? { kind: "unknown" as Movement, label: "Not enough to compare" };
+  return (
+    <section className={`rounded-xl border bg-plate p-5 shadow-sm ${ask ? "border-violet/60 ring-1 ring-violet/30" : "border-rule"}`}>
+      <header className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 className="text-[17px] font-bold tracking-tight">{TIER_LABEL[t.tier]}</h2>
+          <p className="text-[13px] text-ink-2">{t.measure ? t.measure.label : "Nothing counted at this tier yet"}{t.measure?.rollup === "latest" ? " · latest count each year" : ""}</p>
+        </div>
+        <span className={`rounded-full border px-2.5 py-1 text-[12.5px] font-semibold ${MOVE_STYLE[move.kind]}`}>{move.label}</span>
+      </header>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" className="mt-3 h-auto w-full"
+        aria-label={`${TIER_LABEL[t.tier]}: ${t.points.map((p) => `${p.year} counted ${p.count ?? "none"}, Index ${p.score?.toFixed(1) ?? "not shown"}`).join("; ")}`}>
+        <text x={L} y={15} fontSize="13" fill="rgb(var(--c-violet-deeper))">Jesus Following Index · {TIER_LABEL[t.tier]} tier, 1–5</text>
+        <line x1={L} x2={W - R} y1={IT + IH} y2={IT + IH} stroke="rgb(var(--c-rule))" strokeDasharray="2 3" />
+        <text x={L} y={CT - 30} fontSize="13" fill="rgb(var(--c-ink-2))">{t.measure ? `What you counted · ${t.measure.label.toLowerCase()}` : "What you counted"}</text>
+        <line x1={L} x2={W - R} y1={CT + CH} y2={CT + CH} stroke="rgb(var(--c-rule))" />
+        {scored.length > 1 && (
+          <polyline points={scored.map((p) => `${cx(p.i)},${yS(p.score!)}`).join(" ")} fill="none" stroke="rgb(var(--c-violet))" strokeWidth="2.5" />
+        )}
+        {t.points.map((p, i) => (
+          <g key={p.year}>
+            {p.score != null ? (
+              <>
+                <circle cx={cx(i)} cy={yS(p.score)} r="5" fill="rgb(var(--c-violet))" stroke="rgb(var(--c-plate))" strokeWidth="2" />
+                <text x={cx(i)} y={yS(p.score) - 11} textAnchor="middle" fontSize="16" fontWeight="700" fill="rgb(var(--c-violet-deeper))">{p.score.toFixed(1)}</text>
+              </>
+            ) : (
+              <text x={cx(i)} y={IT + IH / 2} textAnchor="middle" fontSize="13" fill="rgb(var(--c-muted))">{p.usable ? "no score" : `n ${p.n ?? 0}, too few`}</text>
+            )}
+            {p.count != null && (
+              <>
+                <rect x={cx(i) - slot * 0.22} y={CT + CH - barH(p.count)} width={slot * 0.44} height={barH(p.count)} rx="3" fill="rgb(var(--c-ink))" fillOpacity="0.16" />
+                <text x={cx(i)} y={CT + CH - barH(p.count) - 7} textAnchor="middle" fontSize="15" fontWeight="600" fill="rgb(var(--c-ink))">{num(p.count)}</text>
+              </>
+            )}
+            <text x={cx(i)} y={H - 7} textAnchor="middle" fontSize="13.5" fill="rgb(var(--c-muted))">{p.year}{p.n != null && p.score != null ? ` · n ${p.n}` : ""}</text>
+          </g>
+        ))}
+      </svg>
+      {t.moves.length > 1 && (
+        <ol className="mt-2 flex flex-wrap gap-1.5" aria-label="Each year's change">
+          {t.moves.map((m) => (
+            <li key={m.to} className={`rounded-full border px-2.5 py-0.5 text-[12px] ${MOVE_STYLE[m.move.kind]}`}>
+              <span className="tabular">{m.from}→{String(m.to).slice(2)}</span> · {m.move.label}
+            </li>
+          ))}
+        </ol>
+      )}
+      <p className="mt-2 text-[13.5px] leading-relaxed text-ink">{trackReading(t, MODEL)}</p>
+    </section>
+  );
+}
+
 /* ── Record ──────────────────────────────────────────────────────────── */
 
 function Record({ sb, slug, setup, onSaved, onSetup }: { sb: SupabaseClient; slug: string; setup: Setup; onSaved: () => void; onSetup: () => void }) {
@@ -578,7 +733,7 @@ function Reflection({ sb, slug, ov, onChanged }: { sb: SupabaseClient; slug: str
         Your counts and the Jesus Following Index, year on year. The dashboard asks the questions; your team writes the answers. One church&apos;s numbers show patterns, not causes.
       </p>
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card title="What you counted" right={<span className="figcap">Recorded by your team</span>}>
+        <Card title="What you counted" right={<span className="figcap">{ov.year_to_date ? `1 Jan to ${ov.year_to_date}, both years` : "Recorded by your team"}</span>}>
           <YearTable head="Measure" rows={[
             ...(avgA != null || avgB != null ? [{ k: "avg_headcount", label: "Avg weekly headcount", a: num(avgA), b: num(avgB), d: pct(avgP) }] : []),
             ...counted.map((m) => {
@@ -668,6 +823,7 @@ function SetupView({ sb, slug, setup, onChanged }: { sb: SupabaseClient; slug: s
   const [mLabel, setMLabel] = useState("");
   const [mSection, setMSection] = useState<SuiteMeasure["section"]>("responses");
   const [mTier, setMTier] = useState("");
+  const [mRollup, setMRollup] = useState<"sum" | "latest">("sum");
   const [err, setErr] = useState<string | null>(null);
 
   async function run(fn: string, args: Record<string, unknown>, after?: () => void) {
@@ -716,7 +872,7 @@ function SetupView({ sb, slug, setup, onChanged }: { sb: SupabaseClient; slug: s
           {setup.measures.map((m) => (
             <li key={m.id} className="flex justify-between gap-2">
               <span>{m.label}{m.custom && <span className="text-muted"> · yours</span>}</span>
-              <span className="text-ink-2">{SECTION_LABEL[m.section]}{m.tier ? ` · ${TIER_LABEL[m.tier]}` : ""}</span>
+              <span className="text-ink-2">{SECTION_LABEL[m.section]}{m.tier ? ` · ${TIER_LABEL[m.tier]}` : ""}{m.rollup === "latest" ? " · snapshot" : ""}</span>
             </li>
           ))}
         </ul>
@@ -731,8 +887,12 @@ function SetupView({ sb, slug, setup, onChanged }: { sb: SupabaseClient; slug: s
               {TIERS.map((t) => <option key={t} value={t}>{TIER_LABEL[t]}</option>)}
             </select>
           </div>
+          <select className={inputCls} value={mRollup} onChange={(e) => setMRollup(e.target.value as "sum" | "latest")} aria-label="How it adds up over a year">
+            <option value="sum">Add up over the year (guests, commitments)</option>
+            <option value="latest">Latest count (a snapshot, like people in groups)</option>
+          </select>
           <button type="button" className={btnCls} disabled={!mLabel.trim()}
-            onClick={() => run("suite_add_measure", { p_org_slug: slug, p_label: mLabel, p_section: mSection, p_tier: mTier || null, p_by_age_band: false }, () => setMLabel(""))}>Add measure</button>
+            onClick={() => run("suite_add_measure", { p_org_slug: slug, p_label: mLabel, p_section: mSection, p_tier: mTier || null, p_by_age_band: false, p_rollup: mRollup }, () => setMLabel(""))}>Add measure</button>
         </div>
       </Card>
       {err && <p className="text-[14px] text-vermillion lg:col-span-2">{err}</p>}

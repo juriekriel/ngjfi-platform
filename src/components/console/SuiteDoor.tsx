@@ -40,6 +40,25 @@ export function useSuiteOrgs(sb: SupabaseClient | null) {
 export default function SuiteDoor({ sb, orgs, missing, reload }: { sb: SupabaseClient | null } & ReturnType<typeof useSuiteOrgs>) {
   const [err, setErr] = useState<string | null>(null);
   const [filter, setFilter] = useState("");
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [demoNote, setDemoNote] = useState<string | null>(null);
+
+  // 0069: illustrative Suite data for DEMO organizations only. The database
+  // refuses any organization that is not is_demo, and anyone but an administrator.
+  async function demo(build: boolean) {
+    if (!sb) return;
+    if (!build && !window.confirm("Remove the illustrative Suite data from every demo organization?")) return;
+    setDemoBusy(true);
+    const { data, error } = await sb.rpc(build ? "suite_demo_seed" : "suite_demo_clear");
+    setDemoBusy(false);
+    if (error) return setDemoNote(error.message);
+    setDemoNote(
+      build
+        ? `Built three years of illustrative counts for ${(data as { orgs: number }).orgs} demo organizations, steered by each one's own demo Index results.`
+        : `Removed the illustrative Suite data from ${data as number} demo organizations.`,
+    );
+    reload();
+  }
 
   if (missing)
     return (
@@ -65,6 +84,21 @@ export default function SuiteDoor({ sb, orgs, missing, reload }: { sb: SupabaseC
       <div className="rounded-xl border border-rule bg-violet/10 px-4 py-3 text-[13.5px] text-ink">
         <b>Administrators only.</b> No link to the Suite exists anywhere else on the site. An organization&apos;s own team sees it only
         after you open it to them below; until then each Suite is a preview only you can see.
+      </div>
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-rule bg-plate px-4 py-3">
+        <div className="min-w-0 flex-1 text-[13.5px] text-ink-2">
+          <b className="text-ink">Demo Suites.</b> Fill every demo organization with three years of illustrative counts, milestones and a
+          reflection, shaped by its own demo Jesus Following Index results — to see what a completed Suite looks like. Demo organizations only.
+        </div>
+        <button type="button" disabled={demoBusy} onClick={() => demo(true)}
+          className="rounded-md bg-ink px-3 py-1.5 text-[12.5px] font-semibold text-plate hover:opacity-90 disabled:opacity-50">
+          {demoBusy ? "Working…" : orgs.some((o) => o.is_demo && o.series > 0) ? "Rebuild demo Suites" : "Build demo Suites"}
+        </button>
+        <button type="button" disabled={demoBusy} onClick={() => demo(false)}
+          className="rounded-md border border-rule-2 px-2.5 py-1.5 text-[12.5px] font-semibold text-ink-2 hover:border-ink hover:text-ink disabled:opacity-50">
+          Clear
+        </button>
+        {demoNote && <p className="w-full text-[13px] text-ink-2" role="status">{demoNote}</p>}
       </div>
       <input
         value={filter}
