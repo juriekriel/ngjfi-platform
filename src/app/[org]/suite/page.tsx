@@ -20,9 +20,11 @@ import { SignedInHeader } from "@/components/index/SignedInFrame";
 import { Footer, Masthead } from "@/components/site/Chrome";
 import { DEMO_WORDS } from "@/components/site/DataLabel";
 import { instrument } from "@/lib/instrument";
-import { TIERS, TIER_LABEL, delta, fig } from "@/lib/model";
+import { MUTED, TIERS, TIER_LABEL, delta as baseDelta } from "@/lib/model";
 import {
+  FLAT,
   KIND_LABEL,
+  num,
   SECTION_LABEL,
   ageBandsFrom,
   countsPayload,
@@ -38,6 +40,8 @@ import {
 } from "@/lib/suite";
 
 const MODEL = { tiers: TIERS, labels: TIER_LABEL };
+/** The site's delta, except a move smaller than FLAT reads "held", not "▲ 0.0". */
+const delta = (d: number | null | undefined) => (d != null && Math.abs(d) < FLAT ? { text: "held", colour: MUTED } : baseDelta(d));
 const AGE_BANDS = ageBandsFrom(instrument.items as unknown as Parameters<typeof ageBandsFrom>[0]);
 
 type Access = {
@@ -244,10 +248,10 @@ function Overview({ ov, onRecord, onReflect, sb, slug, onChanged }: {
       )}
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Figure label="Avg weekly headcount" value={fig(ov.this.avg_weekly_headcount)}
+        <Figure label="Avg weekly headcount" value={num(ov.this.avg_weekly_headcount)}
           note={pctText(pctChange(ov.this.avg_weekly_headcount, ov.prior.avg_weekly_headcount))}
           sub={`Recorded by your team · ${ov.this.weeks_recorded} week${ov.this.weeks_recorded === 1 ? "" : "s"}`} />
-        <Figure label="First-time guests" value={fig(ov.this.totals.first_time_guests ?? null)}
+        <Figure label="First-time guests" value={num(ov.this.totals.first_time_guests ?? null)}
           note={pctText(pctChange(ov.this.totals.first_time_guests, ov.prior.totals.first_time_guests))} />
         <Figure label="Responses recorded" value={responses.toLocaleString()} note={pctText(pctChange(responses, responsesBefore))}
           sub={ov.measures.filter((m) => m.section === "responses" && ov.this.totals[m.key]).map((m) => `${ov.this.totals[m.key]} ${m.label.toLowerCase()}`).join(" · ") || undefined} />
@@ -281,7 +285,7 @@ function Overview({ ov, onRecord, onReflect, sb, slug, onChanged }: {
                         <td className="border-b border-rule px-2 py-3">
                           {r.measure ? (
                             <>
-                              <span className="tabular text-[16px] font-bold">{fig(r.count)}</span>{" "}
+                              <span className="tabular text-[16px] font-bold">{num(r.count)}</span>{" "}
                               <span className="text-ink-2">{r.measure.label.toLowerCase()}</span>
                               <div className="text-[12px] text-muted">{pctText(r.countPct)}</div>
                             </>
@@ -563,7 +567,10 @@ function Reflection({ sb, slug, ov, onChanged }: { sb: SupabaseClient; slug: str
   const rows = tierRows(ov, MODEL);
   const thisN = ov.index.this.n ?? 0;
   const priorN = ov.index.prior.n ?? 0;
-  const counted = ov.measures.filter((m) => (ov.this.totals[m.key] ?? 0) > 0 || (ov.prior.totals[m.key] ?? 0) > 0);
+  // Headcount appears once, as a weekly average: a year's headcounts summed count the same people every week.
+  const counted = ov.measures.filter((m) => m.key !== "headcount" && ((ov.this.totals[m.key] ?? 0) > 0 || (ov.prior.totals[m.key] ?? 0) > 0));
+  const avgA = ov.prior.avg_weekly_headcount, avgB = ov.this.avg_weekly_headcount, avgP = pctChange(avgB, avgA);
+  const pct = (p: number | null) => (p == null ? "—" : `${p > 0 ? "+" : ""}${p}%`);
 
   return (
     <div className="flex flex-col gap-5">
@@ -572,10 +579,13 @@ function Reflection({ sb, slug, ov, onChanged }: { sb: SupabaseClient; slug: str
       </p>
       <div className="grid gap-5 lg:grid-cols-2">
         <Card title="What you counted" right={<span className="figcap">Recorded by your team</span>}>
-          <YearTable head="Measure" rows={counted.map((m) => {
-            const a = ov.prior.totals[m.key] ?? null, b = ov.this.totals[m.key] ?? null, p = pctChange(b, a);
-            return { k: m.key, label: m.label, a: fig(a), b: fig(b), d: p == null ? "—" : `${p > 0 ? "+" : ""}${p}%` };
-          })} years={[ov.year - 1, ov.year]} />
+          <YearTable head="Measure" rows={[
+            ...(avgA != null || avgB != null ? [{ k: "avg_headcount", label: "Avg weekly headcount", a: num(avgA), b: num(avgB), d: pct(avgP) }] : []),
+            ...counted.map((m) => {
+              const a = ov.prior.totals[m.key] ?? null, b = ov.this.totals[m.key] ?? null;
+              return { k: m.key, label: m.label, a: num(a), b: num(b), d: pct(pctChange(b, a)) };
+            }),
+          ]} years={[ov.year - 1, ov.year]} />
         </Card>
         <Card title="The Jesus Following Index, by tier" right={<span className="figcap">{ov.year - 1} n {priorN} · {ov.year} n {thisN}</span>}>
           <YearTable head="Tier" rows={rows.map((r) => ({

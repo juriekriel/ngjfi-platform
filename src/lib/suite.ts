@@ -108,7 +108,9 @@ export function tierRows(o: SuiteOverview, model: SuiteModel): TierRow[] {
   const nowOk = indexUsable(o.index.this);
   const beforeOk = indexUsable(o.index.prior);
   return model.tiers.map((tier) => {
-    const tagged = o.measures.filter((m) => m.tier === tier);
+    // A year's headcounts summed count the same people every week, so the
+    // headcount is never a tier's count; it is shown as an average elsewhere.
+    const tagged = o.measures.filter((m) => m.tier === tier && m.key !== "headcount");
     const measure = tagged.find((m) => (o.this.totals[m.key] ?? 0) > 0) ?? tagged[0] ?? null;
     const count = measure ? o.this.totals[measure.key] ?? null : null;
     const countBefore = measure ? o.prior.totals[measure.key] ?? null : null;
@@ -207,6 +209,11 @@ export function reflectionPrompts(o: SuiteOverview, model: SuiteModel): Prompt[]
     question: "What changed most in your ministry this year, and why do you think it did?",
   });
   return out;
+}
+
+/** A count with thousands separators, or an em dash. Never a zero standing in for "not counted". */
+export function num(n: number | null | undefined): string {
+  return n == null ? "—" : n.toLocaleString("en-US");
 }
 
 /** Index completions beside an average week: reach, never representativeness. */

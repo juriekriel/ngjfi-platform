@@ -43,7 +43,7 @@ function overview(over: Partial<SuiteOverview> = {}): SuiteOverview {
 test("tier rows pick a tagged measure with a count, beside the Index tier", () => {
   const rows = tierRows(overview(), MODEL);
   assert.deepEqual(rows.map((r) => r.tier), [...TIERS]);
-  assert.equal(rows[0].measure?.key, "headcount");
+  assert.equal(rows[0].measure?.key, "first_time_guests", "a summed headcount is never a tier count");
   assert.equal(rows[1].count, 41);
   assert.equal(rows[2].scoreDelta, 0.3);
   assert.equal(pctChange(486, 371), 31);
@@ -63,6 +63,7 @@ test("prompts are questions raised by named patterns, always with one open quest
   const p = reflectionPrompts(overview(), MODEL);
   const keys = p.map((x) => x.key);
   assert.ok(keys.includes("exposure_up_response_flat"), "guests up, response held");
+  assert.match(p[0].question, /^First-time guests rose 31%/);
   assert.ok(keys.includes("formation_moved"), "formation is the biggest move");
   assert.ok(keys.includes("multiplication_lowest"), "lowest tier with activity counted");
   assert.equal(keys.at(-1), "open_year");
