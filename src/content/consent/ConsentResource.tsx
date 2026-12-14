@@ -219,11 +219,13 @@ export default function ConsentResource({ orgName, accent = "#ff7a47" }: { orgNa
         <ul className="list-disc rounded-lg border border-rule bg-paper-deep py-3 pl-8 pr-4 text-[14.5px]">
           {CONSENT_STATEMENT.map((l) => <li key={l}>{l}</li>)}
         </ul>
-        <h3 className="text-[16px] font-semibold text-ink">5.2 Each survey you send · version {SURVEY_CONSENT_STATEMENT_VERSION}</h3>
+        <p className="text-[14px]">☐ I&apos;ve read “Why consent?”, and on behalf of my organization I affirm that we will gather consent for all our surveys, as above.</p>
+        <h3 className="text-[16px] font-semibold text-ink">5.2 Each survey, for each country · version {SURVEY_CONSENT_STATEMENT_VERSION}</h3>
+        <p className="text-[14px]">A survey is confirmed one country at a time. Confirm the first country when its consent is in hand; add another later (for example, a team starting in a new country) without touching the countries already confirmed. Withdrawing one country leaves the others collecting.</p>
         <ul className="list-disc rounded-lg border border-rule bg-paper-deep py-3 pl-8 pr-4 text-[14.5px]">
           {surveyConsentStatement({ countries: [], ageBands: [], method: null }).map((l) => <li key={l}>{l}</li>)}
         </ul>
-        <p className="text-[14px]">☐ I&apos;ve read “Why consent?” and confirm the above for this survey.</p>
+        <p className="text-[14px]">☐ I&apos;ve read “Why consent?” and confirm the above for this survey in these countries.</p>
         <p>If either statement changes, its version number changes and the platform asks you to confirm again. An existing survey keeps collecting for 14 days after a change, then pauses until it&apos;s reconfirmed.</p>
       </Sec>
 

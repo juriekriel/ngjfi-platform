@@ -86,6 +86,11 @@
 --   0065_unlock_collection.sql
 --   0066_rename_jesus_following_index.sql
 --   0067_us_spelling_and_collab_name.sql
+--   0068_activity_suite.sql
+--   0069_suite_rollups_years_demo.sql
+--   0070_consent_per_country.sql
+--   0071_launch_plans.sql
+--   0072_suite_reference_demo.sql
 -- ============================================================================
 
 
@@ -16598,4 +16603,1610 @@ insert into public.reserved_short_names (name, reason) values
   ('organization', 'site: /organization (0067)'),
   ('organisation', 'site: redirects to /organization (0067)')
 on conflict (name) do nothing;
+
+
+-- ─── 0068_activity_suite.sql ───────────────────────────────────────────
+
+-- ============================================================================
+-- 0068 · The Ministry Suite (Door 4): counts-only activity measurement.
+--
+-- A church or ministry records the totals it already counts — gatherings,
+-- events, responses, groups — and dated notes on what it changed. Once a year
+-- it runs the Jesus Following Index, and the Suite sets the two side by side
+-- so the team can ask why the numbers moved and what changed.
+--
+-- Rules this migration holds:
+--   1. Counts only. No table here has a column that can hold a person: no
+--      name, email, birthdate or contact. Age is a band from the instrument.
+--   2. Activity data never enters any Index score, benchmark or Collab view.
+--      No function here writes to, or is read by, sessions / responses /
+--      collab_intelligence(). The Jesus Following Index side of the reflection is read through
+--      _org_dashboard_core(), so it keeps that function's min_group_n floor.
+--   3. The door is closed by default. Only a platform administrator
+--      (app_users.role = 'admin') gets in — until an organisation's
+--      activity_suite_enabled flag is switched on, which then admits that
+--      organisation's active members. Moving from secret to invited is a
+--      flag, not a code change.
+--   4. To anyone else the Suite does not exist: the guard raises the same
+--      'not found' for a missing org and for a closed door.
+--   5. Neutral names (activity_*), tier tags and age bands as data, so a new
+--      cohort needs no schema change.
+--
+-- Default measures and their tier tags are PROPOSALS for researcher review
+-- (spec: Open decisions). They are data; changing them needs no code.
+-- ============================================================================
+
+alter table public.organisations
+  add column if not exists activity_suite_enabled boolean not null default false;
+
+-- ----------------------------------------------------------------------------
+-- 1. Tables. RLS on, no policies: every read and write goes through the
+--    SECURITY DEFINER functions below.
+-- ----------------------------------------------------------------------------
+create table if not exists public.activity_measures (
+  id           uuid primary key default gen_random_uuid(),
+  org_id       uuid references public.organisations(id) on delete cascade, -- null = platform default
+  key          text not null check (key ~ '^[a-z][a-z0-9_]{1,40}$'),
+  label        text not null check (length(btrim(label)) between 1 and 60),
+  section      text not null check (section in ('attendance', 'responses', 'groups')),
+  tier         text check (tier in ('exposure', 'response', 'formation', 'multiplication')),
+  by_age_band  boolean not null default false,
+  version      int not null default 1,
+  position     int not null default 100,
+  active       boolean not null default true,
+  created_at   timestamptz not null default now()
+);
+create unique index if not exists activity_measures_key
+  on public.activity_measures (coalesce(org_id, '00000000-0000-0000-0000-000000000000'::uuid), key);
+
+create table if not exists public.activity_series (
+  id          uuid primary key default gen_random_uuid(),
+  org_id      uuid not null references public.organisations(id) on delete cascade,
+  name        text not null check (length(btrim(name)) between 1 and 80),
+  kind        text not null check (kind in ('gathering', 'event', 'group')),
+  cadence     text check (cadence is null or cadence in ('weekly', 'fortnightly', 'monthly', 'once', 'other')),
+  archived    boolean not null default false,
+  created_by  uuid references auth.users(id) on delete set null,
+  created_at  timestamptz not null default now()
+);
+create index if not exists activity_series_org on public.activity_series (org_id);
+
+create table if not exists public.activity_occurrences (
+  id           uuid primary key default gen_random_uuid(),
+  series_id    uuid not null references public.activity_series(id) on delete cascade,
+  occurred_on  date not null,
+  note         text check (note is null or length(note) <= 280),
+  created_by   uuid references auth.users(id) on delete set null,
+  updated_at   timestamptz not null default now(),
+  unique (series_id, occurred_on)
+);
+
+create table if not exists public.activity_counts (
+  occurrence_id    uuid not null references public.activity_occurrences(id) on delete cascade,
+  measure_id       uuid not null references public.activity_measures(id) on delete cascade,
+  measure_version  int not null,
+  age_band         text not null default '' check (age_band = '' or age_band ~ '^[a-z0-9_]{1,24}$'),
+  value            int not null check (value between 0 and 100000),
+  entered_by       uuid references auth.users(id) on delete set null,
+  entered_at       timestamptz not null default now(),
+  primary key (occurrence_id, measure_id, age_band)
+);
+
+create table if not exists public.activity_milestones (
+  id           uuid primary key default gen_random_uuid(),
+  org_id       uuid not null references public.organisations(id) on delete cascade,
+  happened_on  date not null,
+  title        text not null check (length(btrim(title)) between 1 and 120),
+  note         text check (note is null or length(note) <= 500),
+  tier         text check (tier in ('exposure', 'response', 'formation', 'multiplication')),
+  created_by   uuid references auth.users(id) on delete set null,
+  created_at   timestamptz not null default now()
+);
+create index if not exists activity_milestones_org on public.activity_milestones (org_id, happened_on);
+
+create table if not exists public.activity_reflections (
+  org_id      uuid not null references public.organisations(id) on delete cascade,
+  year        int not null check (year between 2000 and 2100),
+  prompt_key  text not null check (prompt_key ~ '^[a-z0-9_:-]{1,80}$'),
+  answer      text not null check (length(answer) <= 2000),
+  written_by  uuid references auth.users(id) on delete set null,
+  updated_at  timestamptz not null default now(),
+  primary key (org_id, year, prompt_key)
+);
+
+alter table public.activity_measures    enable row level security;
+alter table public.activity_series      enable row level security;
+alter table public.activity_occurrences enable row level security;
+alter table public.activity_counts      enable row level security;
+alter table public.activity_milestones  enable row level security;
+alter table public.activity_reflections enable row level security;
+revoke all on public.activity_measures, public.activity_series, public.activity_occurrences,
+              public.activity_counts, public.activity_milestones, public.activity_reflections
+  from anon, authenticated;
+
+-- Platform default measures (proposals; researcher-owned).
+insert into public.activity_measures (org_id, key, label, section, tier, by_age_band, position) values
+  (null, 'headcount',          'Headcount',              'attendance', 'exposure',       true,  10),
+  (null, 'first_time_guests',  'First-time guests',      'attendance', 'exposure',       false, 20),
+  (null, 'commitments',        'First-time commitments', 'responses',  'response',       false, 30),
+  (null, 'recommitments',      'Recommitments',          'responses',  'response',       false, 40),
+  (null, 'baptisms',           'Baptisms',               'responses',  'formation',      false, 50),
+  (null, 'started_serving',    'Started serving',        'responses',  'formation',      false, 60),
+  (null, 'people_in_groups',   'People in groups',       'groups',     'formation',      false, 70),
+  (null, 'group_leaders',      'Group leaders',          'groups',     'multiplication', false, 80),
+  (null, 'new_groups',         'New groups started',     'groups',     'multiplication', false, 90)
+on conflict do nothing;
+
+
+-- ----------------------------------------------------------------------------
+-- 2. The door.
+-- ----------------------------------------------------------------------------
+create or replace function public._suite_can_enter(p_org uuid)
+returns boolean language sql stable security definer set search_path = public as $$
+  select auth.uid() is not null and (
+    my_role() = 'admin'
+    or exists (
+      select 1 from organisations o
+        join org_members m on m.org_id = o.id
+       where o.id = p_org and o.activity_suite_enabled
+         and m.user_id = auth.uid() and m.status = 'active'));
+$$;
+revoke all on function public._suite_can_enter(uuid) from public, anon, authenticated;
+
+-- The org's id if the caller may enter; otherwise the SAME error a missing
+-- organisation gets, so a closed door is indistinguishable from no door.
+create or replace function public._suite_org(p_org_slug text)
+returns uuid language plpgsql stable security definer set search_path = public as $$
+declare v_org uuid;
+begin
+  select id into v_org from organisations where slug = p_org_slug or short_name = p_org_slug limit 1;
+  if v_org is null or not _suite_can_enter(v_org) then
+    raise exception 'not found';
+  end if;
+  return v_org;
+end $$;
+revoke all on function public._suite_org(text) from public, anon, authenticated;
+
+create or replace function public._suite_admin()
+returns void language plpgsql stable security definer set search_path = public as $$
+begin
+  if auth.uid() is null or my_role() <> 'admin' then raise exception 'not found'; end if;
+end $$;
+revoke all on function public._suite_admin() from public, anon, authenticated;
+
+-- Safe for anyone to call: answers whether the door is open to the caller,
+-- and says nothing else when it is not.
+create or replace function public.suite_access(p_org_slug text)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v public.organisations%rowtype;
+begin
+  select * into v from organisations where slug = p_org_slug or short_name = p_org_slug limit 1;
+  if not found or not _suite_can_enter(v.id) then
+    return jsonb_build_object('allowed', false);
+  end if;
+  return jsonb_build_object(
+    'allowed', true,
+    'admin_preview', not v.activity_suite_enabled,
+    'org', jsonb_build_object('slug', v.slug, 'short_name', v.short_name, 'name', v.name,
+                              'brand_color', v.brand_color, 'logo_url', v.logo_url, 'is_demo', v.is_demo));
+end $$;
+grant execute on function public.suite_access(text) to anon, authenticated;
+
+
+-- ----------------------------------------------------------------------------
+-- 3. Admin: the build-room entrance.
+-- ----------------------------------------------------------------------------
+create or replace function public.suite_admin_orgs()
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+begin
+  perform _suite_admin();
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+             'slug', o.slug, 'short_name', o.short_name, 'name', o.name, 'is_demo', o.is_demo,
+             'enabled', o.activity_suite_enabled,
+             'series', (select count(*) from activity_series s where s.org_id = o.id and not s.archived),
+             'last_recorded', (select max(oc.occurred_on) from activity_occurrences oc
+                                 join activity_series s on s.id = oc.series_id where s.org_id = o.id))
+           order by o.is_demo, o.name)
+      from organisations o), '[]'::jsonb);
+end $$;
+grant execute on function public.suite_admin_orgs() to authenticated;
+
+create or replace function public.suite_set_enabled(p_org_slug text, p_enabled boolean)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare v_org uuid;
+begin
+  perform _suite_admin();
+  select id into v_org from organisations where slug = p_org_slug or short_name = p_org_slug limit 1;
+  if v_org is null then raise exception 'not found'; end if;
+  update organisations set activity_suite_enabled = coalesce(p_enabled, false) where id = v_org;
+  return coalesce(p_enabled, false);
+end $$;
+grant execute on function public.suite_set_enabled(text, boolean) to authenticated;
+
+
+-- ----------------------------------------------------------------------------
+-- 4. Setup: gatherings / events / groups, and custom measures.
+-- ----------------------------------------------------------------------------
+create or replace function public._suite_measures(p_org uuid)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', m.id, 'key', m.key, 'label', m.label, 'section', m.section, 'tier', m.tier,
+           'by_age_band', m.by_age_band, 'custom', m.org_id is not null)
+         order by m.position, m.label), '[]'::jsonb)
+    from activity_measures m
+   where m.active and (m.org_id is null or m.org_id = p_org);
+$$;
+revoke all on function public._suite_measures(uuid) from public, anon, authenticated;
+
+create or replace function public.suite_setup(p_org_slug text)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v_org uuid := _suite_org(p_org_slug);
+begin
+  return jsonb_build_object(
+    'measures', _suite_measures(v_org),
+    'series', coalesce((select jsonb_agg(jsonb_build_object('id', s.id, 'name', s.name, 'kind', s.kind, 'cadence', s.cadence)
+                                         order by s.kind, s.name)
+                          from activity_series s where s.org_id = v_org and not s.archived), '[]'::jsonb));
+end $$;
+grant execute on function public.suite_setup(text) to authenticated;
+
+create or replace function public.suite_add_series(p_org_slug text, p_name text, p_kind text, p_cadence text default null)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare v_org uuid := _suite_org(p_org_slug); v_id uuid;
+begin
+  insert into activity_series (org_id, name, kind, cadence, created_by)
+  values (v_org, btrim(p_name), p_kind, nullif(p_cadence, ''), auth.uid())
+  returning id into v_id;
+  return v_id;
+end $$;
+grant execute on function public.suite_add_series(text, text, text, text) to authenticated;
+
+create or replace function public.suite_archive_series(p_org_slug text, p_series_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+declare v_org uuid := _suite_org(p_org_slug);
+begin
+  update activity_series set archived = true where id = p_series_id and org_id = v_org;
+  if not found then raise exception 'not found'; end if;
+end $$;
+grant execute on function public.suite_archive_series(text, uuid) to authenticated;
+
+create or replace function public.suite_add_measure(
+  p_org_slug text, p_label text, p_section text, p_tier text default null, p_by_age_band boolean default false
+) returns uuid language plpgsql security definer set search_path = public as $$
+declare v_org uuid := _suite_org(p_org_slug); v_key text; v_id uuid;
+begin
+  v_key := 'c_' || left(regexp_replace(lower(btrim(coalesce(p_label, ''))), '[^a-z0-9]+', '_', 'g'), 30);
+  v_key := regexp_replace(v_key, '_+$', '');
+  if v_key !~ '^[a-z][a-z0-9_]{1,40}$' then raise exception 'give the measure a name with letters or numbers'; end if;
+  insert into activity_measures (org_id, key, label, section, tier, by_age_band, position)
+  values (v_org, v_key, btrim(p_label), p_section, nullif(p_tier, ''), coalesce(p_by_age_band, false), 500)
+  returning id into v_id;
+  return v_id;
+exception when unique_violation then
+  raise exception 'a measure with that name already exists';
+end $$;
+grant execute on function public.suite_add_measure(text, text, text, text, boolean) to authenticated;
+
+
+-- ----------------------------------------------------------------------------
+-- 5. Recording counts.
+--    p_counts: [{"measure": "<key>", "age_band": "13_17" | "", "value": 64}, …]
+--    The whole occurrence is replaced, so a correction is the same call.
+-- ----------------------------------------------------------------------------
+create or replace function public.suite_record(
+  p_org_slug text, p_series_id uuid, p_date date, p_counts jsonb, p_note text default null
+) returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_org uuid := _suite_org(p_org_slug);
+  v_occ uuid; c jsonb; v_m activity_measures%rowtype; v_val int; v_band text; v_n int := 0;
+begin
+  if not exists (select 1 from activity_series where id = p_series_id and org_id = v_org and not archived) then
+    raise exception 'not found';
+  end if;
+  if p_date is null or p_date > current_date + 1 or p_date < date '2000-01-01' then
+    raise exception 'pick a date that has happened';
+  end if;
+  if jsonb_typeof(coalesce(p_counts, '[]'::jsonb)) <> 'array' then raise exception 'counts must be a list'; end if;
+
+  insert into activity_occurrences (series_id, occurred_on, note, created_by)
+  values (p_series_id, p_date, nullif(btrim(coalesce(p_note, '')), ''), auth.uid())
+  on conflict (series_id, occurred_on)
+    do update set note = excluded.note, updated_at = now()
+  returning id into v_occ;
+
+  delete from activity_counts where occurrence_id = v_occ;
+
+  for c in select * from jsonb_array_elements(coalesce(p_counts, '[]'::jsonb)) loop
+    select * into v_m from activity_measures
+     where key = c->>'measure' and active and (org_id is null or org_id = v_org)
+     order by org_id nulls last limit 1;
+    if not found then raise exception 'unknown measure %', c->>'measure'; end if;
+    begin
+      v_val := (c->>'value')::int;
+    exception when others then
+      raise exception 'counts must be whole numbers';
+    end;
+    if v_val is null then continue; end if;
+    v_band := coalesce(c->>'age_band', '');
+    if v_band <> '' and not v_m.by_age_band then v_band := ''; end if;
+    insert into activity_counts (occurrence_id, measure_id, measure_version, age_band, value, entered_by)
+    values (v_occ, v_m.id, v_m.version, v_band, v_val, auth.uid())
+    on conflict (occurrence_id, measure_id, age_band) do update set value = excluded.value, entered_at = now();
+    v_n := v_n + 1;
+  end loop;
+
+  return jsonb_build_object('occurrence_id', v_occ, 'counts', v_n);
+end $$;
+grant execute on function public.suite_record(text, uuid, date, jsonb, text) to authenticated;
+
+-- What was recorded for one meeting, to edit it.
+create or replace function public.suite_occurrence(p_org_slug text, p_series_id uuid, p_date date)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v_org uuid := _suite_org(p_org_slug); v_occ activity_occurrences%rowtype;
+begin
+  select oc.* into v_occ from activity_occurrences oc join activity_series s on s.id = oc.series_id
+   where oc.series_id = p_series_id and oc.occurred_on = p_date and s.org_id = v_org;
+  if not found then return jsonb_build_object('exists', false); end if;
+  return jsonb_build_object(
+    'exists', true, 'note', v_occ.note,
+    'counts', coalesce((select jsonb_agg(jsonb_build_object('measure', m.key, 'age_band', c.age_band, 'value', c.value))
+                          from activity_counts c join activity_measures m on m.id = c.measure_id
+                         where c.occurrence_id = v_occ.id), '[]'::jsonb));
+end $$;
+grant execute on function public.suite_occurrence(text, uuid, date) to authenticated;
+
+
+-- ----------------------------------------------------------------------------
+-- 6. Milestones and reflections.
+-- ----------------------------------------------------------------------------
+create or replace function public.suite_add_milestone(
+  p_org_slug text, p_date date, p_title text, p_note text default null, p_tier text default null
+) returns uuid language plpgsql security definer set search_path = public as $$
+declare v_org uuid := _suite_org(p_org_slug); v_id uuid;
+begin
+  insert into activity_milestones (org_id, happened_on, title, note, tier, created_by)
+  values (v_org, p_date, btrim(p_title), nullif(btrim(coalesce(p_note, '')), ''), nullif(p_tier, ''), auth.uid())
+  returning id into v_id;
+  return v_id;
+end $$;
+grant execute on function public.suite_add_milestone(text, date, text, text, text) to authenticated;
+
+create or replace function public.suite_delete_milestone(p_org_slug text, p_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+declare v_org uuid := _suite_org(p_org_slug);
+begin
+  delete from activity_milestones where id = p_id and org_id = v_org;
+end $$;
+grant execute on function public.suite_delete_milestone(text, uuid) to authenticated;
+
+create or replace function public.suite_save_reflection(p_org_slug text, p_year int, p_prompt_key text, p_answer text)
+returns void language plpgsql security definer set search_path = public as $$
+declare v_org uuid := _suite_org(p_org_slug);
+begin
+  if btrim(coalesce(p_answer, '')) = '' then
+    delete from activity_reflections where org_id = v_org and year = p_year and prompt_key = p_prompt_key;
+    return;
+  end if;
+  insert into activity_reflections (org_id, year, prompt_key, answer, written_by)
+  values (v_org, p_year, p_prompt_key, btrim(p_answer), auth.uid())
+  on conflict (org_id, year, prompt_key)
+    do update set answer = excluded.answer, written_by = excluded.written_by, updated_at = now();
+end $$;
+grant execute on function public.suite_save_reflection(text, int, text, text) to authenticated;
+
+
+-- ----------------------------------------------------------------------------
+-- 7. Reading: one year, with the year before beside it.
+--    Totals per measure; average weekly headcount across gatherings; a weekly
+--    headcount series; milestones; recent meetings; and the Jesus Following Index for the same
+--    calendar years through _org_dashboard_core (its min_group_n floor holds).
+-- ----------------------------------------------------------------------------
+create or replace function public._suite_year(p_org uuid, p_year int)
+returns jsonb language sql stable security definer set search_path = public as $$
+  with occ as (
+    select oc.id, oc.occurred_on, s.kind
+      from activity_occurrences oc join activity_series s on s.id = oc.series_id
+     where s.org_id = p_org and extract(year from oc.occurred_on) = p_year
+  ),
+  totals as (
+    select m.key, sum(c.value)::bigint as total
+      from activity_counts c join occ on occ.id = c.occurrence_id
+      join activity_measures m on m.id = c.measure_id
+     group by m.key
+  ),
+  weekly as (
+    select date_trunc('week', occ.occurred_on)::date as wk, sum(c.value)::bigint as headcount
+      from activity_counts c join occ on occ.id = c.occurrence_id
+      join activity_measures m on m.id = c.measure_id
+     where m.key = 'headcount' and occ.kind = 'gathering'
+     group by 1
+  )
+  select jsonb_build_object(
+    'year', p_year,
+    'meetings', (select count(*) from occ),
+    'totals', coalesce((select jsonb_object_agg(key, total) from totals), '{}'::jsonb),
+    'avg_weekly_headcount', (select round(avg(headcount))::int from weekly),
+    'weeks_recorded', (select count(*) from weekly),
+    'weekly', coalesce((select jsonb_agg(jsonb_build_object('week', wk, 'headcount', headcount) order by wk) from weekly), '[]'::jsonb));
+$$;
+revoke all on function public._suite_year(uuid, int) from public, anon, authenticated;
+
+create or replace function public._suite_index_year(p_org uuid, p_year int)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v jsonb;
+begin
+  v := _org_dashboard_core(p_org, make_date(p_year, 1, 1), make_date(p_year, 12, 31));
+  -- Only what the Suite shows; never items, never anything per respondent.
+  return jsonb_build_object(
+    'n', v->'n', 'suppressed', v->'suppressed', 'min_group_n', v->'min_group_n',
+    'index', v->'index', 'tiers', coalesce(v->'tiers', '{}'::jsonb));
+end $$;
+revoke all on function public._suite_index_year(uuid, int) from public, anon, authenticated;
+
+create or replace function public.suite_overview(p_org_slug text, p_year int default null)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare
+  v_org uuid := _suite_org(p_org_slug);
+  v_year int := coalesce(p_year, extract(year from current_date)::int);
+begin
+  return jsonb_build_object(
+    'year', v_year,
+    'measures', _suite_measures(v_org),
+    'this', _suite_year(v_org, v_year),
+    'prior', _suite_year(v_org, v_year - 1),
+    'index', jsonb_build_object('this', _suite_index_year(v_org, v_year), 'prior', _suite_index_year(v_org, v_year - 1)),
+    'milestones', coalesce((
+      select jsonb_agg(jsonb_build_object('id', id, 'date', happened_on, 'title', title, 'note', note, 'tier', tier)
+                       order by happened_on)
+        from activity_milestones where org_id = v_org and extract(year from happened_on) = v_year), '[]'::jsonb),
+    'recent', coalesce((
+      select jsonb_agg(r order by r->>'date' desc) from (
+        select jsonb_build_object('series_id', s.id, 'series', s.name, 'kind', s.kind, 'date', oc.occurred_on,
+                                  'headcount', (select sum(c.value) from activity_counts c join activity_measures m on m.id = c.measure_id
+                                                 where c.occurrence_id = oc.id and m.key = 'headcount')) as r
+          from activity_occurrences oc join activity_series s on s.id = oc.series_id
+         where s.org_id = v_org
+         order by oc.occurred_on desc limit 8) x), '[]'::jsonb),
+    'reflections', coalesce((
+      select jsonb_object_agg(prompt_key, answer) from activity_reflections where org_id = v_org and year = v_year), '{}'::jsonb));
+end $$;
+grant execute on function public.suite_overview(text, int) to authenticated;
+
+
+-- ─── 0069_suite_rollups_years_demo.sql ─────────────────────────────────
+
+-- ============================================================================
+-- 0069 · Ministry Suite: snapshot measures, a multi-year read, and a demo.
+--
+-- 1. Roll-ups. Some measures are flows (guests, commitments: add them up over
+--    the year); some are snapshots (people in groups, group leaders: the same
+--    people every time they are counted). Summing a snapshot across a year
+--    counts the same people again and again — the mistake 0068's reviewer
+--    caught for headcount. Each measure now says which it is:
+--      rollup = 'sum'    → the year's total
+--      rollup = 'latest' → each gathering's most recent count in the year,
+--                          added across gatherings
+--    Headcount keeps its own rule (average week across gatherings).
+--
+-- 2. Like with like. While the current year is still running, comparing it
+--    with all of last year makes this year look smaller than it is. So when the
+--    current year is in view, every year's counts are read over the same span:
+--    1 January to today's date in that year. (The Jesus Following Index side is
+--    a wave, not a running total, and is read for the whole year.)
+--    suite_years() reads several years at once, counts and Index side by side,
+--    for the "Counts and Index" view.
+--
+-- 3. suite_demo_seed() / suite_demo_clear() — ILLUSTRATIVE data for demo
+--    organisations only (is_demo = true), administrators only. For each demo
+--    org it builds three years of gatherings, events, responses, group
+--    snapshots, milestones and a reflection, steered by that org's OWN demo
+--    Index results each year so the two can be read together. Each demo org
+--    also gets one STORY tier (Response, Formation or Multiplication, picked by
+--    its name) where counts and Index part ways for a year — either early, and
+--    closing after a dated change, or in the latest year, beside a dated change
+--    the team can ask about — so the "Counts and Index" view and the reflection
+--    questions have something real to show. Nothing here
+--    touches a real organisation: both functions refuse any org that is not
+--    is_demo, and delete_demo_data.sql removes it all by cascade.
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1. Roll-ups
+-- ----------------------------------------------------------------------------
+alter table public.activity_measures
+  add column if not exists rollup text not null default 'sum' check (rollup in ('sum', 'latest'));
+
+update public.activity_measures set rollup = 'latest'
+ where org_id is null and key in ('people_in_groups', 'group_leaders') and rollup <> 'latest';
+
+create or replace function public._suite_measures(p_org uuid)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', m.id, 'key', m.key, 'label', m.label, 'section', m.section, 'tier', m.tier,
+           'by_age_band', m.by_age_band, 'rollup', m.rollup, 'custom', m.org_id is not null)
+         order by m.position, m.label), '[]'::jsonb)
+    from activity_measures m
+   where m.active and (m.org_id is null or m.org_id = p_org);
+$$;
+revoke all on function public._suite_measures(uuid) from public, anon, authenticated;
+
+drop function if exists public.suite_add_measure(text, text, text, text, boolean);
+create or replace function public.suite_add_measure(
+  p_org_slug text, p_label text, p_section text, p_tier text default null,
+  p_by_age_band boolean default false, p_rollup text default 'sum'
+) returns uuid language plpgsql security definer set search_path = public as $$
+declare v_org uuid := _suite_org(p_org_slug); v_key text; v_id uuid;
+begin
+  v_key := 'c_' || left(regexp_replace(lower(btrim(coalesce(p_label, ''))), '[^a-z0-9]+', '_', 'g'), 30);
+  v_key := regexp_replace(v_key, '_+$', '');
+  if v_key !~ '^[a-z][a-z0-9_]{1,40}$' then raise exception 'give the measure a name with letters or numbers'; end if;
+  insert into activity_measures (org_id, key, label, section, tier, by_age_band, rollup, position)
+  values (v_org, v_key, btrim(p_label), p_section, nullif(p_tier, ''), coalesce(p_by_age_band, false),
+          coalesce(nullif(p_rollup, ''), 'sum'), 500)
+  returning id into v_id;
+  return v_id;
+exception when unique_violation then
+  raise exception 'a measure with that name already exists';
+end $$;
+grant execute on function public.suite_add_measure(text, text, text, text, boolean, text) to authenticated;
+
+-- The same day of the year as today, in year p_year (29 Feb falls back to 28).
+create or replace function public._suite_same_day(p_year int)
+returns date language sql stable as $$
+  select make_date(p_year, extract(month from current_date)::int,
+                   least(extract(day from current_date)::int,
+                         extract(day from (make_date(p_year, extract(month from current_date)::int, 1) + interval '1 month - 1 day'))::int));
+$$;
+
+-- A year's totals, honouring each measure's roll-up; up to p_until if given.
+drop function if exists public._suite_year(uuid, int);
+create or replace function public._suite_year(p_org uuid, p_year int, p_until date default null)
+returns jsonb language sql stable security definer set search_path = public as $$
+  with occ as (
+    select oc.id, oc.occurred_on, oc.series_id, s.kind
+      from activity_occurrences oc join activity_series s on s.id = oc.series_id
+     where s.org_id = p_org and extract(year from oc.occurred_on) = p_year
+       and (p_until is null or oc.occurred_on <= p_until)
+  ),
+  per_occ as (                           -- one value per occurrence and measure (age bands added)
+    select occ.id, occ.series_id, occ.occurred_on, occ.kind, m.key, m.rollup, sum(c.value)::bigint as v
+      from activity_counts c join occ on occ.id = c.occurrence_id
+      join activity_measures m on m.id = c.measure_id
+     group by occ.id, occ.series_id, occ.occurred_on, occ.kind, m.key, m.rollup
+  ),
+  latest as (                            -- snapshots: each gathering's last count in the year
+    select distinct on (series_id, key) key, v
+      from per_occ where rollup = 'latest'
+     order by series_id, key, occurred_on desc
+  ),
+  totals as (
+    select key, sum(v)::bigint as total from per_occ where rollup = 'sum' group by key
+    union all
+    select key, sum(v)::bigint from latest group by key
+  ),
+  weekly as (
+    select date_trunc('week', occurred_on)::date as wk, sum(v)::bigint as headcount
+      from per_occ where key = 'headcount' and kind = 'gathering'
+     group by 1
+  )
+  select jsonb_build_object(
+    'year', p_year,
+    'until', p_until,
+    'meetings', (select count(*) from occ),
+    'totals', coalesce((select jsonb_object_agg(key, total) from totals), '{}'::jsonb),
+    'avg_weekly_headcount', (select round(avg(headcount))::int from weekly),
+    'weeks_recorded', (select count(*) from weekly),
+    'weekly', coalesce((select jsonb_agg(jsonb_build_object('week', wk, 'headcount', headcount) order by wk) from weekly), '[]'::jsonb));
+$$;
+revoke all on function public._suite_year(uuid, int, date) from public, anon, authenticated;
+
+
+-- The Overview compares this year with last on the same rule.
+create or replace function public.suite_overview(p_org_slug text, p_year int default null)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare
+  v_org uuid := _suite_org(p_org_slug);
+  v_year int := coalesce(p_year, extract(year from current_date)::int);
+  v_ytd boolean := coalesce(p_year, extract(year from current_date)::int) >= extract(year from current_date)::int;
+begin
+  return jsonb_build_object(
+    'year', v_year,
+    'measures', _suite_measures(v_org),
+    -- While the year is running, last year is read to the same date (0069).
+    'year_to_date', case when v_ytd then to_char(current_date, 'FMDD Mon') end,
+    'this', _suite_year(v_org, v_year),
+    'prior', _suite_year(v_org, v_year - 1, case when v_ytd then _suite_same_day(v_year - 1) end),
+    'index', jsonb_build_object('this', _suite_index_year(v_org, v_year), 'prior', _suite_index_year(v_org, v_year - 1)),
+    'milestones', coalesce((
+      select jsonb_agg(jsonb_build_object('id', id, 'date', happened_on, 'title', title, 'note', note, 'tier', tier)
+                       order by happened_on)
+        from activity_milestones where org_id = v_org and extract(year from happened_on) = v_year), '[]'::jsonb),
+    'recent', coalesce((
+      select jsonb_agg(r order by r->>'date' desc) from (
+        select jsonb_build_object('series_id', s.id, 'series', s.name, 'kind', s.kind, 'date', oc.occurred_on,
+                                  'headcount', (select sum(c.value) from activity_counts c join activity_measures m on m.id = c.measure_id
+                                                 where c.occurrence_id = oc.id and m.key = 'headcount')) as r
+          from activity_occurrences oc join activity_series s on s.id = oc.series_id
+         where s.org_id = v_org
+         order by oc.occurred_on desc limit 8) x), '[]'::jsonb),
+    'reflections', coalesce((
+      select jsonb_object_agg(prompt_key, answer) from activity_reflections where org_id = v_org and year = v_year), '{}'::jsonb));
+end $$;
+grant execute on function public.suite_overview(text, int) to authenticated;
+
+
+-- ----------------------------------------------------------------------------
+-- 2. Several years at once
+-- ----------------------------------------------------------------------------
+create or replace function public.suite_years(p_org_slug text, p_from int, p_to int)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v_org uuid := _suite_org(p_org_slug); v_years jsonb := '[]'::jsonb; y int; v_ytd boolean;
+begin
+  if p_from is null or p_to is null or p_to < p_from or p_to - p_from > 5 then
+    raise exception 'choose up to six years';
+  end if;
+  v_ytd := p_to >= extract(year from current_date)::int;
+  for y in p_from .. p_to loop
+    v_years := v_years || jsonb_build_array(jsonb_build_object(
+      'year', y,
+      'counts', _suite_year(v_org, y, case when v_ytd then _suite_same_day(y) end),
+      'index', _suite_index_year(v_org, y)));
+  end loop;
+  return jsonb_build_object(
+    'measures', _suite_measures(v_org),
+    'year_to_date', case when v_ytd then to_char(current_date, 'FMDD Mon') end,
+    'years', v_years,
+    'milestones', coalesce((
+      select jsonb_agg(jsonb_build_object('id', id, 'date', happened_on, 'title', title, 'note', note, 'tier', tier)
+                       order by happened_on)
+        from activity_milestones
+       where org_id = v_org and extract(year from happened_on) between p_from and p_to), '[]'::jsonb));
+end $$;
+grant execute on function public.suite_years(text, int, int) to authenticated;
+
+
+-- ----------------------------------------------------------------------------
+-- 3. The demo
+-- ----------------------------------------------------------------------------
+
+-- Age bands from the instrument itself (the newest version that has an age
+-- question), never typed here. Empty → counts are kept as one total.
+create or replace function public._suite_age_bands()
+returns text[] language sql stable security definer set search_path = public as $$
+  select coalesce((
+    select array_agg(o->>'value' order by ord)
+      from (select definition from instrument_versions
+             where jsonb_typeof(definition->'items') = 'array'
+               and exists (select 1 from jsonb_array_elements(definition->'items') it where it->>'key' = 'age_band')
+             order by created_at desc limit 1) v,
+           jsonb_array_elements(v.definition->'items') it,
+           jsonb_array_elements(it->'options') with ordinality as x(o, ord)
+     where it->>'key' = 'age_band' and coalesce((o->>'ends_survey')::boolean, false) = false), '{}'::text[]);
+$$;
+revoke all on function public._suite_age_bands() from public, anon, authenticated;
+
+-- A fixed number in [0, 1) for a key: the demo is the same every time it is built.
+create or replace function public._suite_rnd(p_key text)
+returns numeric language sql immutable as $$
+  select ((hashtext(p_key)::bigint & 2147483647) % 100000) / 100000.0;
+$$;
+
+-- Spread a total over n slots so the slots add up to it exactly.
+create or replace function public._suite_share(p_total numeric, p_i int, p_n int)
+returns int language sql immutable as $$
+  select (round(p_total * p_i / p_n) - round(p_total * (p_i - 1) / p_n))::int;
+$$;
+
+create or replace function public.suite_demo_clear(p_org_slug text default null)
+returns int language plpgsql security definer set search_path = public as $$
+declare v_n int := 0; o record;
+begin
+  perform _suite_admin();
+  for o in select id from organisations
+            where is_demo and (p_org_slug is null or slug = p_org_slug or short_name = p_org_slug) loop
+    delete from activity_series      where org_id = o.id;   -- cascades to occurrences and counts
+    delete from activity_milestones  where org_id = o.id;
+    delete from activity_reflections where org_id = o.id;
+    delete from activity_measures    where org_id = o.id;
+    v_n := v_n + 1;
+  end loop;
+  if p_org_slug is not null and v_n = 0 then raise exception 'not found'; end if;
+  return v_n;
+end $$;
+grant execute on function public.suite_demo_clear(text) to authenticated;
+
+create or replace function public.suite_demo_seed(p_org_slug text default null)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_bands  text[] := _suite_age_bands();
+  v_shares numeric[];
+  v_y      int := extract(year from current_date)::int;
+  v_y0     int := v_y - 2;
+  v_orgs   int := 0;
+  v_counts int := 0;
+  o record; y int; t text; w int; i int; nb int;
+  v_sun uuid; v_youth uuid; v_groups uuid; v_camp uuid; v_easter uuid; v_occ uuid;
+  m_head uuid; m_guest uuid; m_commit uuid; m_recommit uuid; m_bapt uuid; m_serve uuid;
+  m_ingroups uuid; m_leaders uuid; m_newgroups uuid;
+  v_reach numeric; v_ix jsonb; v_base jsonb; v_prev jsonb;
+  v_tier numeric; v_tier0 numeric; v_g jsonb;
+  v_weeks int; v_day date; v_hc numeric; v_val int;
+  v_guests numeric; v_commit numeric; v_recommit numeric; v_bapt numeric; v_serve numeric;
+  v_ingroups numeric; v_leaders numeric; v_newgroups numeric;
+  v_story text; v_late boolean; v_k int; v_mult numeric[];
+  v_gr numeric; v_gf numeric; v_gm numeric;
+begin
+  perform _suite_admin();
+  if p_org_slug is not null and not exists (
+    select 1 from organisations where is_demo and (slug = p_org_slug or short_name = p_org_slug)) then
+    raise exception 'not found';
+  end if;
+
+  select id into m_head      from activity_measures where org_id is null and key = 'headcount';
+  select id into m_guest     from activity_measures where org_id is null and key = 'first_time_guests';
+  select id into m_commit    from activity_measures where org_id is null and key = 'commitments';
+  select id into m_recommit  from activity_measures where org_id is null and key = 'recommitments';
+  select id into m_bapt      from activity_measures where org_id is null and key = 'baptisms';
+  select id into m_serve     from activity_measures where org_id is null and key = 'started_serving';
+  select id into m_ingroups  from activity_measures where org_id is null and key = 'people_in_groups';
+  select id into m_leaders   from activity_measures where org_id is null and key = 'group_leaders';
+  select id into m_newgroups from activity_measures where org_id is null and key = 'new_groups';
+
+  -- How a headcount splits over the age bands: front-loaded, adds to 1.
+  nb := coalesce(array_length(v_bands, 1), 0);
+  if nb > 0 then
+    select array_agg((nb - g + 1.5) / (select sum(nb - h + 1.5) from generate_series(1, nb) h) order by g)
+      into v_shares from generate_series(1, nb) g;
+  end if;
+
+  for o in select id, slug from organisations
+            where is_demo and (p_org_slug is null or slug = p_org_slug or short_name = p_org_slug)
+            order by slug loop
+    perform suite_demo_clear(o.slug);
+    v_orgs := v_orgs + 1;
+    v_reach := 90 + round(_suite_rnd(o.slug || ':reach') * 420);   -- an average Sunday, first year
+    -- The story tier, and whether its counts part ways early (then close) or late.
+    v_story := (array['response', 'formation', 'multiplication'])[1 + floor(_suite_rnd(o.slug || ':story') * 3)::int];
+    v_late  := _suite_rnd(o.slug || ':phase') < 0.5;
+    v_mult  := case when v_late then array[1.0, 1.14, 1.12] else array[1.0, 0.99, 1.32] end;
+
+    insert into activity_series (org_id, name, kind, cadence) values (o.id, 'Sunday gathering', 'gathering', 'weekly') returning id into v_sun;
+    insert into activity_series (org_id, name, kind, cadence) values (o.id, 'Youth night',      'gathering', 'weekly') returning id into v_youth;
+    insert into activity_series (org_id, name, kind, cadence) values (o.id, 'Small groups',     'group',     'other')  returning id into v_groups;
+    insert into activity_series (org_id, name, kind, cadence) values (o.id, 'Summer camp',      'event',     'once')   returning id into v_camp;
+    insert into activity_series (org_id, name, kind, cadence) values (o.id, 'Easter outreach',  'event',     'once')   returning id into v_easter;
+
+    -- The Index each year, with a gentle stand-in where a year has too few
+    -- completions to show (so counts still have a shape that year).
+    v_base := null; v_prev := null;
+    for y in v_y0 .. v_y loop
+      v_ix := _suite_index_year(o.id, y);
+      v_g := '{}'::jsonb;
+      foreach t in array array['exposure', 'response', 'formation', 'multiplication'] loop
+        v_tier := case when coalesce((v_ix->>'suppressed')::boolean, true) then null
+                       else (v_ix->'tiers'->>t)::numeric end;
+        if v_tier is null then
+          v_tier := coalesce((v_prev->>t)::numeric, 3.0) + 0.04 + _suite_rnd(o.slug || y || t) * 0.08;
+        end if;
+        v_g := v_g || jsonb_build_object(t, v_tier);
+      end loop;
+      if v_base is null then v_base := v_g; end if;
+
+      -- growth(t) = 1 + 0.9 × (this year's tier score − the first year's)
+      -- So a tier that rose 0.2 on the 1–5 scale grows its counts by ~18%.
+      -- Full-year targets spread over 52 Sundays; the current year simply stops at today.
+      v_weeks := 52;
+
+      -- First-time guests rise every year whatever the Index does: the built-in
+      -- divergence the reflection is meant to catch.
+      -- Each tier's counts follow its Index tier — except the story tier, which
+      -- follows its own path for the year it parts ways.
+      v_k  := y - v_y0 + 1;
+      v_gr := case when v_story = 'response'       then v_mult[v_k] else 1 + 0.9 * ((v_g->>'response')::numeric       - (v_base->>'response')::numeric) end;
+      v_gf := case when v_story = 'formation'      then v_mult[v_k] else 1 + 0.9 * ((v_g->>'formation')::numeric      - (v_base->>'formation')::numeric) end;
+      v_gm := case when v_story = 'multiplication' then v_mult[v_k] else 1 + 0.9 * ((v_g->>'multiplication')::numeric - (v_base->>'multiplication')::numeric) end;
+      v_guests    := v_reach * 0.030 * (1 + 0.28 * (y - v_y0)) * 52;
+      v_commit    := v_reach * 0.11 * v_gr;
+      v_recommit  := v_reach * 0.04 * v_gr;
+      v_bapt      := v_reach * 0.05 * v_gf;
+      v_serve     := v_reach * 0.07 * v_gf;
+      v_ingroups  := v_reach * 0.48 * v_gf;
+      v_leaders   := v_reach * 0.05 * v_gm;
+      v_newgroups := greatest(0, v_reach * 0.012 * v_gm);
+
+      -- Weekly gatherings: a headcount that drifts up with the Exposure tier,
+      -- a summer dip, guests and responses spread exactly over the weeks.
+      for w in 1 .. v_weeks loop
+        v_day := make_date(y, 1, 1) + ((7 - extract(dow from make_date(y, 1, 1))::int) % 7) + (w - 1) * 7;  -- Sundays
+        exit when v_day > current_date;
+        v_hc := v_reach * (1 + 0.06 * (y - v_y0) + 0.5 * ((v_g->>'exposure')::numeric - (v_base->>'exposure')::numeric))
+                * (1 - 0.12 * (extract(month from v_day) in (7, 8))::int)
+                * (0.94 + _suite_rnd(o.slug || v_day::text) * 0.12);
+
+        insert into activity_occurrences (series_id, occurred_on) values (v_sun, v_day) returning id into v_occ;
+        if nb > 0 then
+          for i in 1 .. nb loop
+            insert into activity_counts (occurrence_id, measure_id, measure_version, age_band, value)
+            values (v_occ, m_head, 1, v_bands[i], greatest(0, round(v_hc * v_shares[i])));
+          end loop;
+        else
+          insert into activity_counts (occurrence_id, measure_id, measure_version, age_band, value)
+          values (v_occ, m_head, 1, '', round(v_hc));
+        end if;
+        insert into activity_counts (occurrence_id, measure_id, measure_version, value) values
+          (v_occ, m_guest,    1, _suite_share(v_guests * 0.7, w, v_weeks)),
+          (v_occ, m_commit,   1, _suite_share(v_commit * 0.6, w, v_weeks)),
+          (v_occ, m_recommit, 1, _suite_share(v_recommit, w, v_weeks)),
+          (v_occ, m_serve,    1, _suite_share(v_serve, w, v_weeks));
+        -- Baptisms on four Sundays a year.
+        if w in (14, 23, 36, 49) then
+          insert into activity_counts (occurrence_id, measure_id, measure_version, value)
+          values (v_occ, m_bapt, 1, _suite_share(v_bapt, (case when w = 14 then 1 when w = 23 then 2 when w = 36 then 3 else 4 end), 4));
+        end if;
+        v_counts := v_counts + 6 + nb;
+
+        -- Youth night, on the Friday before.
+        insert into activity_occurrences (series_id, occurred_on) values (v_youth, v_day - 2) returning id into v_occ;
+        if nb > 0 then
+          for i in 1 .. nb loop
+            insert into activity_counts (occurrence_id, measure_id, measure_version, age_band, value)
+            values (v_occ, m_head, 1, v_bands[i], greatest(0, round(v_hc * 0.42 * v_shares[nb - i + 1])));
+          end loop;
+        else
+          insert into activity_counts (occurrence_id, measure_id, measure_version, age_band, value)
+          values (v_occ, m_head, 1, '', round(v_hc * 0.42));
+        end if;
+        insert into activity_counts (occurrence_id, measure_id, measure_version, value)
+        values (v_occ, m_guest, 1, _suite_share(v_guests * 0.3, w, v_weeks));
+      end loop;
+
+      -- Events: Easter outreach (April) and summer camp (July), where the rest of the commitments fall.
+      if make_date(y, 4, 12) <= current_date then
+        insert into activity_occurrences (series_id, occurred_on) values (v_easter, make_date(y, 4, 12)) returning id into v_occ;
+        insert into activity_counts (occurrence_id, measure_id, measure_version, value) values
+          (v_occ, m_head, 1, round(v_reach * 0.9)), (v_occ, m_commit, 1, round(v_commit * 0.15));
+      end if;
+      if make_date(y, 7, 15) <= current_date then
+        insert into activity_occurrences (series_id, occurred_on) values (v_camp, make_date(y, 7, 15)) returning id into v_occ;
+        insert into activity_counts (occurrence_id, measure_id, measure_version, value) values
+          (v_occ, m_head, 1, round(v_reach * 0.35)), (v_occ, m_commit, 1, round(v_commit * 0.25)),
+          (v_occ, m_recommit, 1, round(v_recommit * 0.3));
+      end if;
+
+      -- Groups: a snapshot each term (Feb, Jun, Oct). Snapshots roll up as "latest".
+      foreach v_day in array array[make_date(y, 2, 15), make_date(y, 6, 15), make_date(y, 10, 15)] loop
+        continue when v_day > current_date;
+        insert into activity_occurrences (series_id, occurred_on) values (v_groups, v_day) returning id into v_occ;
+        insert into activity_counts (occurrence_id, measure_id, measure_version, value) values
+          (v_occ, m_ingroups, 1, round(v_ingroups * (0.9 + 0.05 * extract(month from v_day) / 5))),
+          (v_occ, m_leaders,  1, round(v_leaders)),
+          (v_occ, m_newgroups, 1, _suite_share(v_newgroups, (extract(month from v_day)::int + 2) / 4, 3));
+      end loop;
+
+      -- Milestones: one about reach every year, and the story tier's change —
+      -- early: the change that closed the gap (counts jump the next year);
+      -- late: a change in the latest year, beside the gap it opened.
+      insert into activity_milestones (org_id, happened_on, title, tier) values
+        (o.id, least(current_date, make_date(y, 2, 3 + y % 20)),
+         (array['Moved youth night to Fridays', 'Started a monthly bring-a-friend night', 'Began outreach at two new schools'])[1 + (y % 3)],
+         'exposure');
+      if not v_late and y = v_y0 + 1 then
+        insert into activity_milestones (org_id, happened_on, title, tier) values
+          (o.id, make_date(y, 9, 14),
+           case v_story
+             when 'response'  then 'Added a follow-up step after a first visit'
+             when 'formation' then 'Launched a mentoring track for 18–22s'
+             else                  'Started a leadership pathway for student leaders' end,
+           v_story);
+      elsif v_late and y = v_y and make_date(y, 3, 8) <= current_date then
+        insert into activity_milestones (org_id, happened_on, title, tier) values
+          (o.id, make_date(y, 3, 8),
+           case v_story
+             when 'response'  then 'Summer camp moved to a smaller venue'
+             when 'formation' then 'Small groups merged into fewer, larger groups'
+             else                  'Two experienced leaders moved away' end,
+           v_story);
+      end if;
+
+      -- A written reflection on each finished year (illustrative text).
+      if y < v_y then
+        insert into activity_reflections (org_id, year, prompt_key, answer) values
+          (o.id, y, 'open_year',
+           'Illustrative answer. More guests came than ever, mostly through youth night. '
+           || 'Where we gave people a clear next step, more of them stayed; where we didn''t, they drifted. '
+           || 'Next year we will put the follow-up step in place before we push for more guests.');
+      end if;
+
+      v_prev := v_g;
+    end loop;
+  end loop;
+
+  return jsonb_build_object('orgs', v_orgs, 'counts', v_counts, 'years', jsonb_build_array(v_y0, v_y));
+end $$;
+grant execute on function public.suite_demo_seed(text) to authenticated;
+
+
+-- ─── 0070_consent_per_country.sql ──────────────────────────────────────
+
+-- ============================================================================
+-- 0070 · Consent: one affirmation per organization, then one confirmation per
+--        country, per survey.
+--
+-- Asked by Word of Life (Dec 2026): "I confirm consent for the US now; later I
+-- onboard someone in Argentina. Can I add that, separately?" Before this, a
+-- survey had ONE consent row listing all its countries, so adding a country
+-- meant re-confirming the whole survey and superseding the US confirmation.
+--
+-- 1. THE ORGANIZATION LEVEL becomes an affirmation about the future: "we will
+--    gather the consent our context requires for every survey we send"
+--    (src/lib/consent.ts, statement 2026-12-v2). Wording changed, so the
+--    version changes with it (the rule from 0042). Organizations that
+--    confirmed v1 keep collecting on every survey they have already
+--    confirmed; the console asks them to re-affirm before they add a country.
+--
+-- 2. THE SURVEY LEVEL is per country. survey_consents gains country_code: one
+--    current row per (organization, survey, country). Confirming Argentina
+--    adds an Argentina row and leaves the United States row alone; withdrawing
+--    one country (revoke_survey_country_consent) leaves the others collecting.
+--    confirm_survey_consent() keeps its signature: several countries at once
+--    still works, and makes one row each. Existing multi-country rows are
+--    split into one row per country, keeping who confirmed and when; the
+--    original stays in the register, marked as split.
+--
+--    A survey is open while at least one of its countries is confirmed. The
+--    age groups it accepts are the union of its confirmed countries' groups.
+--    The respondent's country is asked at the END of the survey (v7), so the
+--    database cannot refuse a respondent by country at the first screen;
+--    per-country confirmation is the organization's record of where it has
+--    gathered consent, as it was before. Flagged for researchers: a later
+--    version could ask country first if per-country enforcement is wanted.
+--
+-- 3. The per-survey statement text is unchanged ("This survey will run in
+--    <country> and invites…"), so its version is NOT bumped and no survey
+--    needs reconfirming.
+--
+-- Staff records only. Nothing about any respondent is read or changed.
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1. The organization affirmation, version 2026-12-v2
+-- ----------------------------------------------------------------------------
+update public.platform_settings
+   set value = '"2026-12-v2"'::jsonb, updated_at = now(),
+       note = 'Version of the organization consent affirmation (src/lib/consent.ts CONSENT_STATEMENT_VERSION). Bump both together. v2 (0070): an affirmation that the organization will gather consent for every survey it sends; each survey is then confirmed country by country.'
+ where key = 'consent_statement_version';
+
+-- ----------------------------------------------------------------------------
+-- 2. One row per country
+-- ----------------------------------------------------------------------------
+alter table public.survey_consents add column if not exists country_code text;
+comment on column public.survey_consents.country_code is
+  'The one country this confirmation covers (a code from consent_country_rules, or OTHER:<name>). Current rows always have one; country_codes mirrors it as a one-element array for older readers. Migration 0070.';
+
+-- Fill one from the other, so older writers (and the test helpers) that only
+-- give country_codes keep working.
+create or replace function public.survey_consents_fill_country()
+returns trigger language plpgsql as $$
+begin
+  if new.country_code is null and coalesce(array_length(new.country_codes, 1), 0) = 1 then
+    new.country_code := new.country_codes[1];
+  end if;
+  if new.country_code is not null and (new.country_codes is null or new.country_codes <> array[new.country_code]) then
+    new.country_codes := array[new.country_code];
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists survey_consents_fill_country on public.survey_consents;
+create trigger survey_consents_fill_country
+  before insert on public.survey_consents
+  for each row execute function public.survey_consents_fill_country();
+
+-- The old "one current row per survey" rule goes before the split.
+drop index if exists public.survey_consents_one_current;
+
+-- Single-country rows (current or not) simply take their code.
+update public.survey_consents
+   set country_code = country_codes[1]
+ where country_code is null and coalesce(array_length(country_codes, 1), 0) = 1;
+
+-- Current multi-country rows: one new row per country, same person and time.
+do $$
+declare r public.survey_consents; c text;
+begin
+  for r in select * from public.survey_consents
+            where revoked_at is null and country_code is null loop
+    foreach c in array r.country_codes loop
+      insert into public.survey_consents (org_id, distribution_link_id, survey_statement_version, why_consent_version,
+                                          country_code, country_codes, age_bands, includes_minors, parental_consent_method,
+                                          ethics_reference, local_advice_reference, confirmed_by, confirmed_at)
+      values (r.org_id, r.distribution_link_id, r.survey_statement_version, r.why_consent_version,
+              c, array[c], r.age_bands, r.includes_minors, r.parental_consent_method,
+              r.ethics_reference, r.local_advice_reference, r.confirmed_by, r.confirmed_at);
+    end loop;
+    update public.survey_consents
+       set revoked_at = now(), revoke_reason = 'split into one confirmation per country (migration 0070)'
+     where id = r.id;
+  end loop;
+end $$;
+
+create unique index if not exists survey_consents_one_current_per_country
+  on public.survey_consents (org_id, coalesce(distribution_link_id, '00000000-0000-0000-0000-000000000000'::uuid), country_code)
+  where revoked_at is null;
+
+alter table public.survey_consents drop constraint if exists survey_consents_current_has_country;
+alter table public.survey_consents
+  add constraint survey_consents_current_has_country check (revoked_at is not null or country_code is not null);
+
+comment on table public.survey_consents is
+  'One row per consent confirmation for one country of one survey sent (the org''s own link: distribution_link_id null; or a room link). Append-only: superseded and withdrawn rows stay, with who and when. Staff data only. Migrations 0053, 0070.';
+
+-- ----------------------------------------------------------------------------
+-- 3. Reading a survey's state across its countries
+-- ----------------------------------------------------------------------------
+
+-- Is the platform's survey statement still accepting this row's version?
+create or replace function public._survey_consent_version_ok(p_version text)
+returns boolean language sql stable security definer set search_path = public as $$
+  select p_version = (select value #>> '{}' from platform_settings where key = 'survey_consent_statement_version')
+      or now() < coalesce((select (value #>> '{}')::timestamptz from platform_settings where key = 'survey_consent_statement_since'), now())
+                 + make_interval(days => setting_int('survey_consent_grace_days', 14));
+$$;
+revoke all on function public._survey_consent_version_ok(text) from public, anon, authenticated;
+
+-- current (some country on the current statement) · outdated (older, within
+-- grace) · expired (older, past grace) · revoked (had some, none now) · none
+create or replace function public._survey_consent_state(p_org uuid, p_link uuid)
+returns text language plpgsql stable security definer set search_path = public as $$
+declare v_cur text := (select value #>> '{}' from platform_settings where key = 'survey_consent_statement_version');
+begin
+  if not exists (select 1 from survey_consents where org_id = p_org and distribution_link_id is not distinct from p_link and revoked_at is null) then
+    return case when exists (select 1 from survey_consents where org_id = p_org and distribution_link_id is not distinct from p_link)
+                then 'revoked' else 'none' end;
+  end if;
+  if exists (select 1 from survey_consents where org_id = p_org and distribution_link_id is not distinct from p_link
+                and revoked_at is null and survey_statement_version = v_cur) then
+    return 'current';
+  end if;
+  if now() < coalesce((select (value #>> '{}')::timestamptz from platform_settings where key = 'survey_consent_statement_since'), now())
+             + make_interval(days => setting_int('survey_consent_grace_days', 14)) then
+    return 'outdated';
+  end if;
+  return 'expired';
+end $$;
+
+-- The age groups a survey accepts: every group any of its collecting countries invites.
+create or replace function public._survey_consent_bands(p_org uuid, p_link uuid)
+returns text[] language sql stable security definer set search_path = public as $$
+  select coalesce(array_agg(distinct b order by b), '{}'::text[])
+    from survey_consents s, unnest(s.age_bands) b
+   where s.org_id = p_org and s.distribution_link_id is not distinct from p_link
+     and s.revoked_at is null and _survey_consent_version_ok(s.survey_statement_version);
+$$;
+revoke all on function public._survey_consent_bands(uuid, uuid) from public, anon, authenticated;
+
+-- One survey's countries, each with its own confirmation.
+create or replace function public._survey_consent_countries(p_org uuid, p_link uuid)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'country_code', s.country_code,
+           'state', case when s.survey_statement_version = (select value #>> '{}' from platform_settings where key = 'survey_consent_statement_version') then 'current'
+                         when _survey_consent_version_ok(s.survey_statement_version) then 'outdated' else 'expired' end,
+           'confirmed_at', s.confirmed_at,
+           'confirmed_by', (select coalesce(full_name, email) from app_users where id = s.confirmed_by),
+           'age_bands', to_jsonb(s.age_bands),
+           'includes_minors', s.includes_minors,
+           'parental_consent_method', s.parental_consent_method,
+           'ethics_reference', s.ethics_reference,
+           'local_advice_reference', s.local_advice_reference,
+           'statement_version', s.survey_statement_version)
+         order by s.confirmed_at, s.country_code), '[]'::jsonb)
+    from survey_consents s
+   where s.org_id = p_org and s.distribution_link_id is not distinct from p_link and s.revoked_at is null;
+$$;
+revoke all on function public._survey_consent_countries(uuid, uuid) from public, anon, authenticated;
+
+-- ----------------------------------------------------------------------------
+-- 4. Enforcement — the same rules, read across countries
+-- ----------------------------------------------------------------------------
+create or replace function public.refuse_sessions_without_survey_consent()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare v_org uuid; v_demo boolean;
+begin
+  select c.org_id, coalesce(o.is_demo, false) into v_org, v_demo
+    from campaigns c join organisations o on o.id = c.org_id where c.id = new.campaign_id;
+  if v_demo then return new; end if;
+  if not survey_consent_ok(v_org, new.distribution_link_id) then
+    raise exception 'this survey has not been confirmed for consent and is not collecting responses';
+  end if;
+  if new.age_band is not null and not (new.age_band = any (_survey_consent_bands(v_org, new.distribution_link_id))) then
+    raise exception 'this survey is not open to this age group';
+  end if;
+  return new;
+end $$;
+
+create or replace function public.refuse_unconsented_age_band()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare v_org uuid; v_demo boolean;
+begin
+  if new.age_band is null or new.age_band is not distinct from old.age_band then return new; end if;
+  select c.org_id, coalesce(o.is_demo, false) into v_org, v_demo
+    from campaigns c join organisations o on o.id = c.org_id where c.id = new.campaign_id;
+  if v_demo then return new; end if;
+  if not (new.age_band = any (_survey_consent_bands(v_org, new.distribution_link_id))) then
+    raise exception 'this survey is not open to this age group';
+  end if;
+  return new;
+end $$;
+
+-- What the respondent's phone may know: open, and to which age groups. No
+-- countries, no staff names, no dates.
+create or replace function public.survey_consent_public(p_org_slug text, p_link_slug text default null)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v_org public.organisations%rowtype; v_link uuid;
+begin
+  select * into v_org from organisations where short_name = p_org_slug or slug = p_org_slug limit 1;
+  if not found then return jsonb_build_object('open', false); end if;
+  if coalesce(v_org.is_demo, false) then return jsonb_build_object('open', true, 'age_bands', null); end if;
+  if p_link_slug is not null then
+    select id into v_link from distribution_links where org_id = v_org.id and slug = p_link_slug;
+    if v_link is null then return jsonb_build_object('open', false); end if;
+  end if;
+  if v_org.consent_attested_at is null or not survey_consent_ok(v_org.id, v_link) then
+    return jsonb_build_object('open', false);
+  end if;
+  return jsonb_build_object('open', true, 'age_bands', to_jsonb(_survey_consent_bands(v_org.id, v_link)));
+end $$;
+grant execute on function public.survey_consent_public(text, text) to anon, authenticated;
+
+-- ----------------------------------------------------------------------------
+-- 5. Status, confirm, withdraw
+-- ----------------------------------------------------------------------------
+
+-- The survey as a whole (as before: the latest confirmation's details, and
+-- every confirmed country) plus `countries`, one entry per country.
+create or replace function public.survey_consent_status(p_org_slug text, p_link_id uuid)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v_org uuid := _require_org_member(p_org_slug); r survey_consents;
+begin
+  r := _survey_consent_current(v_org, p_link_id);
+  return jsonb_build_object(
+    'link_id', p_link_id,
+    'state', _survey_consent_state(v_org, p_link_id),
+    'confirmed_at', r.confirmed_at,
+    'confirmed_by', (select coalesce(full_name, email) from app_users where id = r.confirmed_by),
+    'country_codes', (select to_jsonb(array_agg(s.country_code order by s.confirmed_at, s.country_code))
+                        from survey_consents s
+                       where s.org_id = v_org and s.distribution_link_id is not distinct from p_link_id and s.revoked_at is null),
+    'age_bands', case when r.id is null then null else to_jsonb(_survey_consent_bands(v_org, p_link_id)) end,
+    'includes_minors', case when r.id is null then null
+                            else exists (select 1 from unnest(_survey_consent_bands(v_org, p_link_id)) b where _band_is_minor(b)) end,
+    'parental_consent_method', r.parental_consent_method,
+    'ethics_reference', r.ethics_reference,
+    'local_advice_reference', r.local_advice_reference,
+    'statement_version', r.survey_statement_version,
+    'why_consent_version', r.why_consent_version,
+    'countries', _survey_consent_countries(v_org, p_link_id));
+end $$;
+grant execute on function public.survey_consent_status(text, uuid) to authenticated;
+
+create or replace function public.confirm_survey_consent(
+  p_org_slug text,
+  p_link_id uuid,
+  p_country_codes text[],
+  p_age_bands text[],
+  p_parental_consent_method text,
+  p_ethics_reference text,
+  p_local_advice_reference text,
+  p_statement_version text,
+  p_why_consent_version text
+) returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_org public.organisations%rowtype;
+  v_auth text;
+  v_bands text[] := _invitable_age_bands();
+  v_minors boolean;
+  v_blocked text[];
+  v_unknown text[];
+  v_codes text[];
+  c text;
+  v_org_current text := (select value #>> '{}' from platform_settings where key = 'consent_statement_version');
+begin
+  if auth.uid() is null then raise exception 'sign in first'; end if;
+  select * into v_org from organisations where slug = p_org_slug or short_name = p_org_slug limit 1;
+  if not found then raise exception 'organisation not found'; end if;
+  v_auth := _org_admin_authority(v_org.id);
+  if v_auth is null then raise exception 'only an organisation admin can confirm consent for a survey'; end if;
+
+  if v_org.consent_attested_at is null or v_org.consent_statement_version is distinct from v_org_current then
+    raise exception 'confirm consent for your organisation first (Survey settings → Consent)';
+  end if;
+  if p_statement_version is distinct from (select value #>> '{}' from platform_settings where key = 'survey_consent_statement_version')
+     or p_why_consent_version is distinct from (select value #>> '{}' from platform_settings where key = 'why_consent_version') then
+    raise exception 'the consent text has changed — reload the page and read the current version';
+  end if;
+  if p_link_id is not null and not exists (select 1 from distribution_links where id = p_link_id and org_id = v_org.id) then
+    raise exception 'link not found';
+  end if;
+  if p_link_id is not null and exists (select 1 from distribution_links where id = p_link_id and is_test) then
+    raise exception 'test links never collect real answers and need no consent';
+  end if;
+
+  select array_agg(distinct btrim(x)) into v_codes from unnest(p_country_codes) x where nullif(btrim(x), '') is not null;
+  if coalesce(array_length(v_codes, 1), 0) = 0 then raise exception 'say which countries this survey runs in'; end if;
+  select array_agg(x) into v_unknown from unnest(v_codes) x
+   where x !~ '^OTHER:.{2,}$' and not exists (select 1 from consent_country_rules r where r.country_code = x);
+  if v_unknown is not null then raise exception 'unknown country code(s): %', array_to_string(v_unknown, ', '); end if;
+  select array_agg(r.country) into v_blocked from consent_country_rules r
+   where r.country_code = any (v_codes) and r.care_level = 'block_until_advice';
+  if v_blocked is not null and nullif(btrim(coalesce(p_local_advice_reference, '')), '') is null then
+    raise exception 'record the local legal advice you have taken for: %', array_to_string(v_blocked, ', ');
+  end if;
+
+  if coalesce(array_length(p_age_bands, 1), 0) = 0 then raise exception 'say which age groups this survey invites'; end if;
+  if exists (select 1 from unnest(p_age_bands) b where not (b = any (v_bands))) then
+    raise exception 'age groups must be among: %', array_to_string(v_bands, ', ');
+  end if;
+  v_minors := exists (select 1 from unnest(p_age_bands) b where _band_is_minor(b));
+  if v_minors and p_parental_consent_method = 'not_applicable_adults_only' then
+    raise exception 'this survey invites under-18s: say how parental consent was gathered';
+  end if;
+  if not v_minors and p_parental_consent_method is distinct from 'not_applicable_adults_only' then
+    p_parental_consent_method := 'not_applicable_adults_only';
+  end if;
+
+  -- Only the countries named here are replaced; every other country stays as it was.
+  foreach c in array v_codes loop
+    update survey_consents set revoked_at = now(), revoked_by = auth.uid(), revoke_reason = 'superseded'
+     where org_id = v_org.id and distribution_link_id is not distinct from p_link_id
+       and country_code = c and revoked_at is null;
+    insert into survey_consents (org_id, distribution_link_id, survey_statement_version, why_consent_version,
+                                 country_code, country_codes, age_bands, includes_minors, parental_consent_method,
+                                 ethics_reference, local_advice_reference, confirmed_by)
+    values (v_org.id, p_link_id, p_statement_version, p_why_consent_version, c, array[c], p_age_bands, v_minors,
+            p_parental_consent_method, nullif(btrim(p_ethics_reference), ''), nullif(btrim(p_local_advice_reference), ''), auth.uid());
+  end loop;
+
+  insert into campaign_action_log (actor, org_id, authority, action, detail)
+  values (auth.uid(), v_org.id, v_auth, 'confirm_survey_consent',
+          jsonb_build_object('link_id', p_link_id, 'countries', v_codes, 'age_bands', p_age_bands,
+                             'statement_version', p_statement_version, 'why_consent_version', p_why_consent_version));
+
+  return survey_consent_status(p_org_slug, p_link_id);
+end $$;
+revoke all on function public.confirm_survey_consent(text, uuid, text[], text[], text, text, text, text, text) from public, anon;
+grant execute on function public.confirm_survey_consent(text, uuid, text[], text[], text, text, text, text, text) to authenticated;
+
+-- Withdraw ONE country of one survey. The survey keeps collecting while any
+-- other country is confirmed. (revoke_survey_consent still withdraws all.)
+create or replace function public.revoke_survey_country_consent(p_org_slug text, p_link_id uuid, p_country_code text, p_reason text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_org uuid; v_auth text; v_n int;
+begin
+  select id into v_org from organisations where slug = p_org_slug or short_name = p_org_slug limit 1;
+  if v_org is null then raise exception 'organisation not found'; end if;
+  v_auth := _org_admin_authority(v_org);
+  if v_auth is null then raise exception 'only an organisation admin can withdraw consent for a survey'; end if;
+  if nullif(btrim(coalesce(p_reason, '')), '') is null then raise exception 'say why consent is withdrawn'; end if;
+  update survey_consents set revoked_at = now(), revoked_by = auth.uid(), revoke_reason = p_reason
+   where org_id = v_org and distribution_link_id is not distinct from p_link_id
+     and country_code = p_country_code and revoked_at is null;
+  get diagnostics v_n = row_count;
+  if v_n = 0 then raise exception 'that country is not confirmed for this survey'; end if;
+  insert into campaign_action_log (actor, org_id, authority, action, detail)
+  values (auth.uid(), v_org, v_auth, 'revoke_survey_country_consent',
+          jsonb_build_object('link_id', p_link_id, 'country', p_country_code, 'reason', p_reason));
+  return survey_consent_status(p_org_slug, p_link_id);
+end $$;
+revoke all on function public.revoke_survey_country_consent(text, uuid, text, text) from public, anon;
+grant execute on function public.revoke_survey_country_consent(text, uuid, text, text) to authenticated;
+
+
+-- ─── 0071_launch_plans.sql ─────────────────────────────────────────────
+
+-- ============================================================================
+-- 0071 · Launch plans: getting each organization from "signed up" to "first
+--        survey out", one organization at a time.
+--
+-- December 2026: eleven organizations had a survey link and none had a single
+-- response. The Communication templates (0056, 0063) are the same for
+-- everyone; what each organization needs next is not. This adds:
+--
+-- 1. org_launch_plans — one row per organization, written by administrators:
+--    a target date and the moment it hangs on (a camp, a youth weekend), the
+--    countries planned, a rough number to invite, how the link will be shared,
+--    what is in the way in their words, the Collab person walking with them,
+--    the next check-in date and notes. Adult staff planning only.
+--
+-- 2. admin_launch_board() — administrators only. Every organization with what
+--    the platform already knows about its road to launch: its Org
+--    Administrator (signed in, or invited only), its consent affirmation, each
+--    survey's confirmed countries, whether it has tried a test link, how many
+--    completions it has (a count — never anything about a person), the plan,
+--    and the last email it was sent. The console turns this into a checklist
+--    and the next step (src/lib/launch.ts), so the same facts drive the
+--    checklist, the email and the board.
+--
+-- 3. admin_save_launch_plan(org, plan) — administrators only, logged.
+--
+-- 4. A "Get the ball rolling" template (Launch stage, one-off) written with the
+--    new per-organization placeholders: {{launch_checklist}},
+--    {{launch_next_step}}, {{launch_next_step_how}}, {{launch_next_step_url}},
+--    {{launch_plan_line}}, {{launch_when}} … filled from the board at send time.
+--
+-- Nothing here reads or writes a respondent's answers.
+-- ============================================================================
+
+create table if not exists public.org_launch_plans (
+  org_id            uuid primary key references public.organisations(id) on delete cascade,
+  target_date       date,
+  launch_moment     text check (launch_moment is null or length(launch_moment) <= 160),
+  planned_countries text[] not null default '{}',
+  expected_reach    int check (expected_reach is null or expected_reach between 0 and 10000000),
+  channel           text check (channel is null or length(channel) <= 160),
+  blockers          text check (blockers is null or length(blockers) <= 2000),
+  collab_owner      text check (collab_owner is null or length(collab_owner) <= 120),
+  next_touch        date,
+  notes             text check (notes is null or length(notes) <= 4000),
+  updated_at        timestamptz not null default now(),
+  updated_by        uuid references auth.users(id) on delete set null
+);
+comment on table public.org_launch_plans is
+  'Each organization''s plan to launch its first survey, kept by administrators. Adult staff planning only; nothing about respondents. Migration 0071.';
+alter table public.org_launch_plans enable row level security;
+-- No policies: read and written only through the admin functions below.
+
+-- ----------------------------------------------------------------------------
+-- The board
+-- ----------------------------------------------------------------------------
+create or replace function public.admin_launch_board(p_include_sandbox boolean default false)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v_cur text := (select value #>> '{}' from platform_settings where key = 'consent_statement_version');
+begin
+  perform _require_platform_admin();
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+      'org_id', o.id, 'slug', o.slug, 'short_name', coalesce(o.short_name, o.slug), 'name', o.name,
+      'country', o.country, 'status', o.status, 'is_demo', o.is_demo, 'created_at', o.created_at,
+      -- The Org Administrator: a signed-in member first, else the open invitation.
+      'org_admin', coalesce(
+        (select jsonb_build_object('email', lower(u.email), 'name', u.full_name, 'source', 'member')
+           from org_members m join app_users u on u.id = m.user_id
+          where m.org_id = o.id and m.role = 'org_admin' and m.status = 'active' and u.email is not null
+          order by m.created_at limit 1),
+        (select jsonb_build_object('email', lower(i.email::text), 'name', i.full_name, 'source', 'invite', 'invited_at', i.created_at)
+           from org_invites i
+          where i.org_id = o.id and i.role = 'org_admin' and i.accepted_at is null
+          order by i.created_at desc limit 1)),
+      'team', (select count(*) from org_members m where m.org_id = o.id and m.status = 'active'),
+      'org_consent', jsonb_build_object(
+        'attested', o.consent_attested_at is not null,
+        'attested_at', o.consent_attested_at,
+        'current', o.consent_attested_at is not null and o.consent_statement_version is not distinct from v_cur),
+      'surveys', (
+        select coalesce(jsonb_agg(jsonb_build_object(
+                 'link_id', x.id, 'name', x.name,
+                 'state', _survey_consent_state(o.id, x.id),
+                 'countries', (select coalesce(to_jsonb(array_agg(s.country_code order by s.confirmed_at)), '[]'::jsonb)
+                                 from survey_consents s
+                                where s.org_id = o.id and s.distribution_link_id is not distinct from x.id and s.revoked_at is null))
+               order by x.ord, x.name), '[]'::jsonb)
+          from (select null::uuid id, 'Your survey'::text name, 0 ord
+                union all
+                select l.id, l.name, 1 from distribution_links l where l.org_id = o.id and not l.is_test) x),
+      'test_links', (select count(*) from distribution_links l where l.org_id = o.id and l.is_test),
+      'tests_completed', (select count(*) from test_sessions t where t.org_id = o.id and t.completed),
+      -- Counts only: how many surveys were finished, and when the last one was.
+      'completions', (select count(*) from sessions s join campaigns c on c.id = s.campaign_id
+                       where c.org_id = o.id and s.completed),
+      'last_completion_on', (select max(s.created_at)::date from sessions s join campaigns c on c.id = s.campaign_id
+                              where c.org_id = o.id and s.completed),
+      'min_group_n', setting_int('min_group_n', 10),
+      'plan', (select jsonb_build_object(
+                 'target_date', p.target_date, 'launch_moment', p.launch_moment,
+                 'planned_countries', to_jsonb(p.planned_countries), 'expected_reach', p.expected_reach,
+                 'channel', p.channel, 'blockers', p.blockers, 'collab_owner', p.collab_owner,
+                 'next_touch', p.next_touch, 'notes', p.notes, 'updated_at', p.updated_at,
+                 'updated_by', (select coalesce(full_name, email) from app_users where id = p.updated_by))
+                 from org_launch_plans p where p.org_id = o.id),
+      'last_email', (select jsonb_build_object('sent_at', s.sent_at, 'subject', s.subject, 'template_key', s.template_key)
+                       from comms_sends s where s.org_id = o.id and s.status = 'sent'
+                      order by s.sent_at desc limit 1)
+    ) order by o.name)
+    from organisations o
+   where o.status <> 'closed' and (p_include_sandbox or not o.is_demo)), '[]'::jsonb);
+end $$;
+grant execute on function public.admin_launch_board(boolean) to authenticated;
+
+create or replace function public.admin_save_launch_plan(p_org_slug text, p_plan jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_org uuid; v_countries text[];
+begin
+  perform _require_platform_admin();
+  select id into v_org from organisations where slug = p_org_slug or short_name = p_org_slug limit 1;
+  if v_org is null then raise exception 'organisation not found'; end if;
+
+  select coalesce(array_agg(distinct btrim(c)) filter (where nullif(btrim(c), '') is not null), '{}')
+    into v_countries
+    from jsonb_array_elements_text(coalesce(p_plan->'planned_countries', '[]'::jsonb)) c;
+
+  insert into org_launch_plans as p (org_id, target_date, launch_moment, planned_countries, expected_reach, channel,
+                                     blockers, collab_owner, next_touch, notes, updated_at, updated_by)
+  values (v_org,
+          nullif(p_plan->>'target_date', '')::date,
+          nullif(btrim(coalesce(p_plan->>'launch_moment', '')), ''),
+          v_countries,
+          nullif(p_plan->>'expected_reach', '')::int,
+          nullif(btrim(coalesce(p_plan->>'channel', '')), ''),
+          nullif(btrim(coalesce(p_plan->>'blockers', '')), ''),
+          nullif(btrim(coalesce(p_plan->>'collab_owner', '')), ''),
+          nullif(p_plan->>'next_touch', '')::date,
+          nullif(btrim(coalesce(p_plan->>'notes', '')), ''),
+          now(), auth.uid())
+  on conflict (org_id) do update set
+    target_date = excluded.target_date, launch_moment = excluded.launch_moment,
+    planned_countries = excluded.planned_countries, expected_reach = excluded.expected_reach,
+    channel = excluded.channel, blockers = excluded.blockers, collab_owner = excluded.collab_owner,
+    next_touch = excluded.next_touch, notes = excluded.notes, updated_at = now(), updated_by = auth.uid();
+
+  insert into campaign_action_log (actor, org_id, authority, action, detail)
+  values (auth.uid(), v_org, 'administrator', 'save_launch_plan',
+          jsonb_build_object('target_date', p_plan->>'target_date', 'countries', v_countries));
+
+  return (select x from jsonb_array_elements(admin_launch_board(true)) x where (x->>'org_id')::uuid = v_org);
+end $$;
+revoke all on function public.admin_save_launch_plan(text, jsonb) from public, anon;
+grant execute on function public.admin_save_launch_plan(text, jsonb) to authenticated;
+
+-- ----------------------------------------------------------------------------
+-- The "Get the ball rolling" template (editable like every other)
+-- ----------------------------------------------------------------------------
+insert into public.comms_templates (key, title, subject, body, kind, position, stage) values
+('launch_ball_rolling', 'Get the ball rolling (written for each organization)',
+ '{{org_name}}: your next step to a first survey',
+$t$Hi {{first_name}},
+
+Thank you for bringing {{org_name}} into the Jesus Following Index. We'd love to help you get your first survey out{{launch_when}}.
+
+Here's where {{org_name}} is today:
+
+{{launch_checklist}}
+
+**Your next step: {{launch_next_step}}**
+{{launch_next_step_how}}
+{{launch_next_step_url}}
+
+{{launch_plan_line}}
+
+If anything is in the way, just reply to this email. We're glad to get on a 20-minute call and set it up with you.
+
+{{sender_name}}
+The Jesus Following Index · jfindx.org$t$,
+ 'update', null, 'launch')
+on conflict (key) do nothing;
+
+
+-- ─── 0072_suite_reference_demo.sql ─────────────────────────────────────
+
+-- ============================================================================
+-- 0072 · Ministry Suite: ONE reference demo, with real demo data in it.
+--
+-- 0069's "Build demo Suites" fills every demo organization (26 of them), and
+-- only steers by Index results those organizations happen to have. What is
+-- wanted is a single, complete Suite to look at and point people to.
+--
+-- suite_reference_demo() (administrators only) makes or refreshes exactly one
+-- demo organization, "Riverside Youth · Ministry Suite demo" (/suite-demo):
+--   - its own demo Jesus Following Index results: 48 completed surveys in each
+--     of the last three years, rising in Response and Formation, so the
+--     "Counts and Index" view has an Index side that clears the minimum group;
+--   - three years of Suite counts built by 0069's suite_demo_seed() from those
+--     results: weekly gatherings, youth nights, events, group snapshots,
+--     milestones and a written reflection.
+-- It is is_demo = true: the sandbox, never the live space, and
+-- supabase/delete_demo_data.sql removes it with every other demo organization.
+-- The Index answers are invented, marked as demo like every other sandbox
+-- answer, and nobody answered them.
+--
+-- On a database that already holds demo data (the hosted one), this migration
+-- builds the reference demo once, so it is there to open. A fresh database
+-- (npm run db:bootstrap) has no demo data and stays empty: the console's
+-- "Build the reference Suite" button makes it on demand.
+-- ============================================================================
+
+create or replace function public._suite_reference_build()
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_org   uuid;
+  v_iv    uuid;
+  v_sv    text;
+  v_camp  uuid;
+  v_bands text[] := _suite_age_bands();
+  v_y     int := extract(year from current_date)::int;
+  v_sess  int := 0;
+  y int; i int; v_at timestamptz; v_sid uuid; v_band text;
+  v_seed jsonb;
+begin
+  insert into organisations (slug, short_name, name, brand_color, country, region, is_demo, verified, membership_tier)
+  values ('suite-demo', 'suite-demo', 'Riverside Youth · Ministry Suite demo', '#2f80c4', 'United States', 'North America',
+          true, true, 'external')
+  on conflict (slug) do update set is_demo = true
+  returning id into v_org;
+  update organisations set status = 'active' where id = v_org and status is distinct from 'active';
+  if not (select is_demo from organisations where id = v_org) then
+    raise exception 'suite-demo exists and is not a demo organization';
+  end if;
+
+  -- The live instrument (else the newest with scored items).
+  select iv.id, iv.scoring_version into v_iv, v_sv
+    from instrument_versions iv
+   where exists (select 1 from items i where i.instrument_version_id = iv.id and i.scored)
+   order by (iv.status = 'active') desc, iv.created_at desc limit 1;
+  if v_iv is null then raise exception 'no instrument with scored items to build demo answers from'; end if;
+
+  insert into campaigns (org_id, slug, instrument_version_id, scoring_version, locale, active, source_label)
+  values (v_org, 'default', v_iv, coalesce(v_sv, 'v0.1.0'), 'en', true, 'demo')
+  on conflict (org_id, slug) do nothing;
+  select id into v_camp from campaigns where org_id = v_org and slug = 'default';
+
+  -- Demo Index answers, once: 48 completed surveys a year for three years.
+  -- Followers' items only (never the Exploration Index's), each tier on its
+  -- own level, Response and Formation rising year on year.
+  if not exists (select 1 from sessions s where s.campaign_id = v_camp) then
+    for y in v_y - 2 .. v_y loop
+      for i in 1 .. 48 loop
+        v_at := make_timestamptz(y, 2 + (i % 9), 1 + (i * 7) % 27, 18, 0, 0);
+        continue when v_at > now();
+        v_band := case when coalesce(array_length(v_bands, 1), 0) = 0 then null
+                       else v_bands[1 + (i % array_length(v_bands, 1))] end;
+        insert into sessions (campaign_id, age_band, country, locale, completed, created_at)
+        values (v_camp, v_band, 'United States', 'en', true, v_at)
+        returning id into v_sid;
+        insert into responses (session_id, item_id, item_key, raw_value, normalized, tier, question_domain, branch, created_at)
+        select v_sid, it.id, it.key, to_jsonb(1 + round(sc / 25)::int), sc, it.tier, it.question_domain, it.branch, v_at + interval '5 minutes'
+          from (select it.*,
+                       greatest(0, least(100,
+                         (case it.tier when 'exposure' then 80 when 'response' then 60
+                                       when 'formation' then 46 else 33 end)
+                         + (y - (v_y - 2)) * (case it.tier when 'response' then 6 when 'formation' then 7
+                                                           when 'multiplication' then 2 else 1 end)
+                         + (_suite_rnd(v_sid::text || it.key) * 30 - 15)))::numeric as sc
+                  from items it
+                 where it.instrument_version_id = v_iv and it.scored
+                   and it.tier in ('exposure', 'response', 'formation', 'multiplication')
+                   and it.branch is distinct from 'unengaged') it;
+        v_sess := v_sess + 1;
+      end loop;
+    end loop;
+  end if;
+
+  v_seed := suite_demo_seed('suite-demo');
+  return jsonb_build_object('slug', 'suite-demo', 'name', (select name from organisations where id = v_org),
+                            'index_surveys_added', v_sess, 'counts', v_seed->'counts', 'years', v_seed->'years');
+end $$;
+revoke all on function public._suite_reference_build() from public, anon, authenticated;
+
+create or replace function public.suite_reference_demo()
+returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  perform _suite_admin();
+  return _suite_reference_build();
+end $$;
+grant execute on function public.suite_reference_demo() to authenticated;
+
+-- suite_demo_seed() checks for a signed-in administrator, and nobody is signed
+-- in while a migration runs. So, for this one statement only (set_config(...,
+-- true) ends with the transaction), the build runs as the first platform
+-- administrator — the same person who could press the button. Only where demo
+-- data already exists (see the header); otherwise nothing happens here.
+do $$
+declare v_admin uuid := (select id from app_users where role = 'admin' order by created_at limit 1);
+begin
+  if v_admin is not null and exists (select 1 from organisations where is_demo and slug <> 'suite-demo') then
+    perform set_config('request.jwt.claim.sub', v_admin::text, true);
+    perform _suite_reference_build();
+    perform set_config('request.jwt.claim.sub', '', true);
+  end if;
+end $$;
 

@@ -14,7 +14,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { LinkForm, type DistributionLink } from "@/components/index/LinksPanel";
 import QrCode from "@/components/index/QrCode";
-import SurveyConsentStep, { consentOpen, type SurveyConsentStatus } from "@/components/index/SurveyConsentStep";
+import SurveyConsentStep, { consentOpen, countryLabel, type SurveyConsentStatus } from "@/components/index/SurveyConsentStep";
 import { isMissingFunction } from "@/lib/breakdown";
 import { ITEM_SETS } from "@/lib/instrument";
 
@@ -201,6 +201,7 @@ export default function RoomCards({
                 <>
                   <Mini on={houseOn} onClick={() => copy(houseUrl, "house")}>{copied === "house" ? "Copied" : "Copy"}</Mini>
                   <Mini on={houseOn} onClick={() => setQr({ name: "Your survey", url: houseUrl, cards: `/${orgSlug}/dashboard/cards` })}>QR</Mini>
+                  {canConfirm && consents && <Mini on={houseOn} onClick={() => setConsenting({ linkId: null, name: "Your survey" })}>+ Country</Mini>}
                 </>
               ) : (
                 canConfirm && <Mini on={houseOn} accent onClick={() => setConsenting({ linkId: null, name: "Your survey" })}>Confirm consent</Mini>
@@ -266,6 +267,7 @@ export default function RoomCards({
                     <>
                       <Mini on={on} onClick={() => copy(url, l.id)}>{copied === l.id ? "Copied" : "Copy"}</Mini>
                       <Mini on={on} onClick={() => setQr({ name: l.name, url, cards: `/${orgSlug}/dashboard/cards?link=${encodeURIComponent(l.slug)}` })}>QR</Mini>
+                      {canConfirm && consents && !l.is_test && <Mini on={on} onClick={() => setConsenting({ linkId: l.id, name: l.name })}>+ Country</Mini>}
                     </>
                   ) : (
                     canConfirm && <Mini on={on} accent onClick={() => setConsenting({ linkId: l.id, name: l.name })}>Confirm consent</Mini>
@@ -286,7 +288,11 @@ export default function RoomCards({
             linkId={consenting.linkId}
             surveyName={consenting.name}
             existing={consents?.[consenting.linkId ?? "house"]}
-            onCancel={() => setConsenting(null)}
+            onCancel={() => {
+              // A country may have been withdrawn before closing: read the cards again.
+              setConsenting(null);
+              load();
+            }}
             onDone={() => {
               setConsenting(null);
               load();
@@ -399,9 +405,11 @@ function NeedsConsent({ on }: { on: boolean }) {
 function ConsentLine({ on, s }: { on: boolean; s?: SurveyConsentStatus | null }) {
   if (!s || !s.confirmed_at || !(s.state === "current" || s.state === "outdated")) return null;
   const when = new Date(s.confirmed_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const codes = s.countries?.map((c) => c.country_code) ?? s.country_codes ?? [];
   return (
     <p className={`text-[11.5px] ${on ? "text-paper/75" : "text-ink-2"}`}>
-      Consent ✓ {s.confirmed_by ?? "confirmed"} · {when}
+      Consent ✓ {codes.length ? codes.map(countryLabel).join(", ") : s.confirmed_by ?? "confirmed"}
+      {codes.length ? "" : ` · ${when}`}
       {s.state === "outdated" ? " · please reconfirm" : ""}
     </p>
   );

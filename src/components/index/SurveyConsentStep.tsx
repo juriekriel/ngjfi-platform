@@ -13,6 +13,11 @@
  * the chosen ones as removable chips — 200 checkboxes would be unusable.
  * A first-pass row says so; a country where a parent's consent may be needed
  * past 17 warns when adult age groups are invited.
+ *
+ * Per country (0070): each confirmation covers the countries picked in it and
+ * sits beside those already confirmed. A survey already open shows its
+ * confirmed countries — each with its own date and a Withdraw — and the form
+ * becomes "Add a country". Confirming Argentina never touches the United States.
  */
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -39,7 +44,20 @@ export type SurveyConsentStatus = {
   age_bands: string[] | null;
   includes_minors: boolean | null;
   parental_consent_method: ParentalConsentMethod | null;
+  /** One entry per confirmed country (0070). Older databases send none. */
+  countries?: {
+    country_code: string;
+    state: "current" | "outdated" | "expired";
+    confirmed_at: string;
+    confirmed_by: string | null;
+    age_bands: string[];
+    parental_consent_method: ParentalConsentMethod;
+  }[];
 };
+
+/** A code's display name: the reference's, or the typed name of an "OTHER:" country. */
+export const countryLabel = (code: string) =>
+  code.startsWith("OTHER:") ? code.slice(6) : (CONSENT_COUNTRIES.find((c) => c.country_code === code)?.country ?? code);
 
 /** Collecting? Current, or an older statement still inside its grace period. */
 export const consentOpen = (s?: SurveyConsentStatus | null) => s?.state === "current" || s?.state === "outdated";
@@ -67,9 +85,17 @@ export default function SurveyConsentStep({
   onCancel: () => void;
 }) {
   const bands = useMemo(bandOptions, []);
-  const [countries, setCountries] = useState<string[]>(existing?.country_codes?.filter((c) => !c.startsWith("OTHER:")) ?? []);
+  // Countries already confirmed on this survey (0070). With any, this is "add a country".
+  const [confirmed, setConfirmed] = useState(existing?.countries ?? []);
+  const adding = confirmed.length > 0 && consentOpen(existing);
+  const confirmedCodes = confirmed.map((c) => c.country_code);
+  // Before 0070 a survey had one list of countries, re-confirmed as a whole: prefill it then.
+  const legacy = !existing?.countries;
+  const [countries, setCountries] = useState<string[]>(legacy ? (existing?.country_codes?.filter((c) => !c.startsWith("OTHER:")) ?? []) : []);
   const [query, setQuery] = useState("");
-  const [other, setOther] = useState(existing?.country_codes?.find((c) => c.startsWith("OTHER:"))?.slice(6) ?? "");
+  const [other, setOther] = useState(legacy ? (existing?.country_codes?.find((c) => c.startsWith("OTHER:"))?.slice(6) ?? "") : "");
+  const [withdrawing, setWithdrawing] = useState<string | null>(null);
+  const [reason, setReason] = useState("");
   // Prefill from the last confirmation, keeping only bands the active instrument still offers.
   const [ages, setAges] = useState<string[]>(
     existing?.age_bands?.filter((a) => bands.some((b) => b.value === a)) ?? bands.map((b) => b.value),
@@ -98,6 +124,24 @@ export default function SurveyConsentStep({
 
   const toggle = (xs: string[], x: string) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x]);
 
+  async function withdraw(code: string) {
+    setBusy(true);
+    setErr(null);
+    const { data, error } = await sb.rpc("revoke_survey_country_consent", {
+      p_org_slug: orgSlug,
+      p_link_id: linkId,
+      p_country_code: code,
+      p_reason: reason.trim(),
+    });
+    setBusy(false);
+    if (error) return setErr(error.message);
+    const next = data as SurveyConsentStatus;
+    setConfirmed(next.countries ?? []);
+    setWithdrawing(null);
+    setReason("");
+    if (!(next.countries ?? []).length) onDone(next);
+  }
+
   async function submit() {
     setBusy(true);
     setErr(null);
@@ -121,10 +165,56 @@ export default function SurveyConsentStep({
   return (
     <div className="flex max-h-[80vh] w-full max-w-2xl flex-col gap-4 overflow-y-auto text-left">
       <div>
-        <p className="figcap">Consent for this survey</p>
+        <p className="figcap">{adding ? "Add a country to this survey" : "Consent for this survey"}</p>
         <h2 className="mt-1 text-[20px] font-bold">{surveyName}</h2>
-        <p className="mt-1 text-[13.5px] text-ink-2">Its link and QR code appear once this is confirmed.</p>
+        <p className="mt-1 text-[13.5px] text-ink-2">
+          {adding
+            ? "Confirm consent for another country it will run in. The countries already confirmed stay exactly as they are."
+            : "Confirm it for the first country it will run in — its link and QR code appear once that's done. You can add more countries later, one at a time."}
+        </p>
       </div>
+
+      {confirmed.length > 0 && (
+        <div className="rounded-lg border border-rule bg-plate px-3 py-2.5">
+          <p className="text-[12px] font-semibold uppercase tracking-wider text-ink-2">Confirmed countries</p>
+          <ul className="mt-1.5 flex flex-col divide-y divide-rule">
+            {confirmed.map((c) => (
+              <li key={c.country_code} className="flex flex-wrap items-center justify-between gap-2 py-1.5 text-[13.5px]">
+                <span>
+                  <b className="text-ink">{countryLabel(c.country_code)}</b>
+                  <span className="text-ink-2">
+                    {" "}· {new Date(c.confirmed_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
+                    {c.confirmed_by ? ` · ${c.confirmed_by}` : ""}
+                    {c.state === "outdated" ? " · please reconfirm" : ""}
+                  </span>
+                </span>
+                {withdrawing === c.country_code ? (
+                  <span className="flex flex-wrap items-center gap-1.5">
+                    <input
+                      value={reason}
+                      onChange={(e) => setReason(e.target.value)}
+                      placeholder="Why? (required)"
+                      aria-label={`Why consent is withdrawn for ${countryLabel(c.country_code)}`}
+                      className="rounded-md border border-rule-2 px-2 py-1 text-[13px]"
+                    />
+                    <button type="button" disabled={!reason.trim() || busy} onClick={() => withdraw(c.country_code)}
+                      className="rounded-md border border-vermillion px-2 py-1 text-[12.5px] font-semibold text-vermillion disabled:opacity-40">
+                      Withdraw
+                    </button>
+                    <button type="button" onClick={() => setWithdrawing(null)} className="text-[12.5px] font-semibold text-ink-2">Cancel</button>
+                  </span>
+                ) : (
+                  <button type="button" onClick={() => { setWithdrawing(c.country_code); setReason(""); }}
+                    className="rounded-md border border-rule-2 px-2 py-1 text-[12.5px] font-semibold text-ink-2 hover:border-ink hover:text-ink">
+                    Withdraw…
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-[12px] text-muted">Withdrawing one country leaves the others collecting.</p>
+        </div>
+      )}
 
       <WhyConsentBlock compact />
       <p className="text-[13px] text-ink-2">
@@ -135,7 +225,7 @@ export default function SurveyConsentStep({
       </p>
 
       <fieldset>
-        <legend className={lbl}>Where will this survey run?</legend>
+        <legend className={lbl}>{adding ? "Which country are you adding?" : "Where will this survey run first?"}</legend>
         {countries.length > 0 && (
           <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Chosen countries">
             {countries.map((code) => (
@@ -163,7 +253,8 @@ export default function SurveyConsentStep({
         />
         {query.trim() && (
           <ul className="mt-1 max-h-48 overflow-y-auto rounded-md border border-rule bg-plate" role="listbox" aria-label="Matching countries">
-            {CONSENT_COUNTRIES_SORTED.filter((c) => c.country.toLowerCase().includes(query.trim().toLowerCase()) || c.country_code === query.trim().toUpperCase())
+            {CONSENT_COUNTRIES_SORTED.filter((c) => !confirmedCodes.includes(c.country_code))
+              .filter((c) => c.country.toLowerCase().includes(query.trim().toLowerCase()) || c.country_code === query.trim().toUpperCase())
               .slice(0, 30)
               .map((c) => {
                 const on = countries.includes(c.country_code);
@@ -270,16 +361,16 @@ export default function SurveyConsentStep({
 
       <label className="flex items-start gap-2.5 text-[14px] font-semibold leading-snug">
         <input type="checkbox" checked={ticked} onChange={(e) => setTicked(e.target.checked)} className="mt-0.5 h-4 w-4 flex-none" />
-        I&apos;ve read “Why consent?” and confirm the above for this survey.
+        I&apos;ve read “Why consent?” and confirm the above for this survey in {codes.length === 1 ? "this country" : "these countries"}.
       </label>
       {err && <p className="text-[13px] text-vermillion">{err}</p>}
       <div className="flex gap-2">
         <button type="button" onClick={submit} disabled={!ready || busy}
           className="rounded-lg bg-gradient-to-r from-emerald via-emerald-deep to-emerald-deeper px-4 py-2.5 text-[14px] font-semibold text-plate disabled:opacity-40">
-          {busy ? "Confirming…" : "Confirm consent for this survey"}
+          {busy ? "Confirming…" : adding ? `Add ${codes.length > 1 ? `${codes.length} countries` : codes.length ? countryLabel(codes[0]) : "a country"}` : "Confirm consent for this survey"}
         </button>
         <button type="button" onClick={onCancel} className="rounded-lg border border-rule-2 px-4 py-2.5 text-[14px] font-semibold text-ink-2">
-          Not now
+          {adding ? "Done" : "Not now"}
         </button>
       </div>
       <p className="text-[12px] text-muted">Your name and the time are recorded, with the Why consent? version ({WHY_CONSENT_VERSION}).</p>

@@ -19,7 +19,9 @@
 
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { recipientKey, renderEmail, usesFacts, type CommsRecipient, type GlobalFacts } from "@/lib/comms";
+import { recipientKey, renderEmail, usesFacts, usesLaunch, type CommsRecipient, type GlobalFacts } from "@/lib/comms";
+import { launchVars, type LaunchOrg } from "@/lib/launch";
+import { countryName } from "@/lib/consentCountries";
 
 export const dynamic = "force-dynamic";
 
@@ -118,7 +120,21 @@ export async function POST(req: Request) {
   }
 
   const site = siteUrl(req);
-  const rendered = audience.map((r) => ({ r, e: renderEmail({ subject: p.subject, body: p.body }, r, site, senderName, facts) }));
+
+  // "Get the ball rolling" emails (0071) are written for each organization:
+  // its checklist and next step, read from the launch board as the database
+  // sees it now — never from the request.
+  let launch: Map<string, Record<string, string>> | null = null;
+  if (usesLaunch(`${p.subject}\n${p.body}`)) {
+    const { data: board, error: bErr } = await sb.rpc("admin_launch_board", { p_include_sandbox: true });
+    if (bErr) return NextResponse.json({ error: `Couldn't load the launch board: ${bErr.message}` }, { status: 500 });
+    launch = new Map(((board as LaunchOrg[]) ?? []).map((o) => [o.org_id, launchVars(o, site, countryName)]));
+  }
+
+  const rendered = audience.map((r) => ({
+    r,
+    e: renderEmail({ subject: p.subject, body: p.body }, r, site, senderName, facts, launch?.get(r.org_id) ?? null),
+  }));
   const missing = [...new Set(rendered.flatMap((x) => x.e.missing))];
   if (missing.length)
     return NextResponse.json({ error: `Unknown placeholder${missing.length > 1 ? "s" : ""}: ${missing.map((m) => `{{${m}}}`).join(", ")}` }, { status: 400 });

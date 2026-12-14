@@ -28,7 +28,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { Action, Row, Rows, Trouble } from "@/components/console/Bands";
+import { launchVars, type LaunchOrg } from "@/lib/launch";
+import { countryName } from "@/lib/consentCountries";
 import {
+  LAUNCH_PLACEHOLDERS,
   PLACEHOLDERS,
   STAGES,
   firstNameFrom,
@@ -39,6 +42,7 @@ import {
   stageLabel,
   unknownPlaceholders,
   usesFacts,
+  usesLaunch,
   type CommsRecipient,
   type CommsTemplate,
   type GlobalFacts,
@@ -118,6 +122,8 @@ export default function CommsBoard({ sb }: { sb: SupabaseClient | null }) {
   // Live figures for the Global Perspective emails' preview (0063). The send
   // route fetches its own copy at send time.
   const [facts, setFacts] = useState<GlobalFacts | null>(null);
+  // Each organization's launch checklist (0071), for the per-organization placeholders' preview.
+  const [launchBoard, setLaunchBoard] = useState<LaunchOrg[] | null>(null);
 
   const load = useCallback(async () => {
     if (!sb) return;
@@ -140,6 +146,9 @@ export default function CommsBoard({ sb }: { sb: SupabaseClient | null }) {
     // Optional: a database before 0063 simply has no live figures to preview.
     const f = await sb.rpc("admin_comms_global_facts");
     setFacts(f.error ? null : (f.data as GlobalFacts));
+    // Optional too: before 0071 there is no launch board.
+    const lb = await sb.rpc("admin_launch_board", { p_include_sandbox: true });
+    setLaunchBoard(lb.error ? null : ((lb.data as LaunchOrg[]) ?? []));
   }, [sb, sandbox, invited]);
 
   useEffect(() => {
@@ -325,6 +334,7 @@ export default function CommsBoard({ sb }: { sb: SupabaseClient | null }) {
           people={people ?? []}
           sender={sender}
           facts={facts}
+          launchBoard={launchBoard}
           sending={sending}
           onSend={send}
           onSaveTemplate={async () => {
@@ -473,6 +483,7 @@ function Composer({
   people,
   sender,
   facts,
+  launchBoard,
   sending,
   onSend,
   onSaveTemplate,
@@ -483,6 +494,7 @@ function Composer({
   people: CommsRecipient[];
   sender: string;
   facts: GlobalFacts | null;
+  launchBoard: LaunchOrg[] | null;
   sending: boolean;
   onSend: () => void;
   onSaveTemplate: () => void;
@@ -512,7 +524,11 @@ function Composer({
       : people.filter((p) => !(draft.only_missing && draft.template_key && p.sent?.[draft.template_key]));
   const sample = draft.audience === "one" ? (target ? { ...target, name: draft.name || target.name } : null) : audience[0] ?? null;
   const site = typeof window !== "undefined" ? window.location.origin : "https://jfindx.org";
-  const preview = sample ? renderEmail({ subject: draft.subject, body: draft.body }, sample, site, sender, facts) : null;
+  const needsLaunch = usesLaunch(`${draft.subject}\n${draft.body}`);
+  const sampleLaunch = needsLaunch && sample ? launchBoard?.find((o) => o.org_id === sample.org_id) : undefined;
+  const preview = sample
+    ? renderEmail({ subject: draft.subject, body: draft.body }, sample, site, sender, facts, sampleLaunch ? launchVars(sampleLaunch, site, countryName) : null)
+    : null;
   const needsFacts = usesFacts(`${draft.subject}\n${draft.body}`);
   const unknown = unknownPlaceholders(`${draft.subject}\n${draft.body}`);
   const alreadyHad = draft.audience === "one" && target && draft.template_key ? target.sent?.[draft.template_key] : null;
@@ -709,7 +725,7 @@ function Composer({
             Blank line = new paragraph · “- ” bullets · “1. ” numbered · **bold** · links work as typed. Click to insert:
           </p>
           <div className="mt-1.5 flex flex-wrap gap-1">
-            {PLACEHOLDERS.map((p) => (
+            {[...PLACEHOLDERS, ...LAUNCH_PLACEHOLDERS].map((p) => (
               <button
                 key={p.key}
                 type="button"
@@ -726,6 +742,13 @@ function Composer({
               Not a placeholder we can fill: {unknown.map((u) => `{{${u}}}`).join(", ")}
             </p>
           )}
+          {needsLaunch && (
+            <p className="mt-2 text-[12.5px] leading-relaxed text-ink-2">
+              {launchBoard
+                ? "Written for each organization: its own checklist and next step, read again from the launch board when you press Send."
+                : "This message uses each organization's launch checklist, which couldn't be loaded here (is migration 0071 applied?), so it can't be sent yet."}
+            </p>
+          )}
           {needsFacts && (
             <p className="mt-2 text-[12.5px] leading-relaxed text-ink-2">
               {facts
@@ -736,7 +759,7 @@ function Composer({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Action primary disabled={sending || !audience.length || !draft.subject.trim() || unknown.length > 0 || (needsFacts && !facts)} onClick={onSend}>
+          <Action primary disabled={sending || !audience.length || !draft.subject.trim() || unknown.length > 0 || (needsFacts && !facts) || (needsLaunch && !launchBoard)} onClick={onSend}>
             {sending ? "Sending…" : draft.audience === "one" ? "Send" : `Send to ${audience.length}`}
           </Action>
           {tpl && edited && <Action onClick={onSaveTemplate}>Save changes to “{tpl.title}”</Action>}
@@ -849,7 +872,7 @@ function Templates({
           />
         </label>
         {unknown.length > 0 && <p className="text-[13px] text-vermillion">Not a placeholder we can fill: {unknown.map((u) => `{{${u}}}`).join(", ")}</p>}
-        <p className="text-[12.5px] text-ink-2">Placeholders: {PLACEHOLDERS.map((p) => `{{${p.key}}}`).join(" · ")}</p>
+        <p className="text-[12.5px] text-ink-2">Placeholders: {[...PLACEHOLDERS, ...LAUNCH_PLACEHOLDERS].map((p) => `{{${p.key}}}`).join(" · ")}</p>
         <div className="flex gap-2">
           <Action primary disabled={unknown.length > 0 || !editing.title.trim() || !editing.subject.trim()} onClick={save}>
             Save template

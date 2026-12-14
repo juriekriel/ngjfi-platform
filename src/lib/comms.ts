@@ -98,6 +98,30 @@ export const PLACEHOLDERS: { key: string; label: string }[] = [
   { key: "sender_name", label: "Your name" },
 ];
 
+/**
+ * Per-organization launch placeholders (migration 0071), filled from the
+ * launch board by src/lib/launch.ts launchVars() — in the console's preview
+ * and again by the send route, at send time.
+ */
+export const LAUNCH_PLACEHOLDERS: { key: string; label: string }[] = [
+  { key: "launch_checklist", label: "Their launch checklist (✓ done · ○ to do)" },
+  { key: "launch_next_step", label: "Their next step" },
+  { key: "launch_next_step_how", label: "How to do their next step" },
+  { key: "launch_next_step_url", label: "The page for their next step" },
+  { key: "launch_when", label: "“ before <moment> on <date>” (or nothing)" },
+  { key: "launch_plan_line", label: "One line on their plan (or nothing)" },
+  { key: "launch_date", label: "Their target date" },
+  { key: "launch_moment", label: "Their launch moment" },
+  { key: "launch_countries", label: "Their planned countries" },
+];
+
+/** Does a text use any per-organization launch placeholder? */
+export function usesLaunch(text: string): boolean {
+  const keys = new Set(LAUNCH_PLACEHOLDERS.map((p) => p.key));
+  for (const m of text.matchAll(/\{\{\s*([a-z_]+)\s*\}\}/g)) if (keys.has(m[1])) return true;
+  return false;
+}
+
 /** The placeholders that need live figures (GlobalFacts) to fill. */
 export const FACT_KEYS = ["org_count", "country_count", "country_list", "completion_count"] as const;
 
@@ -157,6 +181,8 @@ export function varsFor(
   siteUrl: string,
   senderName: string,
   facts?: GlobalFacts | null,
+  /** Per-organization values (e.g. the launch placeholders), when the text needs them. */
+  extra?: Record<string, string> | null,
 ): Record<string, string> {
   const site = trimSlash(siteUrl);
   const dash = `${site}/${r.org_slug}/dashboard`;
@@ -179,6 +205,7 @@ export function varsFor(
     // Live figures only when they were loaded; otherwise {{org_count}} etc. are
     // reported as missing and nothing is sent with a blank where a number goes.
     ...factVars(facts),
+    ...(extra ?? {}),
   };
 }
 
@@ -195,7 +222,7 @@ export function fill(text: string, vars: Record<string, string>): { text: string
 
 /** Names of the placeholders a text uses that we don't know how to fill. */
 export function unknownPlaceholders(text: string): string[] {
-  const known = new Set(PLACEHOLDERS.map((p) => p.key));
+  const known = new Set([...PLACEHOLDERS, ...LAUNCH_PLACEHOLDERS].map((p) => p.key));
   const found = new Set<string>();
   for (const m of text.matchAll(/\{\{\s*([a-z_]+)\s*\}\}/g)) if (!known.has(m[1])) found.add(m[1]);
   return [...found];
@@ -219,7 +246,8 @@ function inline(escaped: string): string {
 
 /** The body markup → HTML fragments (escaped first, so a template can never inject markup). */
 export function bodyToHtml(body: string): string {
-  const blocks = body.replace(/\r\n/g, "\n").trim().split(/\n\s*\n/);
+  // A placeholder that filled to nothing (e.g. {{launch_plan_line}}) leaves an empty paragraph: drop it.
+  const blocks = body.replace(/\r\n/g, "\n").trim().split(/\n\s*\n/).filter((b) => b.trim());
   return blocks
     .map((block) => {
       const lines = block.split("\n").map((l) => l.trimEnd());
@@ -238,7 +266,7 @@ export function bodyToHtml(body: string): string {
 
 /** The plain-text part of the email: the body without the bold markers. */
 export function bodyToText(body: string): string {
-  return body.replace(/\*\*(.+?)\*\*/g, "$1").trim();
+  return body.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\n[ \t]*(\n[ \t]*){2,}/g, "\n\n").trim();
 }
 
 /**
@@ -276,8 +304,9 @@ export function renderEmail(
   siteUrl: string,
   senderName: string,
   facts?: GlobalFacts | null,
+  extra?: Record<string, string> | null,
 ): RenderedEmail {
-  const vars = varsFor(r, siteUrl, senderName, facts);
+  const vars = varsFor(r, siteUrl, senderName, facts, extra);
   const s = fill(t.subject, vars);
   const b = fill(t.body, vars);
   return {

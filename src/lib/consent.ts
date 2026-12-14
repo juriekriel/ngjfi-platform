@@ -9,10 +9,16 @@
  *
  * DRAFT — for review by counsel and the Collab before pilots.
  */
-export const CONSENT_STATEMENT_VERSION = "2026-10-v1";
+export const CONSENT_STATEMENT_VERSION = "2026-12-v2";
 
+/**
+ * v2 (migration 0070): an affirmation about every survey the organization will
+ * send — not a claim that consent has already been gathered. Each survey is
+ * then confirmed country by country, when that country's consent is in hand.
+ */
 export const CONSENT_STATEMENT: string[] = [
-  "We have obtained the consent our context requires before anyone takes this survey — including a parent's or guardian's consent for 13-to-17-year-olds wherever our law, denomination or safeguarding policy requires it.",
+  "For every survey we send, we will gather the consent our context requires before anyone takes part — including a parent's or guardian's consent for 13-to-17-year-olds wherever our law, denomination or safeguarding policy requires it.",
+  "We will confirm each survey on the platform for each country it runs in, and add a country only once we have gathered consent there.",
   "We will only share our survey links with people aged 13 or over.",
   "We will keep any consent records ourselves. We will not send them to the Jesus Following Index, and the Jesus Following Index will never ask for them.",
   "We understand that the Jesus Following Index stores answers anonymously and shows us grouped results only, never an individual's answers.",
@@ -21,7 +27,8 @@ export const CONSENT_STATEMENT: string[] = [
 /**
  * The PER-SURVEY consent statement (migration 0053): confirmed for every
  * survey sent — the organisation's default link and every room link — with
- * the details below. Same rule as above: bump the version with the wording,
+ * the details below. Since 0070 each confirmation covers the countries picked
+ * in that one confirmation, and adds them beside any already confirmed. Same rule as above: bump the version with the wording,
  * together with platform_settings.survey_consent_statement_version.
  *
  * DRAFT — for review by counsel and the Collab before pilots.

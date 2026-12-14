@@ -65,3 +65,9 @@ export function careFor(codes: string[]): { warn: CountryRule[]; block: CountryR
     block: rules.filter((r) => r.care_level === "block_until_advice"),
   };
 }
+
+/** A country code's name from the reference ("US" → "United States"); "OTHER:Name" → "Name"; unknown codes as given. */
+export function countryName(code: string): string {
+  if (code.startsWith("OTHER:")) return code.slice(6);
+  return CONSENT_COUNTRIES.find((c) => c.country_code === code)?.country ?? code;
+}
