@@ -34,6 +34,8 @@ import CommsBoard, { useCommsCount } from "@/components/console/CommsBoard";
 import Translations from "@/components/console/Translations";
 import { LANGUAGE_FIGURES } from "@/lib/translationFigures";
 import SuiteDoor, { useSuiteOrgs } from "@/components/console/SuiteDoor";
+import LaunchBoard, { useLaunchBoard } from "@/components/console/LaunchBoard";
+import { launchStage } from "@/lib/launch";
 
 /**
  * The Jesus Following Index — the authenticated engine, at every tier.
@@ -1025,6 +1027,9 @@ function AdminConsole() {
   const [section, setSection] = useState<"applications" | "surveys" | "console" | "comms" | "translations" | "suite">("surveys");
   // Door 4 (0068): administrators only; the list refuses anyone else in the database.
   const suite = useSuiteOrgs(sb);
+  // Each organization's road to launch (0071).
+  const launch = useLaunchBoard(sb);
+  const readyOrLive = (launch.orgs ?? []).filter((o) => ["ready", "collecting", "results"].includes(launchStage(o))).length;
   const applications = useApplications();
   const commsCount = useCommsCount(sb);
 
@@ -1106,9 +1111,9 @@ function AdminConsole() {
 
         <Tile
           letter="B"
-          figure={`${liveCount} live`}
+          figure={launch.orgs ? `${readyOrLive} of ${launch.orgs.length} ready` : `${liveCount} live`}
           title="Surveys out"
-          gloss="Every organization with a live campaign right now, and how it's going."
+          gloss="Every organization's road to launch: its next step, its plan, and an email written for it."
           selected={section === "surveys"}
           onClick={() => setSection("surveys")}
         />
@@ -1198,36 +1203,20 @@ function AdminConsole() {
       <Band
         letter="B"
         title="Surveys out"
-        gloss="Every organization with at least one live campaign — open it, pause it, or shut it down from here."
-        figure={`${liveCount} of ${wl?.organisations.length ?? 0} orgs`}
+        gloss="Every organization's road to its first survey: where it stands, its next step, the plan you've agreed, and an email written for it. Open, pause or shut a survey from here too."
+        figure={launch.orgs ? `${readyOrLive} of ${launch.orgs.length} ready or collecting` : `${liveCount} of ${wl?.organisations.length ?? 0} orgs`}
       >
-        {liveCount ? (
-          <Rows>
-            {(wl?.organisations ?? [])
-              .filter((o) => o.campaigns > 0)
-              .map((o) => (
-                <Row
-                  key={o.short_name}
-                  label={o.name}
-                  meta={`${o.responses.toLocaleString()} responses${o.country ? ` · ${o.country}` : ""}`}
-                >
-                  <span className="flex items-center gap-2">
-                    <StatusToggle current={o.status} onChange={(s) => setStatus(o.short_name, s)} />
-                    <Link
-                      href={`/${o.short_name}/dashboard`}
-                      className="rounded-md border border-rule-2 px-2.5 py-1 text-[12.5px] font-semibold text-ink-2 no-underline hover:border-ink hover:text-ink"
-                    >
-                      Open
-                    </Link>
-                  </span>
-                </Row>
-              ))}
-          </Rows>
-        ) : (
-          <p className="text-[15px] leading-relaxed text-ink-2">
-            No organization has a live campaign yet.
-          </p>
-        )}
+        <LaunchBoard
+          sb={sb}
+          board={launch}
+          controls={(o) =>
+            o.status === "pending" ? (
+              <span className="text-[12.5px] text-muted">Awaiting activation</span>
+            ) : (
+              <StatusToggle current={o.status as "active" | "paused" | "closed"} onChange={(st) => setStatus(o.short_name, st).then(launch.reload)} />
+            )
+          }
+        />
       </Band>
       )}
 

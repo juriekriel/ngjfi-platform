@@ -35,6 +35,11 @@
    * downstream needs to know the font swapped. See layout.tsx. */
   --font-mono: var(--font-ui);
 
+  /* The two faces, loaded in layout.tsx from @fontsource-variable (Dec 2026;
+   * before that next/font/google set these two variables). */
+  --font-ui: "Inter Tight Variable";
+  --font-serif: "Newsreader Variable";
+
   /* Ground: white, near-black ink, hairline rules. Brand Proof № 3 (Sep 2026) —
    * replaces the almanac's warm paper. See docs/PALETTE.md for the option this
    * chose and why (full warm rotation, with "up" moved off the brand colour). */

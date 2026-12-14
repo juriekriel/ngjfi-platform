@@ -22,6 +22,8 @@
     "pitch:build": "node scripts/build-pitch.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@supabase/ssr": "^0.5.1",
     "@supabase/supabase-js": "^2.45.4",
     "next": "14.2.35",

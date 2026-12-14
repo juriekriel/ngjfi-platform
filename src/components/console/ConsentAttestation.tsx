@@ -88,8 +88,9 @@ export default function ConsentAttestation({
       <p className="flex items-start gap-2 text-[14px] leading-relaxed">
         <span aria-hidden className="mt-1.5 h-2.5 w-2.5 flex-none rounded-full" style={{ background: "rgb(var(--c-green))" }} />
         <span>
-          Confirmed on {new Date(status.attested_at as string).toLocaleDateString()}. Keep your consent records with you — the
-          Index never asks for them. Each survey you send is confirmed on its own card, before its link and QR code appear.
+          Affirmed on {new Date(status.attested_at as string).toLocaleDateString()}: your organization will gather consent for every
+          survey it sends. Keep your consent records with you — the Jesus Following Index never asks for them. Each survey is then confirmed on its own
+          card, one country at a time, before its link and QR code appear; add a country whenever you have consent there.
         </span>
       </p>
     );
@@ -103,8 +104,8 @@ export default function ConsentAttestation({
       </p>
       <p className="text-[13.5px] leading-relaxed text-ink-2">
         {status.attested
-          ? "The consent statement has been updated since your organization last confirmed it. Your links keep working; please read and confirm the current version."
-          : "Your links will accept answers once an organization admin confirms the following — and then confirms each survey you send. Test links work in the meantime."}
+          ? "The consent statement has been updated since your organization last confirmed it. Your surveys keep collecting in the countries already confirmed; please read and affirm the current version before you add a country."
+          : "Affirm this once for your organization. Then confirm each survey for each country it runs in — you can add countries later, one at a time. Test links work in the meantime."}
       </p>
       <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[13.5px] leading-relaxed text-ink">
         {CONSENT_STATEMENT.map((line) => (
@@ -120,7 +121,7 @@ export default function ConsentAttestation({
               onChange={(e) => setTicked(e.target.checked)}
               className="mt-0.5 h-4 w-4 flex-none accent-[rgb(var(--c-emerald))]"
             />
-            I&apos;ve read “Why consent?”, and on behalf of my organization I confirm all of the above.
+            I&apos;ve read “Why consent?”, and on behalf of my organization I affirm that we will gather consent for all our surveys, as above.
           </label>
           <button
             type="button"
@@ -128,7 +129,7 @@ export default function ConsentAttestation({
             disabled={!ticked || busy}
             className="self-start rounded-lg bg-gradient-to-r from-emerald via-emerald-deep to-emerald-deeper px-4 py-2.5 text-[14px] font-semibold text-plate disabled:opacity-40"
           >
-            {busy ? "Confirming…" : "Confirm consent"}
+            {busy ? "Affirming…" : "Affirm for all our surveys"}
           </button>
           {err && <p className="text-[13px] text-vermillion">{err}</p>}
           <p className="text-[12px] text-muted">
