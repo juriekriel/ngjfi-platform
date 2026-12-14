@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import { Newsreader, Inter_Tight } from "next/font/google";
+// Both fonts ship inside the build from npm (Fontsource, SIL Open Font
+// License), not fetched from Google Fonts while building: in Dec 2026 Google
+// began serving font addresses next/font 14.2 can't parse, which failed every
+// build. Same faces, all their subsets (unicode-range, so a phone downloads
+// only the scripts a page uses), still self-hosted from our own origin.
+import "@fontsource-variable/inter-tight/wght.css";
+import "@fontsource-variable/newsreader/wght.css";
+import "@fontsource-variable/newsreader/wght-italic.css";
 import "./globals.css";
 import OfflineShell from "@/components/pwa/OfflineShell";
 
 /**
- * Two voices, bound once. Self-hosted by next/font — no webfont CDN round
+ * Two voices, bound once (--font-ui, --font-serif in globals.css). Self-hosted — no webfont CDN round
  * trip, which is the difference between usable and unusable on a mid-range
  * Android over 3G at a camp.
  *
@@ -18,20 +25,6 @@ import OfflineShell from "@/components/pwa/OfflineShell";
  * every existing `.tabular`/`font-mono` class keeps working without a sweep
  * of every call site — see globals.css.
  */
-const serif = Newsreader({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-serif",
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-});
-const ui = Inter_Tight({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-ui",
-  weight: ["400", "500", "600", "700"],
-});
-
 export const metadata: Metadata = {
   title: "The Jesus Following Index",
   description:
@@ -40,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${ui.variable}`}>
+    <html lang="en">
       <body>
         {children}
         <OfflineShell />
