@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Footer, GradientRule, LOGO_TAGLINE, Masthead, RisingRule } from "@/components/site/Chrome";
+import { Footer, GOAL_LINE, GradientRule, LOGO_TAGLINE, Masthead, RisingRule } from "@/components/site/Chrome";
 import { J12Grid } from "@/components/index/Figures";
 import J12Journey from "@/components/index/J12Journey";
 import { AGE_RANGE, WELCOME_MINUTES } from "@/lib/instrument";
@@ -11,13 +11,19 @@ import { CaveatMark, CountryCaveat } from "@/components/site/CountryCaveat";
  * Short, visual, to the point. One scroll:
  *
  *   A  Hero — the question, one line on what it does, and exactly two
- *      buttons: Join and Learn More. A picture of the whole loop beside it
- *      (their phone → your results), drawn with no figures at all.
+ *      buttons: Join and Learn More. A photo beside it, with the results
+ *      card (no figures) laid over its corner.
+ *   A2 Who turns up / what's underneath — two photos side by side.
  *   B  How it serves you — three pictures: share a link, they answer,
  *      you see what's underneath.
  *   C  The J12 — the model as an interactive picture.
  *   D  What you get — four short promises.
- *   E  Footer.
+ *   E  The goal line over an open Bible. No buttons.
+ *   F  Footer.
+ *
+ * Photos: free Pexels images (jibarofoto, Phael), cropped and saved as small
+ * WebP files in public/images/landing — no image service, so they stay fast
+ * on a cheap phone. Below-the-fold photos load lazily.
  *
  * Join and Learn More appear ONCE on the page body (the masthead keeps its
  * own Join and Sign in). The longer steps list and the survey-in-a-phone now
@@ -97,6 +103,31 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ── A2 · who turns up / what's underneath ───────────────── */}
+        <section aria-label="Who turns up, and what's underneath" className="mx-auto max-w-6xl px-5 pt-14 sm:px-8">
+          <div className="grid gap-4 md:h-[460px] md:grid-cols-[1.5fr_1fr]">
+            <PhotoCard
+              name="gathering"
+              widths={[800, 1400]}
+              ratio="aspect-[3/2]"
+              sizes="(min-width: 768px) 60vw, 100vw"
+              alt="A crowd gathered in an arena, hands raised, as a group prays on the stage"
+              label="What we usually count"
+              line="Who turns up."
+            />
+            <PhotoCard
+              name="prayer"
+              widths={[640, 1000]}
+              ratio="aspect-[4/3]"
+              sizes="(min-width: 768px) 40vw, 100vw"
+              alt="A young woman with red hair praying, eyes closed, hands together"
+              label="What the survey shows"
+              line="What's underneath."
+              accent
+            />
+          </div>
+        </section>
+
         <div className="mx-auto max-w-5xl px-5">
           {/* ── B · how it serves you ──────────────────────────────── */}
           <section aria-labelledby="serves-heading" className="py-14">
@@ -145,6 +176,22 @@ export default function Home() {
             <CountryCaveat className="mt-6" />
           </section>
         </div>
+
+        {/* ── E · the goal, over an open Bible ───────────────────── */}
+        <section aria-label="The goal" className="relative isolate overflow-hidden bg-ink">
+          <Photo
+            name="scripture"
+            widths={[960, 1800]}
+            sizes="100vw"
+            alt=""
+            className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60"
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/20" />
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+            <p className="figcap !text-paper/70">The goal</p>
+            <p className="mt-3 max-w-[30rem] text-[28px] font-bold leading-tight tracking-tight text-paper sm:text-[36px]">{GOAL_LINE}</p>
+          </div>
+        </section>
       </main>
 
       <Footer />
@@ -153,53 +200,94 @@ export default function Home() {
 }
 
 /**
- * The hero picture: the whole loop at a glance — a phone with a question on
- * it, flowing into a dashboard that shows the J12. Deliberately no numbers,
- * real or invented: it's a picture of what happens, not a result.
+ * The hero picture: a young person, photographed from below against open sky
+ * (the brand's coral and blue are already in it), with the results card laid
+ * over its corner. The card shows the J12 mark only — no numbers, real or
+ * invented: it's a picture of what you get, not a result.
  */
 function HeroPicture() {
   return (
-    <div aria-hidden className="relative mx-auto mb-8 w-full max-w-[460px] md:mb-0">
-      {/* dashboard card */}
-      <div className="ml-auto w-[82%] rounded-2xl border border-rule bg-plate p-5 shadow-lg">
+    <div className="relative mx-auto mb-10 w-full max-w-[440px] md:mb-0">
+      <Photo
+        name="hero-young-person"
+        widths={[640, 1000]}
+        sizes="(min-width: 768px) 440px, 90vw"
+        alt="A young man photographed from below against a blue sky"
+        eager
+        className="ml-auto block aspect-[4/5] w-[86%] rounded-3xl object-cover shadow-lg"
+      />
+      <div aria-hidden className="absolute -bottom-10 left-0 w-[52%] rounded-2xl border border-rule bg-plate p-4 shadow-xl md:-left-10">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald" />
-          <span className="h-2 w-24 rounded-full bg-rule" />
-          <span className="ml-auto h-2 w-10 rounded-full bg-rule" />
+          <span className="h-2 w-2 rounded-full bg-emerald" />
+          <span className="h-1.5 w-16 rounded-full bg-rule" />
         </div>
-        <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">Your results</p>
-        <J12Grid className="mt-3 w-full [&_figcaption]:hidden" />
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          <span className="h-1.5 rounded-full bg-rule" />
-          <span className="h-1.5 rounded-full bg-rule" />
-          <span className="h-1.5 rounded-full bg-rule" />
-        </div>
+        <p className="mt-3 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">Your results</p>
+        <J12Grid className="mt-2 w-full [&_figcaption]:hidden" />
       </div>
-
-      {/* phone */}
-      <div className="absolute -bottom-8 left-0 w-[40%] max-w-[170px] rounded-[1.6rem] border-[5px] border-ink bg-plate p-3 shadow-xl">
-        <span className="mx-auto block h-1 w-8 rounded-full bg-rule" />
-        <span className="mt-3 block h-1 w-full rounded-full bg-paper-deep">
-          <span className="block h-1 w-1/2 rounded-full bg-emerald" />
-        </span>
-        <span className="mt-3 block h-2 w-[90%] rounded-full bg-ink/80" />
-        <span className="mt-1.5 block h-2 w-[60%] rounded-full bg-ink/80" />
-        <div className="mt-2.5 grid gap-1.5">
-          {[0, 1, 2, 3].map((i) => (
-            <span
-              key={i}
-              className={`block h-4 rounded-md border ${i === 2 ? "border-emerald bg-emerald/15" : "border-rule bg-plate"}`}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* the flow between them */}
-      <svg viewBox="0 0 100 60" className="absolute bottom-[18%] left-[30%] w-[22%]" fill="none">
-        <path d="M 4 50 C 30 50, 50 20, 92 10" stroke="rgb(var(--c-emerald))" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" />
-        <path d="M 82 4 L 94 9 L 86 19" stroke="rgb(var(--c-emerald))" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
     </div>
+  );
+}
+
+/** A photo from public/images/landing, as a small WebP srcset (no image service). */
+function Photo({
+  name,
+  widths,
+  sizes,
+  alt,
+  className = "",
+  eager = false,
+}: {
+  name: string;
+  widths: number[];
+  sizes: string;
+  alt: string;
+  className?: string;
+  eager?: boolean;
+}) {
+  const src = (w: number) => `/images/landing/${name}-${w}.webp`;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src(widths[0])}
+      srcSet={widths.map((w) => `${src(w)} ${w}w`).join(", ")}
+      sizes={sizes}
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      className={className}
+    />
+  );
+}
+
+/** A photo with a short line laid over its foot. */
+function PhotoCard({
+  name,
+  widths,
+  ratio,
+  sizes,
+  alt,
+  label,
+  line,
+  accent = false,
+}: {
+  name: string;
+  widths: number[];
+  /** A Tailwind aspect class for phones; on wider screens the row sets the height. */
+  ratio: string;
+  sizes: string;
+  alt: string;
+  label: string;
+  line: string;
+  accent?: boolean;
+}) {
+  return (
+    <figure className={`relative overflow-hidden rounded-3xl bg-ink md:aspect-auto md:h-full ${ratio}`}>
+      <Photo name={name} widths={widths} sizes={sizes} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
+      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent p-6 pt-20">
+        <span className={`block text-[12px] font-semibold uppercase tracking-[0.14em] ${accent ? "text-emerald" : "text-paper/75"}`}>{label}</span>
+        <span className="mt-1 block text-[26px] font-bold leading-tight tracking-tight text-paper sm:text-[30px]">{line}</span>
+      </figcaption>
+    </figure>
   );
 }
 
