@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Footer, GradientRule, Masthead } from "@/components/site/Chrome";
 import Guarantees from "./Guarantees";
+import PitchDocs from "@/components/site/PitchDocs";
 import { itemSetMinutes } from "@/lib/instrument";
 import { BranchDiagram, Matrix, Plate } from "@/components/index/Figures";
 
@@ -147,6 +148,9 @@ export default function LearnPage() {
             ))}
           </div>
         </section>
+
+        {/* the pitch documents (moved here from the front page, Dec 2026) */}
+        <PitchDocs />
       </main>
       <Footer />
     </>

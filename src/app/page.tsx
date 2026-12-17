@@ -1,52 +1,59 @@
 import Link from "next/link";
 import { Footer, GradientRule, LOGO_TAGLINE, Masthead, RisingRule } from "@/components/site/Chrome";
-import PitchDocs from "@/components/site/PitchDocs";
-import SeeADemoCard from "@/components/site/SeeADemoCard";
-import HeroBenefits from "@/components/site/HeroBenefits";
+import { J12Grid } from "@/components/index/Figures";
 import J12Journey from "@/components/index/J12Journey";
-import { LazySurveyDemo } from "@/components/site/HomeLazy";
 import { AGE_RANGE, WELCOME_MINUTES } from "@/lib/instrument";
 import { CaveatMark, CountryCaveat } from "@/components/site/CountryCaveat";
 
 /**
- * jfindx.org — the front page. One scroll, top to bottom (Oct 2026):
+ * jfindx.org — the front page, as a website landing page (Dec 2026).
  *
- *   A  Hero — what it is, that it's free and available now (said in the
- *      text, not as a benefit tile), the benefits,
- *      and two doors: set up your survey, or try the survey yourself.
- *   B  The J12 journey — the model as an interactive picture.
- *   C  Try it yourself — the real survey in a phone, beside five steps.
- *   D  Pitch documents — the PDFs to take to leaders.
- *   E  Footer — built by the Collab · Our story · Privacy · Terms · Consent.
+ * Short, visual, to the point. One scroll:
  *
- * Round 4 (Oct 2026): the Jesus Following Index name and mark throughout; the J12
- * drawn as the real mark with details on hover; "Safe for under-18s" off the
- * benefits (consent lives in the footer and /resources/consent).
- * Round 4b: everything demo — the three sample ministries and the global
- * view — lives on /see-a-demo ("See a Demo" in the nav). The front page shows
- * no figures at all, real or invented; the hero card is only a door.
+ *   A  Hero — the question, one line on what it does, and exactly two
+ *      buttons: Join and Learn More. A picture of the whole loop beside it
+ *      (their phone → your results), drawn with no figures at all.
+ *   B  How it serves you — three pictures: share a link, they answer,
+ *      you see what's underneath.
+ *   C  The J12 — the model as an interactive picture.
+ *   D  What you get — four short promises.
+ *   E  Footer.
  *
- * Built on Miguel's edit list (headline + steps, benefits first, fewer words
- * and more pictures, preview the questions) with Ulrich's direction. Copy
- * follows the watch-outs: results BELONG to your ministry, answers are
- * anonymous to everyone (including you), comparisons appear as your area
- * grows — never a promise of a benchmark that doesn't exist yet.
+ * Join and Learn More appear ONCE on the page body (the masthead keeps its
+ * own Join and Sign in). The longer steps list and the survey-in-a-phone now
+ * live on /tour, and the pitch documents on /learn, so this page stays short.
+ *
+ * Still true from earlier rounds: no figures on the front page, real or
+ * invented; answers anonymous to everyone, including the ministry; country
+ * comparisons only once enough people there have taken part.
  */
-// Round 5: shown as headings only (HeroBenefits), each line appearing on hover/tap.
-const BENEFITS: { t: string; d: string }[] = [
-  { t: "Anonymous", d: "No one, including you, sees an individual's answers." },
-  { t: "Your brand", d: "Your logo, your color, your words." },
-  { t: "Live results", d: "Your dashboard updates with every response, and the data belongs to your ministry." },
-  { t: "Compare your results", d: "Once enough people in your country take part, see your results beside theirs. Never a verdict on the country." },
-  { t: "See Jesus-following in the next generation", d: "Both locally and globally." },
+
+const LOOP: { k: string; t: string; d: string; icon: React.ReactNode }[] = [
+  {
+    k: "01",
+    t: "Share one link",
+    d: "Set it up under your name in a couple of minutes. Share the link or QR code at youth group, camp, or in a group chat.",
+    icon: <IconLink />,
+  },
+  {
+    k: "02",
+    t: "They answer, anonymously",
+    d: `About ${WELCOME_MINUTES} minutes on any phone. No names, no emails, no one sees an individual's answers.`,
+    icon: <IconPhone />,
+  },
+  {
+    k: "03",
+    t: "You see what's underneath",
+    d: "Your dashboard fills in as answers arrive: who believes, who's growing, and who's helping someone else follow Jesus.",
+    icon: <IconChart />,
+  },
 ];
 
-const STEPS: { t: string; d: string }[] = [
-  { t: "Join", d: "It takes just two minutes." },
-  { t: "Make it yours", d: "Add your own logo and color, and create your first survey link." },
-  { t: "Share it with your young people", d: "Use the link or QR code to share it with your youth group, camp, or even in a group chat." },
-  { t: "See your results", d: "Your dashboard fills in as answers arrive, showing group results only, never one person's answers." },
-  { t: "Compare and plan", d: "Once enough people in your country have taken part, see your results beside theirs." },
+const PROMISES: { t: string; d: string; caveat?: boolean }[] = [
+  { t: "Anonymous", d: "Group results only. Never one person's answers." },
+  { t: "Your brand", d: "Your logo, your color, your words." },
+  { t: "Your data", d: "Results belong to your ministry." },
+  { t: "Compare", d: "See your results beside your country's as more people take part.", caveat: true },
 ];
 
 export default function Home() {
@@ -54,106 +61,172 @@ export default function Home() {
     <>
       <Masthead />
 
-      <main className="mx-auto max-w-5xl px-5">
+      <main>
         {/* ── A · hero ─────────────────────────────────────────────── */}
-        <section className="grid gap-10 pt-12 md:grid-cols-[1.45fr_1fr] md:gap-14">
-          {/* Round 7: the left column is a flex column, and the benefits fill
-              what's left of it, so it ends level with the See a Demo card. */}
-          <div className="flex flex-col">
-            <h1 className="wordmark text-[42px] leading-[0.98] tracking-tight sm:text-[56px]">
-              The <span className="italic">Jesus</span> Following Index
-            </h1>
-            <RisingRule className="mt-3 h-6 w-full max-w-[460px]" />
-            <p className="mt-1 text-[15px] text-ink-2">{LOGO_TAGLINE}</p>
-
-            <p className="mt-8 text-[24px] font-semibold leading-snug text-ink">
-              Do you know where your young people are with Jesus?
-            </p>
-            <p className="mt-3 max-w-measure text-[18px] leading-relaxed text-ink-2">
-              Most of us count who turns up. The Jesus Following Index shows what&apos;s underneath: who believes, who&apos;s growing,
-              and who&apos;s helping someone else follow Jesus. Your young people{AGE_RANGE ? <> (aged {AGE_RANGE})</> : null} answer
-              anonymously, on any phone, in about {WELCOME_MINUTES} minutes. You set it up, share a link, and see the results.
-              Free to join and free to run, permanently.
-            </p>
-
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="/join"
-                className="rounded-lg border-2 border-emerald bg-emerald px-5 py-3 text-[14px] font-semibold text-plate no-underline hover:bg-emerald-deep"
-              >
-                Join the Jesus Following Index →
-              </Link>
-              <a
-                href="#try"
-                className="rounded-lg border border-ink px-5 py-3 text-[14px] font-semibold text-ink no-underline hover:bg-ink hover:text-paper"
-              >
-                Try the survey yourself ↓
-              </a>
-            </div>
-
-            <HeroBenefits items={BENEFITS} className="mt-10 flex-1" />
-          </div>
-
-          <aside className="flex">
-            <SeeADemoCard className="mx-auto w-full max-w-[340px]" />
-          </aside>
-
-        </section>
-
-        {/* ── B · the J12 journey ─────────────────────────────────── */}
-        <J12Journey />
-
-        {/* ── C · try it yourself ─────────────────────────────────── */}
-        <section id="try" aria-labelledby="try-heading" className="scroll-mt-6 py-12">
-          <GradientRule className="mb-10" />
-          <p className="figcap">How it works</p>
-          <h2 id="try-heading" className="mt-2 text-[28px] font-bold leading-tight tracking-tight sm:text-[32px]">Five steps for you. One survey for them.</h2>
-          <p className="mt-3 max-w-measure text-[16.5px] leading-relaxed text-ink-2">
-            The steps are what you do. The phone is the real survey your young people answer: try it yourself, nothing you tap is saved.
-          </p>
-          <div className="mt-8 grid items-center gap-10 md:grid-cols-[1fr_400px] md:gap-14">
+        <section className="relative overflow-hidden border-b border-rule bg-paper-deep/60">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1.15fr_1fr] md:py-20">
             <div>
-              <ol className="flex flex-col gap-5">
-                {STEPS.map((s, i) => (
-                  <li key={s.t} className="flex gap-4">
-                    <span className="tabular flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[15px] font-semibold text-paper">
-                      {i + 1}
-                    </span>
-                    <span>
-                      <span className="block text-[17px] font-bold text-ink">
-                        {s.t}
-                        {s.t === "Compare and plan" && <CaveatMark />}
-                      </span>
-                      <span className="block text-[15px] leading-relaxed text-ink-2">{s.d}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <CountryCaveat className="mt-6" />
+              <p className="figcap">The Jesus Following Index · {LOGO_TAGLINE}</p>
+              <h1 className="mt-4 text-[40px] font-bold leading-[1.04] tracking-tight text-ink sm:text-[56px]">
+                Do you know where your young people are with Jesus?
+              </h1>
+              <RisingRule className="mt-5 h-6 w-full max-w-[420px]" />
+              <p className="mt-5 max-w-[34rem] text-[19px] leading-relaxed text-ink-2">
+                Most of us count who turns up. The Jesus Following Index shows what&apos;s underneath, in one short, anonymous survey
+                your young people{AGE_RANGE ? <> (aged {AGE_RANGE})</> : null} answer on their phones. Free to join and free to run,
+                permanently.
+              </p>
+
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/join"
-                  className="rounded-lg border-2 border-emerald bg-emerald px-5 py-3 text-[14px] font-semibold text-plate no-underline hover:bg-emerald-deep"
+                  className="rounded-lg border-2 border-emerald bg-emerald px-6 py-3.5 text-[15px] font-semibold text-plate no-underline hover:bg-emerald-deep"
                 >
                   Join the Jesus Following Index →
                 </Link>
-                <Link href="/tour" className="rounded-lg border border-ink px-5 py-3 text-[14px] font-semibold text-ink no-underline hover:bg-ink hover:text-paper">
-                  How does it work? →
+                <Link
+                  href="/learn"
+                  className="rounded-lg border-2 border-ink bg-plate px-6 py-3.5 text-[15px] font-semibold text-ink no-underline hover:bg-ink hover:text-paper"
+                >
+                  Learn More
                 </Link>
               </div>
             </div>
-            <div className="flex flex-col items-center">
-              <p className="figcap mb-3">What your young people see</p>
-              <LazySurveyDemo large />
-            </div>
+
+            <HeroPicture />
           </div>
         </section>
 
-        {/* ── D · pitch documents ─────────────────────────────────── */}
-        <PitchDocs />
+        <div className="mx-auto max-w-5xl px-5">
+          {/* ── B · how it serves you ──────────────────────────────── */}
+          <section aria-labelledby="serves-heading" className="py-14">
+            <p className="figcap">How it serves you</p>
+            <h2 id="serves-heading" className="mt-2 text-[28px] font-bold leading-tight tracking-tight sm:text-[34px]">
+              One link out. A clear picture back.
+            </h2>
+            <ol className="mt-9 grid gap-5 md:grid-cols-3">
+              {LOOP.map((s) => (
+                <li key={s.k} className="flex flex-col rounded-2xl border border-rule bg-plate p-6 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald to-violet text-plate">
+                      {s.icon}
+                    </span>
+                    <span className="tabular text-[13px] tracking-[0.14em] text-muted">{s.k}</span>
+                  </div>
+                  <h3 className="mt-5 text-[20px] font-bold leading-snug text-ink">{s.t}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.d}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* ── C · the J12 ────────────────────────────────────────── */}
+          <J12Journey />
+
+          {/* ── D · what you get ───────────────────────────────────── */}
+          <section aria-labelledby="promises-heading" className="pb-16 pt-4">
+            <GradientRule className="mb-10" />
+            <p className="figcap">What you get</p>
+            <h2 id="promises-heading" className="mt-2 text-[28px] font-bold leading-tight tracking-tight sm:text-[34px]">
+              Built for ministries. Anonymous for young people.
+            </h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {PROMISES.map((p) => (
+                <li key={p.t} className="rounded-2xl border border-rule bg-plate p-5">
+                  <span aria-hidden className="block h-1 w-10 rounded-full bg-gradient-to-r from-emerald to-violet" />
+                  <p className="mt-4 text-[18px] font-bold text-ink">
+                    {p.t}
+                    {p.caveat && <CaveatMark />}
+                  </p>
+                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-2">{p.d}</p>
+                </li>
+              ))}
+            </ul>
+            <CountryCaveat className="mt-6" />
+          </section>
+        </div>
       </main>
 
       <Footer />
     </>
+  );
+}
+
+/**
+ * The hero picture: the whole loop at a glance — a phone with a question on
+ * it, flowing into a dashboard that shows the J12. Deliberately no numbers,
+ * real or invented: it's a picture of what happens, not a result.
+ */
+function HeroPicture() {
+  return (
+    <div aria-hidden className="relative mx-auto mb-8 w-full max-w-[460px] md:mb-0">
+      {/* dashboard card */}
+      <div className="ml-auto w-[82%] rounded-2xl border border-rule bg-plate p-5 shadow-lg">
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald" />
+          <span className="h-2 w-24 rounded-full bg-rule" />
+          <span className="ml-auto h-2 w-10 rounded-full bg-rule" />
+        </div>
+        <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">Your results</p>
+        <J12Grid className="mt-3 w-full [&_figcaption]:hidden" />
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          <span className="h-1.5 rounded-full bg-rule" />
+          <span className="h-1.5 rounded-full bg-rule" />
+          <span className="h-1.5 rounded-full bg-rule" />
+        </div>
+      </div>
+
+      {/* phone */}
+      <div className="absolute -bottom-8 left-0 w-[40%] max-w-[170px] rounded-[1.6rem] border-[5px] border-ink bg-plate p-3 shadow-xl">
+        <span className="mx-auto block h-1 w-8 rounded-full bg-rule" />
+        <span className="mt-3 block h-1 w-full rounded-full bg-paper-deep">
+          <span className="block h-1 w-1/2 rounded-full bg-emerald" />
+        </span>
+        <span className="mt-3 block h-2 w-[90%] rounded-full bg-ink/80" />
+        <span className="mt-1.5 block h-2 w-[60%] rounded-full bg-ink/80" />
+        <div className="mt-2.5 grid gap-1.5">
+          {[0, 1, 2, 3].map((i) => (
+            <span
+              key={i}
+              className={`block h-4 rounded-md border ${i === 2 ? "border-emerald bg-emerald/15" : "border-rule bg-plate"}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* the flow between them */}
+      <svg viewBox="0 0 100 60" className="absolute bottom-[18%] left-[30%] w-[22%]" fill="none">
+        <path d="M 4 50 C 30 50, 50 20, 92 10" stroke="rgb(var(--c-emerald))" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" />
+        <path d="M 82 4 L 94 9 L 86 19" stroke="rgb(var(--c-emerald))" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+  );
+}
+
+function IconLink() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+      <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+    </svg>
+  );
+}
+
+function IconPhone() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="6" y="2" width="12" height="20" rx="2.5" />
+      <path d="M9.5 9.5l1.8 1.8 3.5-3.6" />
+      <path d="M11 18h2" />
+    </svg>
+  );
+}
+
+function IconChart() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M3 3v18h18" />
+      <path d="M7 15l4-4 3 3 6-7" />
+    </svg>
   );
 }
