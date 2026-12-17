@@ -9,6 +9,8 @@ import { EMERALD, INK, MUTED } from "@/lib/model";
  */
 export const LOGO_TAGLINE = "a global measure of Jesus-following";
 /** The Collab's goal as a sentence — the footer line and the app description; not repeated as a banner. */
+/** The Collab's own website — the masthead's "About the Collab" tab and the footer credit. */
+export const COLLAB_URL = "https://nextgencollab.global";
 export const GOAL_LINE = "To see every young person have a real opportunity to follow Jesus by 2033.";
 
 /**
@@ -36,6 +38,14 @@ export function Masthead({ edition }: { edition?: string }) {
         <nav className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
           <NavLink href="/learn">What is the Jesus Following Index?</NavLink>
           <NavLink href="/see-a-demo">See a Demo</NavLink>
+          <a
+            href={COLLAB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[14.5px] font-medium text-ink-2 no-underline hover:text-ink"
+          >
+            About the Next Gen Global Collab ↗
+          </a>
           <Link
             href="/access"
             className="rounded-lg bg-gradient-to-r from-violet via-violet-deep to-violet-deeper px-4 py-2 text-[14px] font-semibold text-plate no-underline hover:opacity-90"
@@ -79,7 +89,7 @@ export function Footer() {
         <p className="text-[13px] text-ink-2">
           Built by the{" "}
           <a
-            href="https://nextgencollab.global"
+            href={COLLAB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-ink underline decoration-rule-2 underline-offset-2 hover:decoration-ink"
@@ -90,6 +100,7 @@ export function Footer() {
         </p>
         <nav aria-label="About the Jesus Following Index" className="flex flex-wrap gap-4 text-[13px] sm:ml-auto">
           {[
+            ["/churches", "For churches"],
             ["/our-story", "Our story"],
             ["/privacy", "Privacy"],
             ["/terms", "Terms"],

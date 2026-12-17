@@ -22,11 +22,12 @@ test("the name is the Jesus Following Index everywhere a person reads it", () =>
   assert.match(read("src/app/manifest.ts"), /short_name: "Jesus Following Index"/);
 });
 
-test("the front page: no under-18s tile, no figures, a door to the demo", () => {
+test("the front page: no under-18s tile, no figures; the demo is a tab in the nav", () => {
   const home = read("src/app/page.tsx");
   assert.ok(!code(home).includes('t: "Safe for under-18s"'), "no under-18s benefit tile");
   assert.ok(!/from "@\/lib\/sample"/.test(home + read("src/components/site/SeeADemoCard.tsx")), "no sample figures on the front page");
-  assert.match(home, /<SeeADemoCard/);
+  // Dec 2026: the landing page keeps one Join and one Learn More; the demo is reached from the nav.
+  assert.match(read("src/components/site/Chrome.tsx"), /href="\/see-a-demo">See a Demo</);
   for (const v of ["ministry", "organization", "church"]) assert.match(read("src/components/site/SeeADemoCard.tsx"), new RegExp(`view: "${v}"`));
 });
 
@@ -71,7 +72,7 @@ test("the J12 is the real mark, and reads its questions from the instrument", ()
 test("the pitch documents exist, and the demo route is reserved", () => {
   const docs = read("src/components/site/PitchDocs.tsx");
   const hrefs = [...docs.matchAll(/href: "(\/share\/[^"]+)"/g)].map((m) => m[1]);
-  assert.equal(hrefs.length, 3);
+  assert.equal(hrefs.length, 4, "three pitch documents plus the church pitch (Dec 2026)");
   for (const h of hrefs) assert.ok(existsSync(`public${h}`), `${h} is built (python3 scripts/build-share-docs.py)`);
   assert.match(read("supabase/migrations/0057_see_a_demo_short_name.sql"), /\('see-a-demo'/);
 });

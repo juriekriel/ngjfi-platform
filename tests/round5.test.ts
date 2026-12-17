@@ -10,26 +10,12 @@ import { readFileSync } from "node:fs";
 const read = (p: string) => readFileSync(p, "utf8");
 const visible = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
 
-test("benefits: headings only, context on hover, under the hero buttons", () => {
+test("the front page's promises are short tiles, with the caveat beside Compare", () => {
+  // Dec 2026: the hover benefits column gave way to four short promise tiles
+  // under the J12, so the landing page reads at a glance.
   const home = read("src/app/page.tsx");
-  const order = ["Try the survey yourself", "<HeroBenefits", "<SeeADemoCard"].map((m) => home.indexOf(m));
-  order.forEach((i, k) => assert.ok(i > 0, `marker ${k}`));
-  assert.deepEqual([...order].sort((a, b) => a - b), order, "benefits sit under the two buttons, in the left column (round 7)");
-  const b = read("src/components/site/HeroBenefits.tsx");
-  assert.match(b, /Why use the Jesus Following Index\?/);
-  assert.match(b, /ways this serves you:/);
-  assert.match(b, /onMouseEnter/);
-  assert.match(b, /sr-only/, "the context is still read out without hovering");
-  // Round 7: stacked vertically, filling the left column so it ends level
-  // with the See a Demo card (which stretches to the same row height).
-  assert.match(home, /<HeroBenefits items=\{BENEFITS\} className="mt-10 flex-1" \/>/);
-  assert.match(home, /<div className="flex flex-col">/);
-  assert.match(b, /grid flex-1 auto-rows-fr/);
-  assert.ok(!/md:grid-cols-5/.test(b), "no longer a horizontal row");
-  assert.match(read("src/components/site/SeeADemoCard.tsx"), /flex h-full flex-col/);
-  assert.match(b, /style=\{on \? GRADIENT_EDGE : PLAIN_EDGE\}/);
-  // The edge itself is shared with the console tiles (Oct 2026), so it lives in Chrome.
-  assert.match(b, /import \{ GRADIENT_EDGE, PLAIN_EDGE \} from "@\/components\/site\/Chrome"/);
+  for (const t of ["Anonymous", "Your brand", "Your data", "Compare"]) assert.match(home, new RegExp(`t: "${t}"`));
+  assert.match(home, /p\.caveat && <CaveatMark \/>/);
   assert.match(read("src/components/site/Chrome.tsx"), /linear-gradient\(135deg, rgb\(var\(--c-emerald\)\), rgb\(var\(--c-violet\)\)\) border-box/);
 });
 

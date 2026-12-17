@@ -1,9 +1,12 @@
 """
-Builds the three shareable Jesus Following Index documents (front page "Pitch
+Builds the four shareable Jesus Following Index documents (front page "Pitch
 documents" and the dashboard's "Share about the Jesus Following Index"):
   public/share/JesusIndex-leadership-pitch.pdf  (16:9 deck)
   public/share/JesusIndex-two-pager.pdf         (16:9, 2 pages)
   public/share/JesusIndex-pitch-and-demo.pdf    (16:9 deck)
+  public/share/JesusIndex-church-pitch.pdf      (16:9 deck, Dec 2026 — the church
+                                                 year comes from src/data/church-rhythm.json,
+                                                 the same file the /churches page reads)
 
 Style: the DFW pilot deck (Oct 2026) — Inter Tight heavy headlines, dark cover
 and closing slides, coral → violet as the one gradient, rounded cards, tracked
@@ -516,6 +519,29 @@ def two_pager():
           </tr></table></div></div>''')
     return d.write("JesusIndex-two-pager.pdf", "The Jesus Following Index — what it is and how it works")
 
+RHYTHM = json.loads((ROOT / "src/data/church-rhythm.json").read_text())["steps"]
+
+def church_year(d):
+    cards = "".join(
+        f'<div class="card" style="min-height:210px;padding:24px 26px"><div class="k" style="font-family:\'JetBrains Mono\';font-size:16px;color:#a8360b">{n:02d} &middot; {e(s["when"])}</div>'
+        f'<h3 style="margin-top:8px">{e(s["title"])}</h3><p style="font-size:17.5px">{e(s["body"])}</p></div>'
+        for n, s in enumerate(RHYTHM, 1))
+    d.add(f'''<div class="eyebrow">The church year</div>
+      <h1 class="md" style="margin-top:18px">Six steps. Once a year.</h1>
+      <div class="grid3" style="margin-top:28px">{cards}</div>''')
+
+def church():
+    d = Deck("The Jesus Following Index · For churches")
+    cover(d, 'Know where your young people are <span class="hl">with Jesus.</span>',
+          "Not just who came on Sunday. One short, anonymous survey under your church&rsquo;s name, read together by your leaders, once a year.",
+          "Church pitch", "For pastors, youth leaders and elders · jfindx.org/churches")
+    opportunity(d, who="Your church loves its young people"); what_is(d); j12(d); safe(d); church_year(d)
+    invite(d, [("Join, free.", "One minute at jfindx.org/join: your church email, church name, your role."),
+               ("Set up your page.", "Your church&rsquo;s logo, color and welcome; confirm consent."),
+               ("Pick your survey night.", "A youth night or a Sunday. Results appear as they answer.")])
+    goal(d)
+    return d.write("JesusIndex-church-pitch.pdf", "The Jesus Following Index — for churches")
+
 if __name__ == "__main__":
-    counts = {"leadership": leadership(), "two_pager": two_pager(), "demo": demo_guide()}
+    counts = {"leadership": leadership(), "two_pager": two_pager(), "demo": demo_guide(), "church": church()}
     print(counts)

@@ -23,6 +23,12 @@ export const PITCH_DOCS = [
     body: "The three questions and four tiers, what a young person answers, what your ministry sees, and how answers stay anonymous. Specifically written for a board or partner.",
   },
   {
+    href: "/share/JesusIndex-church-pitch.pdf",
+    kicker: "Church pitch · PDF",
+    title: "For your pastor and elders",
+    body: "Why a local church would use it, what it keeps safe, and the six steps of the church year with it.",
+  },
+  {
     href: "/share/JesusIndex-pitch-and-demo.pdf",
     kicker: "Pitch & demo guide · 10 slides · PDF",
     title: "Walk someone through it",

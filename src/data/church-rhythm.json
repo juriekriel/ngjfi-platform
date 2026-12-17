@@ -1,0 +1,35 @@
+{
+  "$comment": "The church year with the Jesus Following Index (Dec 2026). One source for the /churches page (src/app/churches/page.tsx) and the church pitch PDF (scripts/build-share-docs.py) — edit here and both follow. Only what the platform actually does: no figures, no promises of benchmarks.",
+  "steps": [
+    {
+      "when": "Before the season",
+      "title": "Decide why, together",
+      "body": "The pastor and youth leader agree on the one question they most want answered about their young people. Join and set up your page under your church's name, logo and color."
+    },
+    {
+      "when": "Two weeks before",
+      "title": "Tell parents",
+      "body": "For 13–17s, your church gathers and holds parental consent, under your own rules. The consent guide has a parent letter, a form and a script you can use."
+    },
+    {
+      "when": "Survey night",
+      "title": "Ask on a youth night or Sunday",
+      "body": "Share the link or QR code. Each young person answers on their own phone, anonymously, in a few minutes. No names, no emails."
+    },
+    {
+      "when": "The week after",
+      "title": "Read it together",
+      "body": "Pastor, youth team and elders read the dashboard together: group results only, never one person's answers. Where the numbers drop between stages is where to focus."
+    },
+    {
+      "when": "The season ahead",
+      "title": "Choose one focus",
+      "body": "Pick one thing to grow this year: if many believe but few share their faith, plan for that. Stuck on what it means? Ask a Collab facilitator from the dashboard."
+    },
+    {
+      "when": "Same time next year",
+      "title": "Ask again",
+      "body": "Run the same survey at the same point in your year and see what has grown."
+    }
+  ]
+}
