@@ -567,6 +567,9 @@ function CollabConsole() {
           gloss="Every organization taking part in the live space. A roster, not a reading — no scores and no per-organization figures here."
           figure={`${orgs.length} total`}
         >
+          <Link href="/build/pitch" className="mb-4 inline-block rounded-lg border border-rule-2 px-4 py-2.5 text-[14px] font-semibold text-ink no-underline hover:border-ink">
+            Pitch engine — a pitch for one organization, in its language →
+          </Link>
           {orgs.length ? (
             <Rows>
               {orgs.map((o) => (
@@ -920,6 +923,9 @@ function PlatformControls({ wl, onChanged }: { wl: Worklist | null; onChanged: (
           </p>
           <Link href="/build/instrument" className="mt-2 inline-block text-[13px] font-semibold text-violet-deeper no-underline hover:underline">
             Open the instrument →
+          </Link>
+          <Link href="/build/pitch" className="mt-2 block text-[13px] font-semibold text-violet-deeper no-underline hover:underline">
+            Open the pitch engine →
           </Link>
           {wl && (
             <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-rule pt-4">

@@ -72,7 +72,7 @@ test("the J12 is the real mark, and reads its questions from the instrument", ()
 test("the pitch documents exist, and the demo route is reserved", () => {
   const docs = read("src/components/site/PitchDocs.tsx");
   const hrefs = [...docs.matchAll(/href: "(\/share\/[^"]+)"/g)].map((m) => m[1]);
-  assert.equal(hrefs.length, 3);
+  assert.equal(hrefs.length, 4, "three pitch documents plus the church pitch (Dec 2026)");
   for (const h of hrefs) assert.ok(existsSync(`public${h}`), `${h} is built (python3 scripts/build-share-docs.py)`);
   assert.match(read("supabase/migrations/0057_see_a_demo_short_name.sql"), /\('see-a-demo'/);
 });

@@ -100,6 +100,7 @@ export function Footer() {
         </p>
         <nav aria-label="About the Jesus Following Index" className="flex flex-wrap gap-4 text-[13px] sm:ml-auto">
           {[
+            ["/churches", "For churches"],
             ["/our-story", "Our story"],
             ["/privacy", "Privacy"],
             ["/terms", "Terms"],
