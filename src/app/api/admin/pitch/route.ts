@@ -12,18 +12,20 @@
 // person to review — this route sends nothing to anyone.
 //
 // Env vars (Netlify → Environment variables; NOT NEXT_PUBLIC_*):
-//   ANTHROPIC_API_KEY  — required; the engine reports "not set up" without it
+//   ANTHROPIC_API_KEY  — required; the engine reports "not set up" without it.
+//                        Netlify AI Gateway injects a placeholder for it, plus
+//   ANTHROPIC_BASE_URL — the gateway's proxy, which the placeholder needs. Set
+//                        your own key in Netlify to bypass the gateway.
 //   PITCH_MODEL        — optional; defaults to claude-sonnet-5-5
 
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { AGE_RANGE, WELCOME_MINUTES, instrument } from "@/lib/instrument";
-import { cleanRequest, modelFailureMessage, parsePitch, systemPrompt, unexpectedNumbers, userPrompt, type PitchFacts } from "@/lib/pitchEngine";
+import { anthropicMessagesUrl, cleanRequest, modelFailureMessage, parsePitch, systemPrompt, unexpectedNumbers, userPrompt, type PitchFacts } from "@/lib/pitchEngine";
 import world from "@/data/languages.world.json";
 
 export const dynamic = "force-dynamic";
 
-const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const DEFAULT_MODEL = "claude-sonnet-5-5";
 
 function facts(): PitchFacts {
@@ -72,7 +74,7 @@ export async function POST(req: Request) {
   if (!cleaned.ok) return NextResponse.json({ error: cleaned.error }, { status: 400 });
 
   const f = facts();
-  const res = await fetch(ANTHROPIC_URL, {
+  const res = await fetch(anthropicMessagesUrl(process.env.ANTHROPIC_BASE_URL), {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({

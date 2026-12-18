@@ -59,3 +59,11 @@ test("a failed model call names the cause an administrator can fix", async () =>
   assert.match(modelFailureMessage(429, err("rate_limit_error", "slow down")), /busy/);
   assert.match(modelFailureMessage(500, "not json"), /status 500[\s\S]*not json/);
 });
+
+test("the model call honours Netlify AI Gateway's base URL", async () => {
+  const { anthropicMessagesUrl } = await import("../src/lib/pitchEngine.ts");
+  assert.equal(anthropicMessagesUrl(undefined), "https://api.anthropic.com/v1/messages");
+  assert.equal(anthropicMessagesUrl(""), "https://api.anthropic.com/v1/messages");
+  assert.equal(anthropicMessagesUrl("https://gw.example/anthropic/"), "https://gw.example/anthropic/v1/messages");
+  assert.equal(anthropicMessagesUrl("https://gw.example/anthropic/v1"), "https://gw.example/anthropic/v1/messages");
+});

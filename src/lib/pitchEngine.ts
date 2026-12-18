@@ -206,3 +206,16 @@ export function modelFailureMessage(status: number, body: string): string {
   if (status === 529 || type === "overloaded_error") return "Anthropic is overloaded right now. Try again in a few minutes.";
   return `The model couldn't write a pitch (status ${status}).` + tail;
 }
+
+/**
+ * Where to send the model call. On Netlify, AI Gateway injects
+ * ANTHROPIC_API_KEY (a placeholder) together with ANTHROPIC_BASE_URL (its
+ * proxy) unless we set our own key. The placeholder only works through that
+ * proxy, so the base URL must be honoured; sending it straight to
+ * api.anthropic.com is refused with 401 "invalid x-api-key" (Dec 2026).
+ * With our own key and no base URL, the call goes direct as before.
+ */
+export function anthropicMessagesUrl(baseUrl: string | undefined): string {
+  const base = (baseUrl || "https://api.anthropic.com").trim().replace(/\/+$/, "").replace(/\/v1$/, "");
+  return `${base}/v1/messages`;
+}
