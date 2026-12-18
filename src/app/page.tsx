@@ -37,7 +37,7 @@ import { CaveatMark, CountryCaveat } from "@/components/site/CountryCaveat";
  * comparisons only once enough people there have taken part.
  */
 
-const LOOP: { k: string; t: string; d: string; icon: React.ReactNode }[] = [
+const LOOP: { k: string; t: string; d: string; icon: React.ReactNode; link?: { href: string; label: string } }[] = [
   {
     k: "01",
     t: "Share one link",
@@ -49,6 +49,7 @@ const LOOP: { k: string; t: string; d: string; icon: React.ReactNode }[] = [
     t: "They answer, anonymously",
     d: `About ${WELCOME_MINUTES} minutes on any phone. No names, no emails, no one sees an individual's answers.`,
     icon: <IconPhone />,
+    link: { href: "/survey", label: "See the full survey, here →" },
   },
   {
     k: "03",
@@ -149,6 +150,11 @@ export default function Home() {
                   </div>
                   <h3 className="mt-5 text-[20px] font-bold leading-snug text-ink">{s.t}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.d}</p>
+                  {s.link && (
+                    <Link href={s.link.href} className="mt-3 text-[14px] font-semibold text-emerald-deeper no-underline hover:underline">
+                      {s.link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ol>
