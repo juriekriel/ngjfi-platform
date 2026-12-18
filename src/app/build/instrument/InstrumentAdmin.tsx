@@ -115,7 +115,7 @@ export default function InstrumentAdmin() {
     <Shell>
       <div className="grid gap-3 sm:grid-cols-4">
         <Fig label="Fielded by the survey" value={LIVE.version} note={`scoring ${LIVE.scoringVersion}`} />
-        <Fig label="Active in the database" value={dbActive?.version ?? "—"} note={drift ? "differs from the survey — reseed" : dbActive ? "matches" : "not readable here"} warn={Boolean(drift)} />
+        <Fig label="Active in the database" value={dbActive?.version ?? "—"} note={drift ? "differs from the survey; reseed" : dbActive ? "matches" : "not readable here"} warn={Boolean(drift)} />
         <Fig label="Questions" value={String(LIVE.items.length)} note={`${LIVE.items.filter((i) => i.scored).length} scored · ${LIVE.items.filter((i) => i.core).length} core`} />
         <Fig label="Languages" value={LIVE.locales.join(" · ")} note="every string translatable" />
       </div>
@@ -128,7 +128,7 @@ export default function InstrumentAdmin() {
         </Rows>
       </Band>
 
-      <Band letter="B" title="Coverage" gloss="Scored items in each cell of the model — the three questions by the four tiers." figure="3 × 4">
+      <Band letter="B" title="Coverage" gloss="Scored questions in each cell: the three questions by the four tiers." figure="3 × 4">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[420px] table-fixed border-separate border-spacing-1.5 text-center">
             <thead>
@@ -155,14 +155,14 @@ export default function InstrumentAdmin() {
         {LIVE.lock?.locked && (
           <p className="mt-3 rounded-xl border border-violet/40 bg-violet/5 px-4 py-3 text-[13.5px] leading-relaxed text-ink-2">
             <b className="text-ink">{LIVE.version} is locked</b> ({LIVE.lock.locked_on}, {LIVE.lock.decided_by}). Translations can still be
-            corrected. Anything that changes what a respondent is asked or how it is scored — wording, items, tags, branching,
-            fielding the drafts — goes into the next version, so every answer stays bound to the version it was given under.
+            corrected. Anything that changes what a respondent is asked or how it is scored (wording, questions, tags, branching,
+            using the draft questions) goes into the next version, so every answer stays bound to the version it was given under.
             Proposals below are collected for that version.
           </p>
         )}
       </Band>
 
-      <Band letter="C" title="The item bank" gloss="Everything a respondent can be asked, in order, with every tag. Open a row for its options, branching and translations — and to propose a change." figure={`${items.length} shown`}>
+      <Band letter="C" title="The item bank" gloss="Everything a respondent can be asked, in order, with every tag. Open a row for its options, branching and translations, or to suggest a change." figure={`${items.length} shown`}>
         <div className="mb-3 flex flex-wrap items-end gap-2">
           <Sel label="Section" value={section} onChange={setSection} options={sections} />
           <Sel label="Domain" value={domain} onChange={setDomain} options={domains} />

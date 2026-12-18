@@ -11,7 +11,7 @@ import LegalPage from "@/components/site/LegalPage";
 const HOST_LOG_RETENTION = { supabase: "1 day", checked: "9 October 2026" };
 
 export const metadata = {
-  title: "Privacy — The Jesus Following Index",
+  title: "Privacy · The Jesus Following Index",
   description: "What the Jesus Following Index stores about the people who answer it, and what it never stores. Draft for review.",
 };
 
@@ -101,14 +101,14 @@ export default function PrivacyPage() {
           body: (
             <>
               <p>
-                <b>The organization that gave you the link only ever sees grouped results</b> — averages and counts across
-                many people — never one person&apos;s answers. A group that is too small to hide an individual (fewer than
+                <b>The organization that gave you the link only ever sees grouped results</b>: averages and counts across
+                many people, never one person&apos;s answers. A group that is too small to hide an individual (fewer than
                 ten people, by default) shows a count but no result.
               </p>
               <p>
                 Results for a place are only shown once enough people there have taken part: at least 400 by default,
                 and at least 2,000 before a whole country is named. We only ever describe &ldquo;those who have
-                completed the Jesus Following Index&rdquo; — never a whole population.
+                completed the Jesus Following Index&rdquo;, never about a whole population.
               </p>
             </>
           ),
@@ -118,7 +118,7 @@ export default function PrivacyPage() {
           body: (
             <>
             <p>
-              Each organization is responsible for getting the consent its context requires before sharing its link —
+              Each organization is responsible for getting the consent its context requires before sharing its link,
               including a parent&apos;s or guardian&apos;s consent for under-18s wherever that is required. Organizations
               confirm they have done this before their survey can accept answers. They keep their consent records
               themselves; the Jesus Following Index never holds them.
@@ -173,7 +173,7 @@ export default function PrivacyPage() {
           heading: "Questions",
           body: (
             <p>
-              Because answers are anonymous, we cannot find, show or delete one person&apos;s answers — there is nothing
+              Because answers are anonymous, we cannot find, show or delete one person&apos;s answers. There is nothing
               linking them to you. Questions about this page can go to the organization that gave you the survey, or to
               the Next Gen Global Collab.
             </p>

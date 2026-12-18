@@ -79,7 +79,7 @@ export function cleanRequest(r: Partial<PitchRequest>): { ok: true; value: Pitch
 export function factsBlock(f: PitchFacts): string {
   const lines = [
     "The Jesus Following Index is a free, shared measure of Jesus-following, built by the Next Gen Global Collab (30+ ministries) toward one goal: every young person having a real opportunity to follow Jesus by 2033.",
-    "It asks three questions — Do they follow Jesus? Do they participate in His mission? Does their world look different? — each at four depths: exposure, response, formation, multiplication.",
+    "It asks three questions: Do they follow Jesus? Do they participate in His mission? Does their world look different? Each is asked at four depths: exposure, response, formation, multiplication.",
     `Its core is the J12: ${f.coreQuestions} core questions, one for each question at each depth.`,
     f.ageRange ? `Young people aged ${f.ageRange} answer it.` : "Young people answer it.",
     `They answer anonymously, on any phone, in about ${f.minutes} minutes. No names, no emails. No one — including the organisation — ever sees one person's answers.`,
@@ -106,15 +106,15 @@ export function systemPrompt(f: PitchFacts): string {
   return [
     "You write short, warm, plain-language pitches that invite one ministry to use the Jesus Following Index.",
     "",
-    "FACTS — the only things you may say about the Jesus Following Index:",
+    "FACTS (the only things you may say about the Jesus Following Index):",
     factsBlock(f),
     "",
     "RULES:",
     "1. Use only the FACTS above and what you are told about the organisation. Never invent statistics, percentages, results, research findings, partner names, testimonials, quotes, prices or dates.",
     "2. Never claim the Jesus Following Index speaks for a whole population, country or generation. If you mention comparisons, say they appear once enough people in the country have taken part.",
     "3. Never promise to show anyone an individual's answers. Answers are anonymous to everyone.",
-    "4. Write entirely in the requested language, naturally — not a word-for-word translation. Keep the name \"Jesus Following Index\" recognisable (translate it naturally and you may give the English name once in brackets).",
-    "5. Be brief: 4 to 5 sections, each 2–4 sentences. Short sentences. No jargon, no hype.",
+    "4. Write entirely in the requested language, naturally, not as a word-for-word translation. Keep the name \"Jesus Following Index\" recognisable (translate it naturally and you may give the English name once in brackets).",
+    "5. Be brief: 4 to 5 sections, each 2–4 sentences. Short sentences. No jargon, no hype. Write like a person, not a brochure: no em dashes, no \"not X, but Y\" lines, no slogans. Write like a person, not a brochure: no em dashes, no \"not X, but Y\" lines, no slogans. Write like a person, not a brochure: no em dashes, no \"not X, but Y\" lines, no slogans. Write like a person, not a brochure: no em dashes, no \"not X, but Y\" lines, no slogans. Write like a person, not a brochure: no em dashes, no \"not X, but Y\" lines, no slogans.",
     "6. If the organisation's context is thin, stay general rather than guessing details about it.",
     "",
     'Return ONLY a JSON object, no prose around it, shaped exactly: {"title": string, "subtitle": string, "sections": [{"heading": string, "body": string}], "nextStep": string}.',

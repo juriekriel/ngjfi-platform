@@ -123,7 +123,7 @@ export default function IntelligenceView({
       <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Collab Intelligence</div>
       <h1 className="mt-2 font-sans text-3xl font-black tracking-tight sm:text-4xl">What the Collab sees</h1>
       <p className="mt-3 max-w-2xl text-slate">
-        The crowdsourced picture across every participating organization — the kind of finding no scattered study could prove.
+        Combined results from every participating organization. No single study could show this.
       </p>
 
       {err && <p className="mt-6 text-sm text-accent">{err}</p>}
@@ -136,10 +136,9 @@ export default function IntelligenceView({
           </p>
           <h2 className="mt-3 text-2xl leading-tight">Rounds are opening.</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-slate">
-            This is the live view — real organizations, real respondents, and{" "}
-            <b>no synthetic data has ever been in it</b>. It stays empty on purpose. Publishing a
-            global picture built on a handful of responses would break the integrity line this
-            project runs on.
+            This view shows real organizations and real respondents only, and{" "}
+            <b>no sample data has ever been shown here</b>. It is empty for now on purpose. A global
+            picture built on a handful of responses would be misleading, and we won&apos;t publish one.
           </p>
           <p className="mt-4 max-w-2xl leading-relaxed text-slate">
             {d.reason === "below_critical_mass" ? (
@@ -151,8 +150,8 @@ export default function IntelligenceView({
               </>
             ) : (
               <>
-                The first field wave has not been released yet. Every figure currently on this site
-                is synthetic and labeled as such.
+                The first round of results has not been released yet. Every figure on this site right
+                now is sample data, and is labeled that way.
               </>
             )}
           </p>
@@ -182,7 +181,7 @@ export default function IntelligenceView({
           {d.trend && d.trend.length > 1 && (
             <section className="mt-6 rounded-xl border border-ink bg-card p-6">
               <h2 className="font-sans text-xl font-semibold">Movement over time</h2>
-              <p className="mt-1 text-sm text-slate">Global Index by annual wave — the number the Collab cares about most.</p>
+              <p className="mt-1 text-sm text-slate">The overall Index for each yearly round.</p>
               <div className="mt-4 flex items-end gap-6">
                 {d.trend.map((p) => (
                   <div key={p.year} className="flex flex-col items-center gap-1">
@@ -198,7 +197,7 @@ export default function IntelligenceView({
           {/* funnel */}
           <section className="mt-6 rounded-xl border border-ink bg-card p-6">
             <h2 className="font-sans text-xl font-semibold">The journey funnel</h2>
-            <p className="mt-1 text-sm text-slate">Reached and responding, narrowing toward formation and multiplication.</p>
+            <p className="mt-1 text-sm text-slate">Scores for each tier, from first hearing to passing faith on.</p>
             <div className="mt-5 space-y-3">
               {TIERS.map((tk, i) => {
                 const v = d.funnel?.[tk] ?? 0;
@@ -221,7 +220,7 @@ export default function IntelligenceView({
           {f && (
             <section className="mt-6 rounded-xl border border-ink bg-card p-6">
               <h2 className="font-sans text-xl font-semibold">What the data reveals</h2>
-              <p className="mt-1 text-sm text-slate">Correlations the shared dataset makes visible (computed live across organizations).</p>
+              <p className="mt-1 text-sm text-slate">Patterns across organizations, calculated from the shared data.</p>
               <div className="mt-4 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-3">
                 <div className="bg-card p-5">
                   <div className="font-serif text-3xl font-black text-accent">{fmt(f.formation_mult_r2)}%</div>
@@ -229,13 +228,13 @@ export default function IntelligenceView({
                 </div>
                 <div className="bg-card p-5">
                   <div className="font-serif text-3xl font-black text-accent">{fmt(f.mult_top)}</div>
-                  <div className="mt-2 text-sm text-slate">multiplication score in top-quartile organizations — versus {fmt(f.mult_bottom)} in the bottom quartile.</div>
+                  <div className="mt-2 text-sm text-slate">multiplication score in the top quarter of organizations, against {fmt(f.mult_bottom)} in the bottom quarter.</div>
                 </div>
                 <div className="bg-card p-5">
                   <div className="font-serif text-3xl font-black text-accent">
                     {f.mult_top && f.mult_bottom ? ((f.mult_top - 1) / Math.max(0.01, f.mult_bottom - 1)).toFixed(1) : "—"}×
                   </div>
-                  <div className="mt-2 text-sm text-slate">higher multiplication where formation runs deep — the engine of reproduction.</div>
+                  <div className="mt-2 text-sm text-slate">higher multiplication in organizations with strong formation scores.</div>
                 </div>
               </div>
             </section>
@@ -245,7 +244,7 @@ export default function IntelligenceView({
               dashboard so the two surfaces read identically */}
           <section className="mt-6 rounded-xl border border-ink bg-card p-6">
             <h2 className="font-sans text-xl font-semibold">Questions × tiers</h2>
-            <p className="mt-1 text-sm text-slate">Every domain read at every depth — darker is stronger.</p>
+            <p className="mt-1 text-sm text-slate">Each question at each tier. Darker means a higher score.</p>
             <div className="mt-4">
               <ScoreMatrix matrix={d.matrix} />
             </div>
@@ -264,9 +263,9 @@ export default function IntelligenceView({
                 <span className="font-mono text-[10px] uppercase tracking-wider text-muted">n = {d.exploration_n.toLocaleString()}</span>
               </div>
               <p className="mt-1 max-w-2xl text-sm text-slate">
-                A separate, equally-structured measure across every organization, for respondents who
-                don&apos;t yet identify as followers of Jesus. Same 3×4 model, same math as the Jesus Following Index
-                above — never summed, averaged, or otherwise blended with it.
+                A separate measure, built the same way, for respondents across every organization who
+                don&apos;t yet identify as followers of Jesus. It uses the same 3×4 model and math as the Jesus Following Index
+                above, but is never added to it, averaged with it or combined with it.
               </p>
 
               <div className="mt-5 flex items-end gap-6">
@@ -326,7 +325,7 @@ export default function IntelligenceView({
               </div>
 
               <p className="mt-5 font-mono text-[9px] uppercase tracking-wider text-navy">
-                Of those who took this branch — never a whole population. Never blended with the Jesus Following Index above.
+                Of those who answered this part only, never a whole population. Never combined with the Jesus Following Index above.
               </p>
             </section>
           )}
@@ -339,8 +338,8 @@ export default function IntelligenceView({
                   <h2 className="font-sans text-xl font-semibold">The map, tier by tier</h2>
                   <p className="mt-1 text-sm text-slate">
                     {mapView === "countries"
-                      ? "Nations colored by score — switch tiers to watch the world shift."
-                      : "The same picture at region scale — every one of the 11 NXT Move regions, not just the ones a country grid happens to have room for."}
+                      ? "Countries colored by score. Switch tiers to compare."
+                      : "The same view by region, covering all 11 NXT Move regions."}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
@@ -401,7 +400,7 @@ export default function IntelligenceView({
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <section className="rounded-xl border border-ink bg-card p-6">
               <h2 className="font-sans text-xl font-semibold">By region</h2>
-              <p className="mt-1 text-sm text-slate">Index by region — the Global South leads.</p>
+              <p className="mt-1 text-sm text-slate">Index by region.</p>
               <div className="mt-4 space-y-3">
                 {(d.regions || []).map((r) => (
                   <div key={r.region} className="flex items-center gap-3 text-sm">
@@ -415,7 +414,7 @@ export default function IntelligenceView({
             </section>
             <section className="rounded-xl border border-ink bg-card p-6">
               <h2 className="font-sans text-xl font-semibold">Multiplication by age</h2>
-              <p className="mt-1 text-sm text-slate">Reproduction rises with age.</p>
+              <p className="mt-1 text-sm text-slate">Multiplication score by age group.</p>
               <div className="mt-4 space-y-3">
                 {Object.keys(AGE_LABEL).map((ak) => {
                   const v = d.by_age?.[ak] ?? 0;
@@ -437,7 +436,7 @@ export default function IntelligenceView({
             <section className="mt-6 rounded-xl border border-ink bg-card p-6">
               <h2 className="font-sans text-xl font-semibold">Drivers &amp; journey</h2>
               <p className="mt-1 text-sm text-slate">
-                Not part of the Jesus Following Index score — reported on their own, across the whole Collab.
+                Not part of the Jesus Following Index score. Reported on their own, across the whole Collab.
               </p>
               <div className="mt-4 grid gap-6 md:grid-cols-2">
                 {INSIGHT_ITEMS.map((item) => {
@@ -483,7 +482,7 @@ export default function IntelligenceView({
               the signed-in Collab tab shows, then Export at the foot. */}
           <section className="mt-6 rounded-xl border border-ink bg-card p-6">
             <h2 className="font-sans text-xl font-semibold">Insights</h2>
-            <p className="mb-4 mt-1 text-sm text-slate">Reach, languages and how well each locality is re-engaged, year by year.</p>
+            <p className="mb-4 mt-1 text-sm text-slate">Reach, languages, and how often each place takes part again, year by year.</p>
             <CollabInsights data={ins} />
           </section>
           <div className="mt-6">
@@ -491,7 +490,7 @@ export default function IntelligenceView({
           </div>
 
           <p className="mt-8 font-mono text-[10px] uppercase tracking-wider text-muted">
-            Of those who completed the Jesus Following Index — never a whole population. · <Link href="/" className="text-accent">home</Link>
+            Of those who completed the Jesus Following Index, never a whole population. · <Link href="/" className="text-accent">home</Link>
           </p>
         </>
       )}

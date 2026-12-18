@@ -31,7 +31,7 @@ export default function ModuleInsights({
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className={compact ? "font-mono text-[9px] uppercase tracking-wider text-muted" : "font-sans text-xl font-semibold"}>
                 {m.label}
-                {compact ? " — not part of the Jesus Following Index score" : ""}
+                {compact ? " · not part of the Jesus Following Index score" : ""}
               </h3>
               {m.draft && (
                 <span className="rounded border border-rule-2 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted">
@@ -41,7 +41,7 @@ export default function ModuleInsights({
             </div>
             {!compact && (
               <p className="mt-1 text-sm text-slate">
-                Not part of the Jesus Following Index score — reported on its own, of those who completed the Jesus Following Index and chose the extra questions.
+                Not part of the Jesus Following Index score. Reported on its own, of those who completed the Jesus Following Index and chose the extra questions.
               </p>
             )}
             <div className={compact ? "mt-3 space-y-5" : "mt-4 space-y-6"}>
@@ -84,7 +84,7 @@ export default function ModuleInsights({
               ))}
             </div>
             <p className="mt-3 font-mono text-[9px] uppercase tracking-wider text-muted">
-              One answer each — shares sum to 100% per question. Some questions only follow a monthly “yes” to a faith community, so n differs.
+              One answer each, so each question adds up to 100%. Some questions only follow a monthly “yes” to a faith community, so n differs.
             </p>
           </section>
         );

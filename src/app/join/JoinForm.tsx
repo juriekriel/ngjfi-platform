@@ -57,7 +57,7 @@ export default function JoinForm() {
       // never a silent "success" that leaves the visitor believing they're on
       // the list when nothing was ever attempted.
       setBusy(false);
-      setError("Sign-up isn't wired up in this environment yet — nothing was saved. Please email us directly.");
+      setError("Sign-up isn't set up on this version of the site, so nothing was saved. Please email us directly.");
       return;
     }
     let referralCode: string | null = null;
@@ -71,7 +71,7 @@ export default function JoinForm() {
       if (error) {
         setBusy(false);
         setError(
-          "We could not record that just now. The list is still being wired up — try again shortly, or email us directly.",
+          "We couldn't save that just now. Please try again shortly, or email us directly.",
         );
         return;
       }
@@ -108,7 +108,7 @@ export default function JoinForm() {
     setBusy(true);
     if (!sb) {
       setBusy(false);
-      setShapeError("This part isn't wired up in this environment yet — nothing extra was saved, but you're already on the list.");
+      setShapeError("This part isn't set up on this version of the site, so these answers weren't saved. You're still on the list.");
       return;
     }
     try {
@@ -131,7 +131,7 @@ export default function JoinForm() {
       if (error) {
         setBusy(false);
         setShapeError(
-          "We could not save that just now — your spot on the list is safe, but these answers weren't recorded. Try again, or skip for now.",
+          "We couldn't save these answers just now. Your place on the list is safe. Try again, or skip for now.",
         );
         return;
       }
@@ -211,7 +211,7 @@ export default function JoinForm() {
               {REACH_BANDS.map((b) => <option key={b} value={b}>{b}</option>)}
             </select>
             <p className="margin-note mt-1">
-              A rough headcount of people, not events or attendances — your best estimate is fine.
+              Count people, not events or attendance. Your best estimate is fine.
             </p>
           </div>
           <div>

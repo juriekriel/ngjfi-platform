@@ -65,23 +65,23 @@ export function WhatEachMeasures({ id }: { id?: string }) {
   const cols = [
     j12 && {
       s: j12,
-      best: "Best when time is short — a youth night, a camp session, a first try.",
+      best: "Best when time is short: a youth night, a camp session, a first try.",
       asks: [
         "Where they are with faith (the screener), so each person gets the right path",
-        "The J12: Follow, Mission and World, each at four depths — Exposure, Response, Formation, Multiplication",
+        "The J12: Follow, Mission and World, each at four depths: Exposure, Response, Formation, Multiplication",
         "Three about-you questions: age group, gender (optional), country",
       ],
       shows: "Your J12 index, the J12 and Unengaged matrices, and the heat map.",
     },
     full && {
       s: full,
-      best: "Best when you want to know why, not just where — and to track prayer and scripture.",
+      best: "Best when you want to know why as well as where, and to track prayer and scripture.",
       asks: [
         "Everything in the J12",
         "How often they pray and read scripture each week",
         "What helps or holds their faith back (Drivers), and what shaped it (Journey)",
       ],
-      shows: "Everything the J12 shows, plus grouped answers to the Drivers and Journey questions beside your score (under Export your results). Prayer and scripture are recorded too — never folded into the score.",
+      shows: "Everything the J12 shows, plus grouped answers to the Drivers and Journey questions beside your score (under Export your results). Prayer and scripture are recorded too, but never added to the score.",
     },
   ].filter(Boolean) as { s: (typeof ITEM_SETS)[number]; best: string; asks: string[]; shows: string }[];
 
@@ -104,7 +104,7 @@ export function WhatEachMeasures({ id }: { id?: string }) {
         </section>
       ))}
       <p className="text-[12.5px] leading-relaxed text-ink-2 sm:col-span-2">
-        Both ask the J12 questions in exactly the same way, so your score is comparable whichever you choose — and
+        Both ask the J12 questions in exactly the same way, so your score compares whichever you choose, and
         each person only sees the questions their answers lead to. Answers stay tied to the version they were given under.
       </p>
     </div>

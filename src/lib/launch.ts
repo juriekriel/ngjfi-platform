@@ -137,7 +137,7 @@ export function launchSteps(o: LaunchOrg, countryName: (code: string) => string 
         ? `${o.org_admin.email} is invited but hasn't signed in yet.`
         : `${o.org_admin.name || o.org_admin.email} is signed in${o.team > 1 ? `, with ${o.team - 1} more on the team` : ""}.`,
     how: o.org_admin
-      ? "Sign in with your ministry email — a link arrives in your inbox, no password needed."
+      ? "Sign in with your ministry email. A link arrives in your inbox, no password needed."
       : "Tell us who should look after the Jesus Following Index for your organization, and we'll send them an invitation.",
     path: o.org_admin ? "/access" : "",
     owner: o.org_admin ? "org" : "collab",
@@ -151,7 +151,7 @@ export function launchSteps(o: LaunchOrg, countryName: (code: string) => string 
     detail: hasPlan
       ? [plan.launch_moment, plan.target_date ? fmtDate(plan.target_date) : null].filter(Boolean).join(" · ")
       : "No date or moment agreed yet.",
-    how: "Pick the moment your young people will take it — a camp, a youth night, a weekend — and we'll plan backwards from it with you.",
+    how: "Pick when your young people will take it (a camp, a youth night, a weekend), and we'll plan back from there with you.",
     path: "",
     owner: "collab",
   };
@@ -164,7 +164,7 @@ export function launchSteps(o: LaunchOrg, countryName: (code: string) => string 
     detail: o.org_consent.current
       ? `Affirmed${o.org_consent.attested_at ? ` on ${fmtDate(o.org_consent.attested_at)}` : ""}.`
       : o.org_consent.attested
-        ? "Affirmed an earlier wording — needs re-affirming before adding a country."
+        ? "Affirmed an earlier wording. Needs affirming again before adding a country."
         : "Not affirmed yet.",
     how: "Open “Edit your dashboard”, then Consent: read it and affirm, once, that you'll gather the consent your context requires for every survey you send.",
     path: `${dash}?view=settings`,
@@ -216,7 +216,7 @@ export function launchSteps(o: LaunchOrg, countryName: (code: string) => string 
 
   const results: LaunchStep = {
     key: "results",
-    label: `${minN} completed — first results showing`,
+    label: `${minN} completed: first results showing`,
     done: o.completions >= minN,
     partial: o.completions > 0 && o.completions < minN,
     detail:
@@ -266,7 +266,7 @@ export function launchVars(o: LaunchOrg, siteUrl: string, countryName: (code: st
   const planBits = [moment ? `at ${moment}` : "", date ? `on ${date}` : "", planned ? `in ${planned}` : ""].filter(Boolean).join(", ");
   return {
     launch_checklist: steps.map((s) => `- ${s.done ? "✓" : "○"} ${s.label}`).join("\n"),
-    launch_next_step: next ? next.label : "You're all set — results are showing on your dashboard",
+    launch_next_step: next ? next.label : "You're all set. Results are showing on your dashboard",
     launch_next_step_how: next ? next.how : "Open your dashboard to read them, and ask us anything with “What does this mean?”.",
     launch_next_step_url: `${site}${next?.path || `/${o.short_name}/dashboard`}`,
     launch_when: when,
@@ -280,7 +280,7 @@ export function launchVars(o: LaunchOrg, siteUrl: string, countryName: (code: st
 /** Plain text of the checklist — to paste into WhatsApp or a call note. */
 export function launchSummaryText(o: LaunchOrg, siteUrl: string, countryName: (code: string) => string = (c) => c): string {
   const v = launchVars(o, siteUrl, countryName);
-  return [`${o.name} — road to launch`, v.launch_checklist.replace(/^- /gm, ""), "", `Next: ${v.launch_next_step}`, v.launch_next_step_how, v.launch_next_step_url]
+  return [`${o.name}: road to launch`, v.launch_checklist.replace(/^- /gm, ""), "", `Next: ${v.launch_next_step}`, v.launch_next_step_how, v.launch_next_step_url]
     .filter((l, i, a) => !(l === "" && a[i - 1] === ""))
     .join("\n");
 }

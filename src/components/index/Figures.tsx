@@ -189,7 +189,7 @@ export function Matrix({
     <div className="overflow-x-auto">
       <table className="w-full min-w-[520px] border-collapse text-left">
         <caption className="sr-only">
-          The three questions by the four tiers — what we measure, and how deep it has gone
+          The three questions by the four tiers: what we measure, and how deep it has gone
         </caption>
         <thead>
           <tr>
@@ -238,7 +238,7 @@ function PhraseMatrix() {
     <div className="overflow-x-auto">
       <table className="w-full min-w-[520px] table-fixed border-separate border-spacing-1.5 text-left">
         <caption className="sr-only">
-          The three questions by the four tiers — what we measure, and how deep it has gone
+          The three questions by the four tiers: what we measure, and how deep it has gone
         </caption>
         <thead>
           <tr>
@@ -366,7 +366,7 @@ export function ItemLedger({
 export function IntegrityNote({ extra, text }: { extra?: string; text?: string }) {
   return (
     <p className="figcap mt-6 leading-relaxed">
-      {text ?? <>Aggregates only — never an individual response. Of those who completed the Jesus Following Index.{extra ? ` ${extra}` : ""}</>}
+      {text ?? <>Group results only, never an individual response. Of those who completed the Jesus Following Index.{extra ? ` ${extra}` : ""}</>}
     </p>
   );
 }

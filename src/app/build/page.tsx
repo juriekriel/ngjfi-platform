@@ -1,7 +1,7 @@
 import Console from "./Console";
 
 export const metadata = {
-  title: "The Jesus Following Index — Console",
+  title: "Console · The Jesus Following Index",
   robots: { index: false, follow: false },
 };
 

@@ -71,7 +71,7 @@ export default function LinksPanel({ sb, orgSlug }: { sb: SupabaseClient; orgSlu
     <div className="rounded-lg border border-rule bg-paper p-4">
       <div className="flex items-center justify-between">
         <div className="font-mono text-[9px] uppercase tracking-wider text-muted">
-          Distribution links — where you&apos;re sending the Jesus Following Index
+          Survey links: where you&apos;re sending the Jesus Following Index
         </div>
         <button
           onClick={() => setEditing("new")}
@@ -85,8 +85,8 @@ export default function LinksPanel({ sb, orgSlug }: { sb: SupabaseClient; orgSlu
       {!links && !error && <p className="mt-3 text-sm text-slate">Loading…</p>}
       {links && links.length === 0 && (
         <p className="mt-3 text-sm text-slate">
-          No links yet. Create one to get a URL you can send to a specific camp, campus or group — its
-          own response count and places, still counted in your total above.
+          No links yet. Create one to get a URL you can send to a specific camp, campus or group. Each has its
+          own response count and places, and still counts in your total above.
         </p>
       )}
 
@@ -262,7 +262,7 @@ export function LinkForm({
         <label className="flex items-start gap-2.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2.5 text-sm">
           <input type="checkbox" checked={isTest} onChange={(e) => setIsTest(e.target.checked)} className="mt-0.5 h-4 w-4" />
           <span>
-            <b>Test link</b> — for demos and trying it out. Everything works the same, but answers are kept apart, never
+            <b>Test link</b>: for demos and trying it out. Everything works the same, but answers are kept separate, never
             count in any score, map or Collab figure, and are deleted automatically after 7 days.
           </span>
         </label>

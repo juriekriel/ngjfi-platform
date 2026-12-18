@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
 export const metadata = {
-  title: "The Jesus Following Index — Consulting",
+  title: "Consulting · The Jesus Following Index",
   robots: { index: false, follow: false },
 };
 
@@ -24,7 +24,7 @@ export default function ConsultingPage() {
     <main style={{ padding: "4rem 1.5rem", maxWidth: 720, margin: "0 auto" }}>
       <h1>Consulting overview</h1>
       <p>
-        Placeholder for the Phase 2 consulting layer — turning a score into
+        Placeholder for the Phase 2 consulting service: turning a score into
         changed strategy. Content, pricing and access model to follow.
       </p>
     </main>

@@ -136,7 +136,7 @@ export default function Home() {
           <section aria-labelledby="serves-heading" className="py-14">
             <p className="figcap">How it serves you</p>
             <h2 id="serves-heading" className="mt-2 text-[28px] font-bold leading-tight tracking-tight sm:text-[34px]">
-              One link out. A clear picture back.
+              Share one link. See where your young people are.
             </h2>
             <ol className="mt-9 grid gap-5 md:grid-cols-3">
               {LOOP.map((s) => (

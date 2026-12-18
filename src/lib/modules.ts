@@ -27,7 +27,7 @@ export const MODULE_LABEL: Record<string, string> = {
 export const MODULE_GROUP_LABEL: Record<string, string> = {
   belong: "Belong",
   trust: "Trust",
-  context: "Context — for the planting comparison",
+  context: "Context (for the planting comparison)",
 };
 
 export type ModuleItem = {

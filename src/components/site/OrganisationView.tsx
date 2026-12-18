@@ -24,26 +24,26 @@ type MiniDash = { n: number; index: number | null; suppressed?: boolean };
 const CARDS = [
   {
     n: "01",
-    h: "A diagnosis, not a grade",
-    p: "Not “how are we doing” but exactly where your people stop moving — belief, practice, or reproduction. Three different problems needing three different responses.",
+    h: "See where people get stuck",
+    p: "Find out where your young people stop growing: in belief, in practice, or in passing faith on. Each one needs a different response.",
     tier: "exposure",
   },
   {
     n: "02",
     h: "Yours, under your name",
-    p: "Your logo, your color, your words, your consent process. To a young person it is their youth group asking — because it is. The Jesus Following Index sits in the footer.",
+    p: "Your logo, color, words and consent process. To a young person, it is their own youth group asking. The Jesus Following Index appears only in the footer.",
     tier: "response",
   },
   {
     n: "03",
-    h: "Benchmarked, not isolated",
-    p: "The same shared instrument everywhere means your number finally means something next to your country and the globe.",
+    h: "Compare with others",
+    p: "Everyone asks the same questions, so you can see your results next to your country and the world.",
     tier: "formation",
   },
   {
     n: "04",
-    h: "Proof that it moved",
-    p: "Run it again next season and the same figure tells you whether what you changed actually worked. Width and time — not depth.",
+    h: "See what changed",
+    p: "Run it again next season and the same figures show whether what you changed worked.",
     tier: "multiplication",
   },
 ] as const;
@@ -77,7 +77,7 @@ function SignedIn({ orgs, email }: { orgs: MyOrg[]; email?: string }) {
       <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
         {orgs.length === 1
           ? "Straight through to your dashboard."
-          : "You belong to more than one organization here — pick one."}
+          : "You belong to more than one organization here. Pick one."}
       </p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -137,8 +137,8 @@ function SignedOut({ loading }: { loading: boolean }) {
             What your organization gets out of it.
           </h1>
           <p className="mt-5 max-w-measure text-[17px] leading-relaxed">
-            Run the Jesus Following Index under your own name and you get back a diagnosis, not a grade —
-            benchmarked against your country and the world, the same day, for free, permanently.
+            Run the Jesus Following Index under your own name. You see where your young people are with
+            Jesus, compared with your country and the world as more take part. It is free, and it stays free.
           </p>
         </div>
         <aside className="self-end">
@@ -170,10 +170,10 @@ function SignedOut({ loading }: { loading: boolean }) {
         <h2 className="text-[24px] leading-tight">Before you ask</h2>
         <dl className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2">
           {[
-            ["Is this free?", "Running the Jesus Following Index is free, and it stays free. Your standard report is free. Advanced reports and consulting are paid — and free for Collab members."],
+            ["Is this free?", "Running the Jesus Following Index is free, and it stays free. Your standard report is free. Advanced reports and consulting are paid, and free for Collab members."],
             ["Who owns our data?", "You do. You run the Jesus Following Index under your own brand, with your own consent process, and your results are yours to keep."],
-            ["Can anyone see our results?", "No. Only your team, after verifying with your ministry's email domain. No other organization sees your numbers, and you never see individual responses — only aggregates."],
-            ["How do you handle under-18s?", "Consent, including parental consent, is handled by your organization, locally, under your own rules. We never hold identifiable data about a minor centrally."],
+            ["Can anyone see our results?", "No. Only your team, after verifying with your ministry's email domain. No other organization sees your numbers, and you see group results only, never one person's answers."],
+            ["How do you handle under-18s?", "Your organization gathers consent, including parents' consent, under your own rules. We never store anything that could identify a young person."],
           ].map(([q, a]) => (
             <div key={q} className="border-t border-rule pt-3">
               <dt className="text-[17px] leading-snug">{q}</dt>
@@ -188,8 +188,8 @@ function SignedOut({ loading }: { loading: boolean }) {
           <div>
             <h2 className="text-[28px] leading-tight">Ready to bring your organization in?</h2>
             <p className="mt-3 max-w-measure text-[16px] leading-relaxed text-ink-2">
-              We open in small groups, country by country, so each one reaches the sample size a
-              benchmark needs.
+              We open country by country, so each country gets enough responses to show
+              comparisons.
             </p>
           </div>
           <div className="flex flex-col gap-3">

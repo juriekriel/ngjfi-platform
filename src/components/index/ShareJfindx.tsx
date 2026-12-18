@@ -23,7 +23,7 @@ const FILES = [
 ];
 
 export default function ShareJfindx({ orgName }: { orgName: string }) {
-  const blurb = `${orgName} is using the Jesus Following Index — a ${WELCOME_MINUTES}-minute, anonymous survey that shows how young people are following Jesus, and where they stop moving. It's free for ministries and built with the Next Gen Global Collab. See jfindx.org.`;
+  const blurb = `${orgName} is using the Jesus Following Index, a ${WELCOME_MINUTES}-minute anonymous survey that shows how young people are following Jesus and where they get stuck. It's free for ministries and built with the Next Gen Global Collab. See jfindx.org.`;
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex flex-col gap-3">

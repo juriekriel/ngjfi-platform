@@ -32,7 +32,7 @@ export function linkError(search: string, hash: string): string | null {
   const desc = q.get("error_description") ?? h.get("error_description");
   if (!code && !desc && !q.get("error") && !h.get("error")) return null;
   if (code === "otp_expired" || /expired|invalid/i.test(desc ?? ""))
-    return "That sign-in link has expired or has already been used. Links work once, for about an hour — request a fresh one.";
+    return "That sign-in link has expired or has already been used. Links work once, for about an hour. Request a fresh one.";
   return desc ? desc.replace(/\+/g, " ") : "That sign-in link didn't work. Request a fresh one.";
 }
 
@@ -40,7 +40,7 @@ export function linkError(search: string, hash: string): string | null {
 export function sendError(err: { message?: string; code?: string; status?: number } | null): string | null {
   if (!err) return null;
   if (err.code === "over_email_send_rate_limit" || err.status === 429 || /rate limit/i.test(err.message ?? ""))
-    return "Too many sign-in emails have been sent in the last hour. Wait a few minutes and try again — if you already requested one, use the newest email.";
+    return "Too many sign-in emails have been sent in the last hour. Wait a few minutes and try again. If you already requested one, use the newest email.";
   if (/only request this after/i.test(err.message ?? ""))
     return "A link was sent less than a minute ago. Check your inbox, or wait a moment and try again.";
   return null;

@@ -61,7 +61,7 @@ export function isMissingFunction(e: { code?: string; message?: string } | null 
 
 export function groupLabel(dim: Dimension, value: string, inst: Inst, locales: Loc[] = []): string {
   if (value === "_not_given") return "Not given";
-  if (value === "_hidden") return "Other groups — hidden to protect small numbers";
+  if (value === "_hidden") return "Other groups (hidden to protect small numbers)";
   const key = SOURCE_ITEM[dim];
   if (key) {
     const opt = inst.items.find((i) => i.key === key)?.options?.find((o) => o.value === value);
@@ -76,7 +76,7 @@ export function groupLabel(dim: Dimension, value: string, inst: Inst, locales: L
 export function completionLine(c: Completion): string {
   if (c.started === 0) return "No one has started the survey yet.";
   if (c.completion_rate == null)
-    return `${c.completed.toLocaleString("en")} of ${c.started.toLocaleString("en")} who started have finished — the rate shows once ${c.min_n} have had time to finish.`;
+    return `${c.completed.toLocaleString("en")} of ${c.started.toLocaleString("en")} who started have finished. The rate shows once ${c.min_n} have had time to finish.`;
   const pct = Math.round(c.completion_rate * 100);
   const pending = c.pending > 0 ? ` (${c.pending.toLocaleString("en")} started in the last two days aren't counted yet)` : "";
   return `${pct}% of ${c.rate_base.toLocaleString("en")} who started finished${pending}.`;

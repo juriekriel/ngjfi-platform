@@ -74,7 +74,7 @@ export default function OrgWelcomePage({ params }: { params: { org: string } }) 
       <main className="mx-auto max-w-2xl px-5 py-24 text-center">
         <h1 className="text-[24px] leading-tight">This link doesn&apos;t go anywhere.</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
-          There&apos;s no organization at this address — check the link you were given.
+          There&apos;s no organization at this address. Check the link you were given.
         </p>
       </main>
     );
@@ -110,7 +110,7 @@ export default function OrgWelcomePage({ params }: { params: { org: string } }) 
         </h1>
         <p className="mt-5 text-[17px] leading-relaxed text-ink-2">
           {org?.welcome_message ??
-            `${orgName} is learning how to walk with young people as they follow Jesus. Your honest answers help — and they stay completely anonymous.`}
+            `${orgName} is learning how to walk with young people as they follow Jesus. Your honest answers help, and they stay completely anonymous.`}
         </p>
 
         <Link
@@ -128,11 +128,10 @@ export default function OrgWelcomePage({ params }: { params: { org: string } }) 
             <p className="text-[15px] font-semibold text-ink">What is the Jesus Following Index?</p>
           </div>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
-            One shared instrument, run by hundreds of organizations like {orgName} around the world —
-            three questions about faith, mission and lived impact, at four depths from first hearing
-            the story to helping someone else believe it. {orgName}&apos;s own results stay private to
-            their team; the pooled, anonymous picture is what lets the whole movement finally read the
-            same scoreboard.
+            One shared survey, run by organizations like {orgName} around the world. It asks three
+            questions about faith, mission and everyday life, at four depths, from first hearing about
+            Jesus to helping someone else follow Him. {orgName}&apos;s results stay private to their
+            team. Anonymous answers from everyone are also combined, so ministries can compare.
           </p>
           <div className="mt-6 flex justify-center">
             <J12Grid className="max-w-[220px]" />

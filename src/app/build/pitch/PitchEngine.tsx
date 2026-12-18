@@ -102,7 +102,7 @@ export default function PitchEngine() {
         </p>
       )}
 
-      <Band title="The organization" gloss="Tell the engine who this is for. Only what you type here and the platform's own facts are sent to the model — never anything about a respondent." figure="drafts only · sends nothing">
+      <Band title="The organization" gloss="Tell the engine who this is for. Only what you type here and the platform's own facts are sent to the AI model. Nothing about any respondent is sent." figure="drafts only · sends nothing">
         <form onSubmit={generate} className="grid gap-4 md:grid-cols-2">
           <Field label="Organization or church name">
             <input required maxLength={LIMITS.orgName} value={orgName} onChange={(e) => setOrgName(e.target.value)} className={INPUT} />
@@ -150,7 +150,7 @@ export default function PitchEngine() {
         <Band title="The draft" gloss="Read every line before you send it. Edit anything here; copy, download or print when it's right." figure={language}>
           {check.length > 0 && (
             <p role="note" className="mb-4 rounded-xl border border-vermillion/40 bg-plate px-4 py-3 text-[14px] text-ink">
-              <b>Check these numbers:</b> {check.join(", ")}. They aren&apos;t among the platform&apos;s facts — remove them unless you know they&apos;re true.
+              <b>Check these numbers:</b> {check.join(", ")}. They aren&apos;t among the platform&apos;s facts. Remove them unless you know they&apos;re true.
             </p>
           )}
           <article className="space-y-4 rounded-2xl border border-rule bg-plate p-6 shadow-sm print:border-0 print:shadow-none">
@@ -206,7 +206,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         <Link href="/build" className="font-mono text-[11px] uppercase tracking-wider text-ink-2 no-underline hover:text-ink">← The console</Link>
         <h1 className="mt-2 text-[30px] font-bold tracking-tight">Pitch engine</h1>
         <p className="mt-1 max-w-measure text-[15px] leading-relaxed text-ink-2">
-          A pitch written for one organization, in its own language — drafted from the platform&apos;s facts and what you tell it about them.
+          A pitch written for one organization, in its own language, drafted from the platform&apos;s facts and what you tell it about them.
           It drafts; you read, edit and send.
         </p>
       </div>

@@ -110,7 +110,7 @@ export default function ExportPage() {
           </section>
 
           <p className="border-t border-rule pt-3 font-mono text-[9px] uppercase tracking-wider text-muted">
-            Aggregates only — never individual responses. Of those who completed the Jesus Following Index.
+            Group results only, never individual responses. Of those who completed the Jesus Following Index.
           </p>
         </div>
       )}

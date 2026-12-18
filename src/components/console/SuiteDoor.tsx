@@ -107,7 +107,7 @@ export default function SuiteDoor({ sb, orgs, missing, reload }: { sb: SupabaseC
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-rule bg-plate px-4 py-3 shadow-sm">
         <div className="min-w-0 flex-1 text-[13.5px] text-ink-2">
           <b className="text-ink">Reference Suite.</b> One demo organization, <i>Riverside Youth · Ministry Suite demo</i>, filled with three years
-          of illustrative gatherings, events, responses, groups, milestones and a reflection — beside its own demo Jesus Following Index results — so
+          of illustrative gatherings, events, responses, groups, milestones and a reflection, beside its own demo Jesus Following Index results, so
           you can see, and show, what a completed Suite looks like. Invented figures, in the sandbox only.
           {reference && (
             <span className="mt-1 block text-[12.5px] text-muted">

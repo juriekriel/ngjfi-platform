@@ -2,9 +2,9 @@ import { Footer, Masthead } from "@/components/site/Chrome";
 import OrganisationView from "@/components/site/OrganisationView";
 
 export const metadata = {
-  title: "Your Organization — The Jesus Following Index",
+  title: "Your organization · The Jesus Following Index",
   description:
-    "What your organization gets out of running the Jesus Following Index — and, once you're signed in, a straight line to your own dashboard.",
+    "What your organization gets from running the Jesus Following Index, and a direct link to your dashboard once you're signed in.",
 };
 
 export default function OrganisationPage() {

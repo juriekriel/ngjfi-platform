@@ -106,7 +106,7 @@ export default function ResultsDetail({ dash }: { dash: DetailDash }) {
           {dash.insights && Object.keys(dash.insights).length > 0 && (
             <div className="mt-4 rounded-lg border border-rule bg-paper p-4">
               <div className="font-mono text-[9px] uppercase tracking-wider text-muted">
-                Drivers &amp; journey — not part of the Jesus Following Index score
+                Drivers &amp; journey · not part of the Jesus Following Index score
               </div>
               <div className="mt-3 space-y-4">
                 {INSIGHT_ITEMS.map((item) => {

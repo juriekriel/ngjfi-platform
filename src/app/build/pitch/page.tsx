@@ -1,7 +1,7 @@
 import PitchEngine from "./PitchEngine";
 
 export const metadata = {
-  title: "Pitch engine — The Jesus Following Index",
+  title: "Pitch engine · The Jesus Following Index",
   robots: { index: false, follow: false },
 };
 

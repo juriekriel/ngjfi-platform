@@ -76,7 +76,7 @@ export default function PilotReadiness({ sb }: { sb: SupabaseClient | null }) {
       </ul>
       <div>
         <p className="figcap">
-          Confirm by hand — the database can&apos;t see these
+          Confirm these by hand. The database can&apos;t check them
           {r.hand_checks && (r.all_signed_off ? " · all signed off" : ` · ${r.hand_checks.filter((h) => h.confirmed).length} of ${r.hand_checks.length} signed off`)}
         </p>
         {r.hand_checks ? (

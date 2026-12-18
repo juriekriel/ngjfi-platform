@@ -32,7 +32,7 @@ export type PanelKey =
 export type PanelDef = { key: PanelKey; group: "Views" | "Tools" | "Below the results"; label: string; description: string };
 
 export const PANELS: PanelDef[] = [
-  { key: "matrix", group: "Views", label: "J12 matrix", description: "The twelve cells — Follow, Mission, World across the four tiers." },
+  { key: "matrix", group: "Views", label: "J12 matrix", description: "The twelve cells: Follow, Mission and World across the four tiers." },
   { key: "unengaged", group: "Views", label: "Unengaged matrix", description: "The same shape for those not yet following, scored apart." },
   { key: "heatmap", group: "Views", label: "Heat map", description: "Where your links reached, against the Collab's world map." },
   { key: "figures", group: "Tools", label: "Headline figures", description: "J12 index, completions and countries active, across the top." },

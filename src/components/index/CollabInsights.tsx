@@ -58,7 +58,7 @@ export default function CollabInsights({ data }: { data: Insights | null }) {
       <div className="flex flex-1 flex-col items-center justify-center gap-2 py-16 text-center">
         <p className="text-[20px] font-semibold">Insights open with the Collab&apos;s pooled view</p>
         <p className="max-w-lg text-[14.5px] leading-relaxed text-ink-2">
-          Reach, languages and locality rates are published under the same gate as every other Collab figure —{" "}
+          Reach, languages and locality rates are published under the same minimum as every other Collab figure:{" "}
           {(data.completions ?? 0).toLocaleString()} completions so far.
         </p>
       </div>
@@ -302,7 +302,7 @@ function LocalityTile({ data }: { data: Insights }) {
 
   return (
     <Tile title="Locality retention"
-      sub="Completions each year ÷ the year before, for the country each survey was registered to, capped at 1.00. A locality holding 0.7 or more is being re-engaged, not just reached once. The % beside n is the share of respondents who said they are in that country.">
+      sub="Completions each year ÷ the year before, for the country each survey was registered to, capped at 1.00. A place at 0.7 or more is taking part again each year, not just once. The % beside n is the share of respondents who said they are in that country.">
       {rows.length === 0 ? <Empty /> : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[420px] border-separate border-spacing-1 text-center">
@@ -325,12 +325,12 @@ function LocalityTile({ data }: { data: Insights }) {
                     if (c.suppressed) {
                       return (
                         <td key={y} className="rounded-md border border-dashed border-rule-2 py-2 font-mono text-[12px] text-ink-2"
-                          title={`Fewer than ${data.min_group_n ?? 10} completions — not shown`}>&lt;{data.min_group_n ?? 10}</td>
+                          title={`Fewer than ${data.min_group_n ?? 10} completions, so not shown`}>&lt;{data.min_group_n ?? 10}</td>
                       );
                     }
                     const match = c.match !== undefined ? ` · ${Math.round(c.match * 100)}% said ${r.locality}` : "";
                     if (c.rate === undefined) {
-                      const why = c.baseline ? "first year — the baseline" : c.prev_suppressed ? "last year too small to compare" : "no activity";
+                      const why = c.baseline ? "first year (the baseline)" : c.prev_suppressed ? "last year too small to compare" : "no activity";
                       return (
                         <td key={y} className="rounded-md border border-rule px-1 py-1.5 text-ink-2"
                           title={`${r.locality} ${y}: ${why} · n ${nf(c.n)}${match}`}>

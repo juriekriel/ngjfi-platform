@@ -206,7 +206,7 @@ export default function CommsBoard({ sb }: { sb: SupabaseClient | null }) {
       setErr("Nobody to send to.");
       return;
     }
-    if (!window.confirm(`Send “${draft.subject}” to ${label}?\n\nEach person gets their own email — nobody sees anyone else's address.`)) return;
+    if (!window.confirm(`Send “${draft.subject}” to ${label}?\n\nEach person gets their own email. Nobody sees anyone else's address.`)) return;
 
     setSending(true);
     setErr(null);
@@ -379,7 +379,7 @@ function Board({
   if (!people.length)
     return (
       <p className="rounded-xl border border-rule bg-plate px-4 py-5 text-[14.5px] leading-relaxed text-ink-2 shadow-sm">
-        No Org Administrators yet. As soon as an organization is created and its administrator invited — or someone claims an organization —
+        No Org Administrators yet. When an organization is created and its administrator invited, or someone claims an organization,
         they appear here, with step 1 of each stage waiting.
       </p>
     );
@@ -571,7 +571,7 @@ function Composer({
               }));
             }}
           >
-            <option value="">Blank — write a one-off</option>
+            <option value="">Blank (write a one-off)</option>
             {STAGES.map((st) =>
               sequenceOf(templates, st.key).length ? (
                 <optgroup key={st.key} label={st.label}>
@@ -752,7 +752,7 @@ function Composer({
           {needsFacts && (
             <p className="mt-2 text-[12.5px] leading-relaxed text-ink-2">
               {facts
-                ? `Live figures, read from the database when you press Send: ${facts.org_count} organizations, ${new Set(facts.countries).size} countries, ${facts.completion_count} completed surveys. Organizations only — the sandbox is never counted.`
+                ? `Live figures, read from the database when you press Send: ${facts.org_count} organizations, ${new Set(facts.countries).size} countries, ${facts.completion_count} completed surveys. Real organizations only. Sample data is never counted.`
                 : "This message quotes live figures. They couldn't be loaded here (is migration 0063 applied?), so it can't be sent yet."}
             </p>
           )}

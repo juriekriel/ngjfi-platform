@@ -1,7 +1,7 @@
 import LegalPage from "@/components/site/LegalPage";
 
 export const metadata = {
-  title: "Terms for organizations — The Jesus Following Index",
+  title: "Terms for organizations · The Jesus Following Index",
   description: "What an organization agrees to when it runs the Jesus Following Index. Draft for review.",
 };
 
@@ -18,7 +18,7 @@ export default function TermsPage() {
           body: (
             <p>
               The Jesus Following Index is free to run. You get the survey under your own name and colors, your own dashboard of grouped
-              results, and — once enough organizations near you take part — a comparison with your country and the
+              results, and, once enough organizations near you take part, a comparison with your country and the
               world.
             </p>
           ),
@@ -69,7 +69,7 @@ export default function TermsPage() {
           heading: "Removing answers",
           body: (
             <p>
-              Organizations cannot delete their own responses — if they could, the shared picture would stop being
+              Organizations cannot delete their own responses. If they could, the shared picture would stop being
               trustworthy. If answers were collected in error (for example, a link shared with the wrong group), ask the
               Collab and an administrator will remove them, with the reason recorded.
             </p>

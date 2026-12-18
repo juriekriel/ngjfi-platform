@@ -406,7 +406,7 @@ export default function Survey({
       <div className="flex-1 rounded-b-2xl bg-card p-6 shadow-sm">
         {!sb && (
           <p className="mb-4 rounded bg-paper-deep px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted">
-            Preview mode — Supabase not configured; answers won&apos;t be saved.
+            Preview mode: the database isn&apos;t connected, so answers won&apos;t be saved.
           </p>
         )}
         {error && <p className="mb-4 text-sm text-accent">{error}</p>}

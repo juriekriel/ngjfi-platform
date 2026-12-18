@@ -5,7 +5,7 @@ import { AGE_RANGE, WELCOME_MINUTES } from "@/lib/instrument";
 import rhythm from "@/data/church-rhythm.json";
 
 export const metadata = {
-  title: "For churches — The Jesus Following Index",
+  title: "For churches · The Jesus Following Index",
   description:
     "How a local church uses the Jesus Following Index through its year: decide why, tell parents, ask on a youth night, read it together, choose one focus, and ask again next year.",
 };
@@ -25,7 +25,7 @@ export const metadata = {
 
 const WHY: { t: string; d: string; caveat?: boolean }[] = [
   {
-    t: "Pastoral, not just numbers",
+    t: "More than attendance",
     d: "Attendance tells you who came. This shows who believes, who's growing, and who's helping someone else follow Jesus.",
   },
   {
@@ -55,7 +55,7 @@ export default function ChurchesPage() {
             <div>
               <p className="figcap">For churches</p>
               <h1 className="mt-4 text-[38px] font-bold leading-[1.05] tracking-tight text-ink sm:text-[52px]">
-                Know where your young people are with Jesus, not just who came on Sunday.
+                Know where your young people are with Jesus, as well as who came on Sunday.
               </h1>
               <p className="mt-5 max-w-[34rem] text-[18.5px] leading-relaxed text-ink-2">
                 The Jesus Following Index is a short, anonymous survey your young people{AGE_RANGE ? <> (aged {AGE_RANGE})</> : null} answer on their own phones,

@@ -20,7 +20,7 @@ export const PITCH_DOCS = [
     href: "/share/JesusIndex-two-pager.pdf",
     kicker: "Two-pager · 2 slides · PDF",
     title: "What the Jesus Following Index is, and how it works",
-    body: "The three questions and four tiers, what a young person answers, what your ministry sees, and how answers stay anonymous. Specifically written for a board or partner.",
+    body: "The three questions and four tiers, what a young person answers, what your ministry sees, and how answers stay anonymous. Written for a board or partner.",
   },
   {
     href: "/share/JesusIndex-church-pitch.pdf",
@@ -45,7 +45,7 @@ export default function PitchDocs() {
         Take it to your team.
       </h2>
       <p className="mt-3 max-w-measure text-[16.5px] leading-relaxed text-ink-2">
-        Download, print, or forward. These explain the Jesus Following Index in detail, and can be downloaded with one click.
+        Download, print, or forward. Each one explains the Jesus Following Index in detail.
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {PITCH_DOCS.map((f) => (

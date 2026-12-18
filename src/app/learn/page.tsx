@@ -91,7 +91,7 @@ export default function LearnPage() {
               {
                 n: "01",
                 h: "Yours, under your name",
-                p: "Young people see your ministry asking, with your logo and color. You run consent your way, with us confirming your agreement to consent.",
+                p: "Young people see your ministry asking, with your logo and color. You handle consent your way, and confirm on the platform that you have it.",
                 more: [
                   "Your name, color and logo on every screen young people see.",
                   "Your own welcome and closing message, for each survey you send.",
@@ -102,7 +102,7 @@ export default function LearnPage() {
               {
                 n: "02",
                 h: "Anonymous, always",
-                p: "We never ask for a name, email, birthdate or exact location. You own gathering consent locally.",
+                p: "We never ask for a name, email, birthdate or exact location. You gather consent locally.",
                 more: [
                   "We ask for an age range and a country.",
                   "IP addresses are never stored with answers.",

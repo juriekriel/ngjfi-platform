@@ -22,7 +22,7 @@
  * any stage. Order here is the order the board shows them.
  */
 export const STAGES = [
-  { key: "launch", label: "Launch", blurb: "Set up, consent, the first survey — and the pitch documents to share." },
+  { key: "launch", label: "Launch", blurb: "Set up, consent, the first survey, and the pitch documents to share." },
   { key: "support", label: "Support and Encouragement", blurb: "Check in, and make it easy to ask for help." },
   { key: "reading", label: "Reading your Data", blurb: "Read the results, compare with Collab Intelligence, ask for consulting." },
   { key: "global", label: "Global Perspective", blurb: "Part of something bigger: the organizations and countries taking part." },

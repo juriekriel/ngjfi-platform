@@ -170,7 +170,7 @@ export default function SurveyConsentStep({
         <p className="mt-1 text-[13.5px] text-ink-2">
           {adding
             ? "Confirm consent for another country it will run in. The countries already confirmed stay exactly as they are."
-            : "Confirm it for the first country it will run in — its link and QR code appear once that's done. You can add more countries later, one at a time."}
+            : "Confirm it for the first country it will run in. Its link and QR code appear once that's done. You can add more countries later, one at a time."}
         </p>
       </div>
 
@@ -220,8 +220,8 @@ export default function SurveyConsentStep({
       <p className="text-[13px] text-ink-2">
         <Link href="/resources/consent" target="_blank" className="font-semibold text-ink underline underline-offset-2">
           Read the full consent resource
-        </Link>{" "}
-        — the parent letter, the script, and the rules country by country.
+        </Link>
+        , with the parent letter, the script, and the rules country by country.
       </p>
 
       <fieldset>
@@ -274,7 +274,7 @@ export default function SurveyConsentStep({
                 );
               })}
             {!CONSENT_COUNTRIES_SORTED.some((c) => c.country.toLowerCase().includes(query.trim().toLowerCase())) && (
-              <li className="px-2.5 py-1.5 text-[13px] text-muted">No match — use “Another country” below.</li>
+              <li className="px-2.5 py-1.5 text-[13px] text-muted">No match. Use “Another country” below.</li>
             )}
           </ul>
         )}
@@ -293,10 +293,10 @@ export default function SurveyConsentStep({
                 <b className="text-ink">{c.country}</b> · {CARE_LABEL[c.care_level]}
                 <br />
                 Parent/guardian consent needed under {c.parental_consent_note}. Faith answers: {c.faith_data}. {c.summary}
-                {isFirstPass(c) && <span className="mt-1 block text-[11.5px] text-muted">First-pass reference, not yet checked by counsel — confirm locally.</span>}
+                {isFirstPass(c) && <span className="mt-1 block text-[11.5px] text-muted">First draft, not yet checked by a lawyer. Confirm locally.</span>}
                 {c.parental_consent_under > 18 && ages.some((a) => !bandIncludesMinors(a)) && (
                   <span className="mt-1 block font-semibold text-ink">
-                    Here a parent&apos;s consent may be needed under {c.parental_consent_under} — older than the 13–17 group. Check before inviting 18–{c.parental_consent_under - 1}-year-olds.
+                    Here a parent&apos;s consent may be needed under {c.parental_consent_under}, which is older than the 13–17 group. Check before inviting 18–{c.parental_consent_under - 1}-year-olds.
                   </span>
                 )}
               </li>
@@ -306,12 +306,12 @@ export default function SurveyConsentStep({
         )}
         {other.trim() && (
           <p className="mt-2 text-[12.5px] text-ink-2">
-            {other.trim()} isn&apos;t in our reference yet — check its law before you send, and take local advice if unsure.
+            {other.trim()} isn&apos;t in our reference yet. Check its law before you send, and take local advice if unsure.
           </p>
         )}
         {blocked.length > 0 && (
           <label className="mt-3 block">
-            <span className={lbl}>Local legal advice — required for {blocked.map((b) => b.country).join(", ")}</span>
+            <span className={lbl}>Local legal advice (required for {blocked.map((b) => b.country).join(", ")}</span>
             <input value={advice} onChange={(e) => setAdvice(e.target.value)} placeholder="Who advised you, and when"
               className="mt-1 w-full rounded-md border border-rule-2 px-2 py-1.5 text-[13.5px]" />
           </label>
@@ -342,7 +342,7 @@ export default function SurveyConsentStep({
             ))}
           </select>
         ) : (
-          <span className="mt-1 block text-[13.5px] text-ink-2">Not needed — this survey invites adults (18+) only.</span>
+          <span className="mt-1 block text-[13.5px] text-ink-2">Not needed. This survey invites adults (18+) only.</span>
         )}
       </label>
 
