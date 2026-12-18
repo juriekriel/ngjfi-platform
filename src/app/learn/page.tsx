@@ -38,8 +38,8 @@ export default function LearnPage() {
           </aside>
         </section>
 
-        {/* the model */}
-        <section className="py-10">
+        {/* the model — the front page's "Your results" card links here (#j12) */}
+        <section id="j12" className="scroll-mt-6 py-10">
           <GradientRule className="mb-8" />
           <div className="grid gap-9 md:grid-cols-[1fr_1.7fr] md:gap-12">
             <div>

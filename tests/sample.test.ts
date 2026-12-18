@@ -99,8 +99,12 @@ test("the landing page renders live components and carries no fabricated scores"
   // The front page draws the J12 through the shared figure set (J12Journey →
   // Figures), and — since round 4b — shows no figures of any kind: the global
   // view and every demo moved to /see-a-demo.
-  assert.match(home, /<J12Journey \/>/);
-  assert.match(src("../src/components/index/J12Journey.tsx"), /from "@\/components\/index\/Figures"/);
+  // Dec 2026: the J12 left the front page; the hero's "Your results" card
+  // (the J12 mark, no numbers) links to it on /learn.
+  assert.ok(!/<J12Journey/.test(home), "the J12 is on /learn, not the front page");
+  assert.match(home, /import \{ J12Grid \} from "@\/components\/index\/Figures"/);
+  assert.match(home, /href="\/learn#j12"/);
+  assert.match(src("../src/app/learn/page.tsx"), /id="j12"/);
   assert.ok(!/LiveSnapshot/.test(home), "the global view lives on /see-a-demo, not the front page");
 
   // Deliberate: the front page never pulls sample/fabricated results. Before
