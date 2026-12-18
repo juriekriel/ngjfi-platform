@@ -3,7 +3,7 @@ import { Footer, GradientRule, Masthead } from "@/components/site/Chrome";
 import Guarantees from "./Guarantees";
 import PitchDocs from "@/components/site/PitchDocs";
 import { itemSetMinutes } from "@/lib/instrument";
-import { BranchDiagram, Plate } from "@/components/index/Figures";
+import SurveyPaths from "@/components/site/SurveyPaths";
 import J12Journey from "@/components/index/J12Journey";
 
 export const metadata = {
@@ -40,30 +40,26 @@ export default function LearnPage() {
         </section>
 
         {/* the model — the front page's "Your results" card links here (#j12) */}
-        <section id="j12" className="scroll-mt-6 py-10">
-          <GradientRule className="mb-8" />
+        {/* J12Journey draws its own rule and spacing */}
+        <div id="j12" className="scroll-mt-6">
           <J12Journey />
-        </section>
+        </div>
 
         {/* how someone moves through it */}
-        <section className="py-10">
+        <section className="pb-10 pt-8">
           <GradientRule className="mb-8" />
-          <div className="grid gap-9 md:grid-cols-[1fr_1.7fr] md:gap-12">
-            <div>
-              <p className="figcap">How the survey itself works</p>
-              <h2 className="mt-2 text-[27px] font-bold leading-tight tracking-tight">
-                What you answer now determines what you get asked next
-              </h2>
-              <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-                The first question asks where someone&apos;s walk with Jesus is. Those already following get one set of questions; those not yet following get another, worded for them. Both are measured across the same four depths.
-              </p>
-              <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-                Answers from those still exploring go into a separate Exploration Index, with the same anonymity, and never change the main score. Then everyone answers a few questions about what has helped or held them back.
-              </p>
-            </div>
-            <Plate label="The two branches">
-              <BranchDiagram />
-            </Plate>
+          <p className="figcap">How the survey itself works</p>
+          <h2 className="mt-2 text-[27px] font-bold leading-tight tracking-tight">
+            What you answer now determines what you get asked next
+          </h2>
+          <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
+            The first questions ask where someone is with Jesus. From there the survey takes one of two paths, each worded for the person answering, and both measured across the same four depths. Answers on the Unengaged path go into a separate Exploration Index and never change the main score.
+          </p>
+          <p className="mt-3 max-w-measure text-[16px] leading-relaxed text-ink-2">
+            Pick a path below to walk through it.
+          </p>
+          <div className="mt-7">
+            <SurveyPaths />
           </div>
         </section>
 
