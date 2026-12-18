@@ -4,7 +4,8 @@
  * its demo) and /see-a-demo (where the same cards are the demo's tabs), so the
  * two pages always show the same picture for the same kind.
  *
- * Photos: free Pexels images (jibarofoto), cropped 4:3 and saved as small WebP
+ * Photos (Dec 2026, supplied by the team): a building for organizations, a
+ * steeple for churches, a cross for ministries — cropped 4:3 and saved as small WebP
  * files in public/images/landing — no image service, fast on a cheap phone.
  */
 
@@ -26,21 +27,21 @@ export const AUDIENCES: Audience[] = [
     label: "Organizations",
     line: "Networks and denominations: one picture across every church and group you serve.",
     photo: "audience-organizations",
-    alt: "A crowd gathered in an arena as a group prays on the stage",
+    alt: "A modern stone building among trees, with a path leading to it",
   },
   {
     key: "church",
     label: "Churches",
     line: "A youth group, a young-adults night, a camp: see where your young people are with Jesus.",
     photo: "audience-churches",
-    alt: "An open Bible held in one hand",
+    alt: "A church steeple with a cross against a blue sky",
   },
   {
     key: "ministry",
     label: "Ministries",
     line: "Student, campus and youth ministries: see whether your groups are forming disciples.",
     photo: "audience-ministries",
-    alt: "A young woman praying among a crowd at a youth gathering",
+    alt: "A white cross on a rooftop against a pale sky",
   },
 ];
 
