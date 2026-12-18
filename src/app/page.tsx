@@ -136,7 +136,7 @@ export default function Home() {
           <section aria-labelledby="serves-heading" className="py-14">
             <p className="figcap">How it serves you</p>
             <h2 id="serves-heading" className="mt-2 text-[28px] font-bold leading-tight tracking-tight sm:text-[34px]">
-              Share one link. See where your young people are.
+              One link is all it takes to see where your young people are.
             </h2>
             <ol className="mt-9 grid gap-5 md:grid-cols-3">
               {LOOP.map((s) => (
@@ -159,7 +159,7 @@ export default function Home() {
             <GradientRule className="mb-10" />
             <p className="figcap">What you get</p>
             <h2 id="promises-heading" className="mt-2 text-[28px] font-bold leading-tight tracking-tight sm:text-[34px]">
-              Built for ministries. Anonymous for young people.
+              Built for churches, organizations, and ministries
             </h2>
             <p className="mt-3 max-w-measure text-[16.5px] leading-relaxed text-ink-2">Pick yours to see a demo made for it.</p>
             <nav aria-label="See a demo for your kind of ministry" className="mt-7 grid gap-5 md:grid-cols-3">
