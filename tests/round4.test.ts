@@ -35,7 +35,9 @@ test("/see-a-demo: three tabs, the global view, and the call to action — in th
   const demo = code(read("src/app/see-a-demo/DemoExperience.tsx"));
   for (const s of ["SAMPLE_MINISTRY", "SAMPLE_ORG", "SAMPLE_CHURCH"]) assert.ok(demo.includes(s), s);
   for (const t of ['tab: "Ministry"', 'tab: "Organization"', 'tab: "Church"']) assert.ok(demo.includes(t), t);
-  assert.match(demo, /See it as a:/);
+  assert.match(demo, /See it as:/);
+  // Dec 2026: the tabs are the front page's photo cards, in the same order.
+  assert.match(demo, /<AudienceCard a=\{a\} active=\{on\} compact \/>/);
   assert.match(demo, /role="tablist"/);
   const order = ['role="tablist"', "<Season", "<LazyLiveSnapshot", "You can see this for your", "Join the Jesus Following Index →"].map((m) => demo.indexOf(m));
   order.forEach((i, k) => assert.ok(i > 0, `marker ${k}`));

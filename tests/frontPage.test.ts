@@ -8,15 +8,20 @@ const read = (p: string) => readFileSync(p, "utf8");
 const walk = (dir: string): string[] =>
   readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
 
-test("the front page is a short landing page: hero → how it serves you → J12 → what you get", () => {
+test("the front page is a short landing page: hero → how it serves you → built for ministries (tabs, then promises)", () => {
   const home = read("src/app/page.tsx");
-  const order = ["Join the Jesus Following Index →", 'href="/learn"', 'id="serves-heading"', "<J12Journey", 'id="promises-heading"', "<Footer"].map((m) => home.indexOf(m));
+  const order = ["Join the Jesus Following Index →", 'href="/learn"', 'id="serves-heading"', 'id="promises-heading"', "AUDIENCES.map", "PROMISES.map", "<Footer"].map((m) => home.indexOf(m));
   order.forEach((i, k) => assert.ok(i > 0, `marker ${k} present`));
   assert.deepEqual([...order].sort((a, b) => a - b), order, "sections are in order");
   assert.match(home, /Do you know where your young people are with Jesus\?/);
   // Dec 2026: exactly one Join and one Learn More button in the page body.
   assert.equal((home.match(/href="\/join"/g) ?? []).length, 1, "one Join button");
   assert.equal((home.match(/href="\/learn"/g) ?? []).length, 1, "one Learn More button");
+  // Dec 2026: three tabs, one per kind, each to its own demo.
+  assert.match(home, /href=\{demoHref\(a\.key\)\}/);
+  const aud = read("src/components/site/Audiences.tsx");
+  for (const l of ['label: "Organizations"', 'label: "Churches"', 'label: "Ministries"']) assert.ok(aud.includes(l), l);
+  assert.match(aud, /\/see-a-demo\?view=\$\{k\}/);
   assert.match(home, />\s*Learn More\s*</);
   assert.ok(!home.includes("And it stays free"), "no 'and it stays free' in the hero (Oct 2026 edit)");
   assert.ok(!/\{ t: "Free"/.test(home), "free is said in the text, not as a benefit tile");
@@ -44,7 +49,9 @@ test("the nav says Sign in and Join; the footer carries Our story, Privacy, Term
   assert.match(chrome, /Join the Jesus Following Index\s*</);
   assert.match(chrome, /href="\/see-a-demo">See a Demo</);
   assert.match(chrome, /COLLAB_URL = "https:\/\/nextgencollab\.global"/);
-  assert.match(chrome, /About the Next Gen Global Collab/);
+  // Dec 2026: the "About the Collab" tab left the masthead; the footer credit keeps the link.
+  assert.ok(!/About the Next Gen Global Collab/.test(chrome));
+  assert.match(chrome, /Built by the\{" "\}[\s\S]*?href=\{COLLAB_URL\}[\s\S]*?NextGen Global Collab\s*<\/a>\s*<\/p>/);
   for (const l of ["Our story", "Privacy", "Terms", "Consent"]) assert.ok(chrome.includes(`"${l}"`), l);
   for (const p of ["learn", "tour", "join", "access", "organization", "our-story"]) {
     assert.match(read(`src/app/${p}/page.tsx`), /<Footer \/>/, `/${p} has the footer`);

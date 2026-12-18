@@ -30,6 +30,7 @@ import { DomainBars, IndexPlate, IntegrityNote, ItemLedger, JourneyFunnel, Matri
 import { SAMPLE_CHURCH, SAMPLE_MINISTRY, SAMPLE_ORG, itemLabel, sampleDashboard, sampleTierCounts, type SampleOrg } from "@/lib/sample";
 import { DOMAINS, DOMAIN_SHORT, MATRIX_PHRASE, TIERS, TIER_LABEL, fig } from "@/lib/model";
 import { ITEM_SETS } from "@/lib/instrument";
+import { AUDIENCES, AudienceCard } from "@/components/site/Audiences";
 
 type ViewKey = "ministry" | "organization" | "church";
 
@@ -46,18 +47,8 @@ type DemoView = {
   invite: string;
 };
 
+// Same order as the front page's tabs (src/components/site/Audiences.tsx).
 const VIEWS: DemoView[] = [
-  {
-    key: "ministry",
-    tab: "Ministry",
-    noun: "ministry",
-    org: SAMPLE_MINISTRY,
-    who: "A student ministry",
-    survey: "j12",
-    rooms: "Campus groups · Summer camp · Online small groups",
-    intro: "runs student groups on several campuses, a summer camp and online small groups.",
-    invite: "Staff share one link in each campus group chat; the camp prints the QR code on its program.",
-  },
   {
     key: "organization",
     tab: "Organization",
@@ -79,6 +70,17 @@ const VIEWS: DemoView[] = [
     rooms: "Sunday youth · Young adults · Easter camp",
     intro: "has a Sunday youth group, a young-adults gathering and an Easter camp.",
     invite: "The youth pastor shows the QR code at the end of a Sunday gathering; most answer before they leave.",
+  },
+  {
+    key: "ministry",
+    tab: "Ministry",
+    noun: "ministry",
+    org: SAMPLE_MINISTRY,
+    who: "A student ministry",
+    survey: "j12",
+    rooms: "Campus groups · Summer camp · Online small groups",
+    intro: "runs student groups on several campuses, a summer camp and online small groups.",
+    invite: "Staff share one link in each campus group chat; the camp prints the QR code on its program.",
   },
 ];
 
@@ -120,11 +122,14 @@ export default function DemoExperience() {
           <DataLabel kind="demo" />
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <span id="see-your" className="text-[17px] font-bold text-ink">See it as a:</span>
-          <div role="tablist" aria-labelledby="see-your" className="grid w-full grid-cols-3 gap-1 rounded-xl border border-rule bg-paper-deep p-1 sm:inline-flex sm:w-auto">
+        {/* The tabs are the same photo cards as the front page's "Built for
+            ministries" (Dec 2026): pick the picture that looks like you. */}
+        <div className="mt-9">
+          <span id="see-your" className="text-[17px] font-bold text-ink">See it as:</span>
+          <div role="tablist" aria-labelledby="see-your" className="mt-3 grid grid-cols-3 gap-2 sm:gap-4">
             {VIEWS.map((v) => {
               const on = v.key === key;
+              const a = AUDIENCES.find((x) => x.key === v.key)!;
               return (
                 <button
                   key={v.key}
@@ -142,12 +147,9 @@ export default function DemoExperience() {
                     document.getElementById(`tab-${next.key}`)?.focus();
                   }}
                   tabIndex={on ? 0 : -1}
-                  className={`flex items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-[14px] font-semibold transition-colors sm:px-4 sm:text-[15px] ${
-                    on ? "bg-plate text-ink shadow-sm" : "text-ink-2 hover:text-ink"
-                  }`}
+                  className={`group rounded-2xl p-1 text-left transition ${on ? "ring-2 ring-emerald ring-offset-2 ring-offset-paper" : "hover:ring-1 hover:ring-rule-2"}`}
                 >
-                  <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: v.org.brand, opacity: on ? 1 : 0.5 }} />
-                  {v.tab}
+                  <AudienceCard a={a} active={on} compact />
                 </button>
               );
             })}
