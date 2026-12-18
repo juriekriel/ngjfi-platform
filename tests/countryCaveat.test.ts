@@ -48,7 +48,7 @@ test("the front page: who it's for, what you do, what they see, and the caveat b
   assert.match(home, /\{AGE_RANGE\}/, "the age range comes from the instrument, never typed");
   assert.ok(!/1[0-9]–[2-9][0-9]/.test(home), "no age range typed into the front page");
   // Dec 2026 landing page: the three-step loop replaces the five-step list (now on /tour).
-  assert.match(home, /Share one link\. See where your young people are\./);
+  assert.match(home, /One link is all it takes to see where your young people are\./);
   assert.match(home, /<CountryCaveat /);
   assert.ok(!/In about \$\{WELCOME_MINUTES\} minutes, your dashboard/.test(home), "survey length is not the dashboard's timing");
   assert.match(read("src/components/index/J12Journey.tsx"), /\{total\} core questions\./);

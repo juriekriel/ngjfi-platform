@@ -3,7 +3,8 @@ import { Footer, GradientRule, Masthead } from "@/components/site/Chrome";
 import Guarantees from "./Guarantees";
 import PitchDocs from "@/components/site/PitchDocs";
 import { itemSetMinutes } from "@/lib/instrument";
-import { BranchDiagram, Matrix, Plate } from "@/components/index/Figures";
+import { BranchDiagram, Plate } from "@/components/index/Figures";
+import J12Journey from "@/components/index/J12Journey";
 
 export const metadata = {
   title: "Learn about the Jesus Following Index",
@@ -41,21 +42,7 @@ export default function LearnPage() {
         {/* the model — the front page's "Your results" card links here (#j12) */}
         <section id="j12" className="scroll-mt-6 py-10">
           <GradientRule className="mb-8" />
-          <div className="grid gap-9 md:grid-cols-[1fr_1.7fr] md:gap-12">
-            <div>
-              <p className="figcap">What it measures</p>
-              <h2 className="mt-2 text-[27px] font-bold leading-tight tracking-tight">Three questions at four depths</h2>
-              <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-                The three questions are <b>what</b> we measure: Do they follow Jesus? Do they participate in His mission? Does their world look different? The four tiers are <b>how deep</b> it has gone: exposure, response, formation, and multiplication.
-              </p>
-              <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-                Each survey question belongs to a box in the grid. Read across a row to see how far faith has gone in one area. Read down a column to see what your group has reached. Where the numbers drop between columns is where to focus.
-              </p>
-            </div>
-            <Plate label="The J12 Model">
-              <Matrix phrases />
-            </Plate>
-          </div>
+          <J12Journey />
         </section>
 
         {/* how someone moves through it */}
