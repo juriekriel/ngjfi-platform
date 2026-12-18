@@ -7,9 +7,9 @@ import { NAVY, VERMILLION } from "@/lib/model";
 import { WELCOME_MINUTES } from "@/lib/instrument";
 
 export const metadata = {
-  title: "Our story — The Jesus Following Index",
+  title: "Our story · The Jesus Following Index",
   description:
-    "The long version: the question the Collab could not answer, the fifty-country study that collapsed, and the pivot to a shared standard.",
+    "How the Jesus Following Index came about: the question the Collab could not answer, the fifty-country study that could not be done, and the move to a shared measure.",
 };
 
 /**
@@ -56,17 +56,14 @@ export default function HistoryPage() {
               and giving it away.
             </h1>
             <p className="mt-6 max-w-measure text-[18px] leading-relaxed text-ink-2">
-              That sentence is the whole through-line, and it took about eighteen months of expensive
-              discovery to earn. What follows is the record — including the parts where the plan
-              failed, because the shape of the thing now only makes sense against what it stopped
-              being.
+              Getting there took about eighteen months. Below is what happened, including the parts
+              where the plan failed. Those failures shaped what the Jesus Following Index is now.
             </p>
           </div>
           <aside className="self-end">
             <p className="margin-note border-l-2 border-emerald pl-3">
-              Six eras. Open one to read the steps, the arguments, and what each decision changed.
-              Nothing here is marketing copy — it is compiled from the working documents, the meeting
-              notes and the build sessions.
+              Six stages. Open one to read the steps, the debates, and what each decision changed.
+              It is drawn from the working documents, meeting notes and build sessions.
             </p>
           </aside>
         </section>
@@ -83,20 +80,19 @@ export default function HistoryPage() {
               <p className="figcap">The evidence that started it</p>
               <h2 className="mt-2 text-[27px] font-bold leading-tight tracking-tight">Belief outruns practice.</h2>
               <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-                The Dallas–Fort Worth pilot is the only data the project ran before the platform itself
-                existed, and it did the job a pilot is supposed to do: it found a gap nobody could
-                argue with. Near-universal assent to the beliefs. Barely a quarter reading scripture
-                daily. And a third fewer people mentoring someone than being mentored.
+                The Dallas–Fort Worth pilot is the only survey the project ran before the platform was
+                built. It showed a clear gap. Almost everyone agreed with the beliefs. About a quarter
+                read the Bible daily. And fewer people were mentoring someone than were being mentored.
               </p>
               <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-                That second gap — <b>the mentorship deficit</b> — is arithmetic with a horizon on it. A
-                movement where fewer people reproduce than are being formed does not compound. It is
-                also precisely why <i>multiplication</i> is a tier of its own rather than a footnote.
+                We call that second gap <b>the mentorship deficit</b>. If fewer people pass faith on
+                than are being discipled, the movement does not grow. That is why
+                <i> multiplication</i> is a tier of its own.
               </p>
               <p className="margin-note mt-5 border-l-2 border-rule pl-3">
-                DFW pilot, Centiment panel, under-30s, 2025. Cited, not re-published as a platform
-                figure — every score the platform itself reports comes from organizations running the
-                Index, gated behind the same critical-mass rule as everything else on this site.
+                DFW pilot, Centiment panel, under-30s, 2025. Quoted here as background only. Every
+                score the platform reports comes from organizations running the Jesus Following Index, and follows the
+                same minimum-numbers rule as everything else on this site.
               </p>
             </div>
             <div>
@@ -128,9 +124,8 @@ export default function HistoryPage() {
               </Plate>
               <p className="figcap mt-3 leading-relaxed">
                 Shown on the platform&apos;s 1–5 scale, converted from the pilot&apos;s raw
-                percentage-affirming for comparability with every other score on this site. Navy is
-                level. Vermillion marks the practices that fall away — color only ever means
-                something.
+                percentages so it compares with every other score on this site. Navy bars are the
+                higher scores. Red bars mark the practices that fall away.
               </p>
             </div>
           </div>
@@ -139,24 +134,22 @@ export default function HistoryPage() {
         {/* the model */}
         <section className="py-10">
           <GradientRule className="mb-8" />
-          <p className="figcap">What it actually measures</p>
+          <p className="figcap">What it measures</p>
           <h2 className="mt-2 text-[27px] font-bold leading-tight tracking-tight">Three questions × four tiers.</h2>
           <div className="mt-5 grid gap-8 md:grid-cols-[1fr_1.6fr] md:gap-12">
             <div>
               <p className="max-w-measure text-[16px] leading-relaxed text-ink-2">
                 The three questions are <i>what</i> we measure. The four tiers are <i>how deep it has
-                gone</i>. Every item in the instrument carries exactly one of each, which is what makes
-                a single {WELCOME_MINUTES}-minute survey readable through two completely different lenses.
+                gone</i>. Every survey question belongs to one of each, so the same
+                {" "}{WELCOME_MINUTES}-minute survey can be read both ways.
               </p>
               <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-                Read across a row and you learn how far one question has traveled. Read down a column
-                and you learn what an entire group has and has not yet reached. The narrowing between
-                columns is the diagnosis.
+                Read across a row to see how far faith has gone in one area. Read down a column to see
+                what a whole group has reached. Where the scores drop between columns is where to focus.
               </p>
               <p className="margin-note mt-5 border-l-2 border-rule pl-3">
-                This grid is rendered by the same component the live dashboard uses — with plain
-                language in the cells instead of scores. There is no second, prettier version of the
-                model kept for marketing.
+                This is the same grid the live dashboard uses, with words in the cells instead of
+                scores.
               </p>
             </div>
             <Plate label="The J12 · the model" figure="Fig. 05">
@@ -169,20 +162,20 @@ export default function HistoryPage() {
         <section id="integrity" className="mt-4 overflow-hidden rounded-2xl bg-ink text-paper shadow-sm">
           <span aria-hidden className="block h-1 bg-gradient-to-r from-emerald via-emerald-deep to-violet" />
           <div className="px-6 py-10 sm:px-10 sm:py-12">
-            <p className="figcap text-muted">The line that governs everything</p>
+            <p className="figcap text-muted">Our first rule</p>
             <h2 className="mt-3 text-[30px] font-bold leading-[1.15] tracking-tight text-paper sm:text-[36px]">
               We will never claim to speak for a nation.
             </h2>
             <div className="mt-6 grid max-w-4xl gap-x-10 gap-y-4 text-[16px] leading-relaxed text-rule md:grid-cols-2">
               <p>
-                Crowdsourced data is only responsible if you are honest about what it is. Every score
-                on this platform carries its sample size. No benchmark appears for a country until
+                Data gathered this way is only useful if we are honest about what it is. Every score
+                on this platform shows how many people it is based on. No benchmark appears for a country until
                 enough people there have completed the Jesus Following Index.
               </p>
               <p>
                 No organization ever sees another organization&apos;s results. No organization ever sees
-                an individual response — not even its own respondents&apos;. There are no cross-org
-                league tables, and there will not be.
+                an individual response, including from its own young people. We do not rank
+                organizations against each other, and we will not.
               </p>
             </div>
           </div>
@@ -194,8 +187,8 @@ export default function HistoryPage() {
           <p className="figcap">Still unsettled</p>
           <h2 className="mt-2 text-[27px] font-bold leading-tight tracking-tight">Questions we have not answered.</h2>
           <p className="mt-3 max-w-measure text-[16px] leading-relaxed text-ink-2">
-            Publishing these is deliberate. A measurement standard that hides its open problems is not
-            a standard, it is a product. If you have a view on any of them, we want it.
+            We publish these on purpose. A shared measure should be open about what is still
+            unsettled. If you have a view on any of them, please tell us.
           </p>
           <ol className="mt-7 space-y-6">
             {OPEN_QUESTIONS.map((o, i) => (
@@ -209,7 +202,7 @@ export default function HistoryPage() {
             ))}
           </ol>
           <p className="mt-8 max-w-measure text-[16px] font-semibold leading-relaxed text-ink">
-            Clay to be moulded — not a vase to be baked.
+            Clay to be shaped, not a vase already fired.
           </p>
         </section>
 

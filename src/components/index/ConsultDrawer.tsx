@@ -120,8 +120,8 @@ export default function ConsultDrawer({
           <>
             <h2 id="consult-title" className="text-[26px] font-bold leading-tight tracking-tight">What does this mean?</h2>
             <p className="text-[14.5px] leading-relaxed text-ink-2">
-              Ask the Collab. A facilitator reads the same view you are looking at and comes back to
-              you with what it means and what to try next.
+              Ask the Collab. A facilitator looks at the same view you are seeing and replies with what
+              it means and what to try next.
             </p>
             <div className="rounded-xl border border-rule bg-paper-deep px-4 py-3.5">
               <p className="font-mono text-[10.5px] uppercase tracking-wider text-ink-2">You are looking at</p>
@@ -153,7 +153,7 @@ export default function ConsultDrawer({
             </label>
             <p className="border-l-2 border-rule pl-3 text-[13px] leading-relaxed text-ink-2">
               What is sent: your question, your organization&apos;s name, your sign-in email and the
-              view above. No respondent&apos;s answers go with it — there are none to send.
+              view above. No respondent&apos;s answers are sent with it. You don&apos;t have any to send.
             </p>
             {status === "error" && err && <p className="text-[13px] text-vermillion">{err}</p>}
             <div className="mt-auto flex gap-2.5 pt-2">

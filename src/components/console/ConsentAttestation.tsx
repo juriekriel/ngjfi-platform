@@ -89,7 +89,7 @@ export default function ConsentAttestation({
         <span aria-hidden className="mt-1.5 h-2.5 w-2.5 flex-none rounded-full" style={{ background: "rgb(var(--c-green))" }} />
         <span>
           Affirmed on {new Date(status.attested_at as string).toLocaleDateString()}: your organization will gather consent for every
-          survey it sends. Keep your consent records with you — the Jesus Following Index never asks for them. Each survey is then confirmed on its own
+          survey it sends. Keep your consent records yourself. The Jesus Following Index never asks for them. Each survey is then confirmed on its own
           card, one country at a time, before its link and QR code appear; add a country whenever you have consent there.
         </span>
       </p>
@@ -99,13 +99,13 @@ export default function ConsentAttestation({
     <div className="flex flex-col gap-3">
       <WhyConsentBlock compact />
       <p className="text-[13px] text-ink-2">
-        <Link href="/resources/consent" className="font-semibold text-ink underline underline-offset-2">Read the full consent resource</Link>{" "}
-        — the parent letter, a script to read, and the rules country by country.
+        <Link href="/resources/consent" className="font-semibold text-ink underline underline-offset-2">Read the full consent resource</Link>
+        , with the parent letter, a script to read, and the rules country by country.
       </p>
       <p className="text-[13.5px] leading-relaxed text-ink-2">
         {status.attested
           ? "The consent statement has been updated since your organization last confirmed it. Your surveys keep collecting in the countries already confirmed; please read and affirm the current version before you add a country."
-          : "Affirm this once for your organization. Then confirm each survey for each country it runs in — you can add countries later, one at a time. Test links work in the meantime."}
+          : "Affirm this once for your organization. Then confirm each survey for each country it runs in. You can add countries later, one at a time. Test links work in the meantime."}
       </p>
       <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[13.5px] leading-relaxed text-ink">
         {CONSENT_STATEMENT.map((line) => (

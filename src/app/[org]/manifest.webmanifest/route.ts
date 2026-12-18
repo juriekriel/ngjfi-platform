@@ -35,7 +35,7 @@ export async function GET(_req: Request, { params }: { params: { org: string } }
     id: `/${org}`,
     name: `${name} · survey`,
     short_name: name.length > 12 ? name.slice(0, 12) : name,
-    description: `${name}'s survey — works with no signal once opened.`,
+    description: `${name}'s survey. Works without signal once opened.`,
     start_url: `/${org}`,
     scope: `/${org}`,
     display: "standalone",

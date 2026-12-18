@@ -177,7 +177,7 @@ export default function DashboardPage({ params }: { params: { org: string } }) {
     const res = data as { ok: boolean; reason?: string; email_domain?: string; expected?: string };
     if (res.ok) { setMsg(null); load(); }
     else if (res.reason === "already_claimed")
-      setMsg("This organization already has its Org Administrator. Ask them to add you from Team & access on their dashboard — then use the sign-in link they send you.");
+      setMsg("This organization already has its Org Administrator. Ask them to add you from Team & access on their dashboard, then use the sign-in link they send you.");
     else setMsg(`Your email domain (${res.email_domain}) doesn't match this ministry's domain (${res.expected}).`);
   }
 
@@ -226,7 +226,7 @@ export default function DashboardPage({ params }: { params: { org: string } }) {
   let empty: { title: string; body: string } | null = dash.suppressed
     ? {
         title: `${dash.n} of ${floor} needed before we show a score`,
-        body: "A floor the whole platform holds to. Below this many people an average risks pointing back to one or two real young people, so nothing derived is shown. Your count is real and visible either way.",
+        body: "Every dashboard uses this minimum. With fewer people, an average could point back to one or two young people, so no scores are shown. Your count is still shown.",
       }
     : null;
 
@@ -238,19 +238,19 @@ export default function DashboardPage({ params }: { params: { org: string } }) {
     if (l.is_test)
       empty = {
         title: "This is a test link",
-        body: "Everything works exactly as it will for real — the survey, the offline queue, the thank-you screen — but answers given here are kept apart. They never count in any score, count, map or Collab figure, and they're deleted automatically after 7 days. For a real survey, make a new link without the Test box ticked.",
+        body: "Everything works as it will for real, including the survey, offline saving and the thank-you screen, but answers given here are kept separate. They never count in any score, count, map or Collab figure, and they're deleted automatically after 7 days. For a real survey, make a new link without the Test box ticked.",
       };
     else if (roomErr) empty = { title: "This survey couldn't load", body: roomErr };
     else if (!roomDash) empty = { title: "Loading this survey…", body: "" };
     else if (roomDash.n === 0 && l.status === "scheduled" && l.active_from)
       empty = {
         title: `This link opens ${new Date(l.active_from).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}`,
-        body: "Nothing has come through it yet, so there is nothing to show — and a zero would be a lie. Its results appear here once enough people finish, and they count toward your organization's overall results at the same time.",
+        body: "No one has answered through it yet, so there is nothing to show. Its results appear here once enough people finish, and they count toward your organization's overall results at the same time.",
       };
     else if (roomDash.suppressed)
       empty = {
         title: `${roomDash.n} of ${roomDash.min_n} needed before this survey shows a score`,
-        body: "Each survey holds to its own floor, because a small survey is exactly where a score could point back to a person. These responses already count toward your organization's overall results.",
+        body: "Each survey has its own minimum, because a small survey is where a score could most easily point back to a person. These responses already count toward your organization's overall results.",
       };
     else empty = null;
   }
@@ -319,7 +319,7 @@ export default function DashboardPage({ params }: { params: { org: string } }) {
         demoPreview ? (
           <div className="rounded-xl border border-rule bg-plate px-4 py-3 text-[13.5px] text-ink-2">
             <b className="text-ink">Open preview of a sample organization.</b> A real ministry&apos;s dashboard is only
-            reachable after email verification against its own website domain — and shows aggregates only.
+            reachable after email verification against its own website domain, and shows group results only.
           </div>
         ) : (
           <RoomCards

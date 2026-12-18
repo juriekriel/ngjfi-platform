@@ -70,7 +70,7 @@ function Cards({ org: slug }: { org: string }) {
         <p className="font-mono text-[11px] uppercase tracking-wider text-ink-2">{name} · printable cards</p>
         <h1 className="mt-2 text-[24px] font-bold tracking-tight">This survey needs consent first</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
-          Its QR cards appear once an organization admin has confirmed consent for your organization and for this survey —
+          Its QR cards appear once an organization admin has confirmed consent for your organization and for this survey,
           on the survey&apos;s card in your dashboard. No consent, no participation.
         </p>
         <a href={`/${slug}/dashboard`} className="mt-5 inline-block rounded-lg bg-ink px-4 py-2.5 text-[14px] font-semibold text-paper no-underline">

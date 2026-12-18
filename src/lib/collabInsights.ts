@@ -83,7 +83,7 @@ export const BAND_LABEL: Record<RateBand, string> = {
 // ── Export ──────────────────────────────────────────────────────────────────
 
 export const DATASETS = [
-  { key: "timeline", label: "Timeline — started vs completed", yearly: true },
+  { key: "timeline", label: "Timeline: started vs completed", yearly: true },
   { key: "countries", label: "Countries reached per year", yearly: true },
   { key: "languages", label: "Survey languages in use per year", yearly: true },
   { key: "translations", label: "Translation pipeline (languages created)", yearly: false },
@@ -95,7 +95,7 @@ export const DATASETS = [
 export type DatasetKey = (typeof DATASETS)[number]["key"];
 
 export const FORMATS = [
-  { key: "csv", label: "CSV", note: "one file per dataset — zipped when you pick more than one" },
+  { key: "csv", label: "CSV", note: "one file per dataset, zipped when you pick more than one" },
   { key: "xlsx", label: "Excel (.xlsx)", note: "one sheet per dataset" },
   { key: "json", label: "JSON", note: "one file, every dataset" },
 ] as const;
@@ -214,7 +214,7 @@ export function buildTables(d: Insights, datasets: DatasetKey[], years: number[]
     key: "about", name: "About",
     rows: [
       ["field", "value"],
-      ["scope", "Of those who have completed the Jesus Following Index — never a whole population. Aggregates only; no individual response."],
+      ["scope", "Of those who have completed the Jesus Following Index, never a whole population. Group results only; no individual response."],
       ["data_space", d.space ?? "live"],
       ["generated_at", ctx.generatedAt.toISOString()],
       ["years", [...want].sort().join(" ")],
@@ -225,7 +225,7 @@ export function buildTables(d: Insights, datasets: DatasetKey[], years: number[]
       ["rate_bands", `exceptional ≥ ${bands.exceptional} · healthy ≥ ${bands.healthy} · average ≥ ${bands.average} · low ≥ ${bands.low}`],
       ["score_gate_n", d.gate ?? null],
       ["min_group_n", d.min_group_n ?? null],
-      ["suppressed", "A cell or year below its gate carries no figure — shown as 'suppressed'."],
+      ["suppressed", "A cell or year below the minimum has no figure and is shown as 'suppressed'."],
     ],
   });
   return out;

@@ -203,7 +203,7 @@ export default function ConsentRegister({ sb }: { sb: SupabaseClient | null }) {
         </table>
       </div>
       <p className="text-[12px] text-muted">
-        Staff names and dates only — nothing about any young person. Consent records themselves stay with each
+        Staff names and dates only. Nothing about any young person. Consent records themselves stay with each
         organization.
       </p>
     </div>

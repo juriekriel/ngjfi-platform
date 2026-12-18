@@ -211,7 +211,7 @@ export default function SurveyDemo({
                 ) : (
                   <>
                     Their answer joins {org.name}&apos;s picture of how their community is
-                    following Jesus. Nobody — not even their own youth leader — will ever see this
+                    following Jesus. Nobody, not even their own youth leader, will ever see this
                     individual response.
                   </>
                 )}

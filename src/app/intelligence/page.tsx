@@ -1,9 +1,9 @@
 import IntelligenceEntry from "@/components/index/IntelligenceEntry";
 
 export const metadata = {
-  title: "Collab Intelligence — The Jesus Following Index",
+  title: "Collab Intelligence · The Jesus Following Index",
   description:
-    "The crowdsourced picture across every participating organization. Live space only — no synthetic data has ever been in it.",
+    "Combined results from every participating organization. Real data only; no sample data has ever been shown here.",
 };
 
 /**

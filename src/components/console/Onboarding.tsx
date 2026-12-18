@@ -103,7 +103,7 @@ export function ApplicationsBand({
     <Band
       letter="A"
       title="Applications"
-      gloss="Everyone who has asked to come in — through “Join the Jesus Following Index”, an access request, or by setting their ministry up themselves. Each becomes a working organization with one action."
+      gloss="Everyone who has asked to join, through “Join the Jesus Following Index”, an access request, or by setting up their ministry themselves. One click turns each into a working organization."
       figure={apps ? `${apps.join.length + apps.access.length + apps.pending_orgs.length} waiting` : "…"}
     >
       {err && <p className="text-[13px] text-vermillion">{err}</p>}
@@ -118,7 +118,7 @@ export function ApplicationsBand({
             setMsg(
               r.attached
                 ? `Created ${r.short_name}. ${r.email} already had an account and is attached now.`
-                : `Created ${r.short_name}. ${r.email} is invited — they'll be attached the first time they sign in.`,
+                : `Created ${r.short_name}. ${r.email} is invited. They'll be added the first time they sign in.`,
             );
             load();
             onChanged();
@@ -262,7 +262,7 @@ export function CreateOrgForm({
         <Field label="Organization name">
           <input required value={name} onChange={(e) => { setName(e.target.value); if (!shortTouched) setShort(suggestShortName(e.target.value)); }} className="w-full rounded-lg border border-rule-2 px-3 py-2 text-[14px]" />
         </Field>
-        <Field label="Short name · its survey link, printed on QR cards — can't be changed later">
+        <Field label="Short name · its survey link, printed on QR cards (can't be changed later)">
           <input required value={short} onChange={(e) => { setShortTouched(true); setShort(e.target.value.toLowerCase()); }} pattern="[a-z][a-z0-9-]{1,31}" className="w-full rounded-lg border border-rule-2 px-3 py-2 font-mono text-[14px]" />
         </Field>
         <Field label="Owner's email · invited as organization admin">
@@ -276,8 +276,8 @@ export function CreateOrgForm({
         </Field>
         <Field label="Starts">
           <select value={status} onChange={(e) => setStatus(e.target.value as "active" | "pending")} className="w-full rounded-lg border border-rule-2 bg-plate px-3 py-2 text-[14px]">
-            <option value="active">Active — can collect responses now</option>
-            <option value="pending">Pending — can set up, not collect yet</option>
+            <option value="active">Active: can collect responses now</option>
+            <option value="pending">Pending: can set up, not collect yet</option>
           </select>
         </Field>
       </div>
@@ -364,7 +364,7 @@ export function OrgManagePanel({ shortName, onChanged }: { shortName: string; on
       setMsg(
         newRole === "org_admin"
           ? live ? `${who} is now the Org Administrator.` : `${who} becomes the Org Administrator the first time they sign in.`
-          : live ? `${who} is a coordinator now.` : `${who} is invited — attached the first time they sign in.`,
+          : live ? `${who} is a coordinator now.` : `${who} is invited, and will be added the first time they sign in.`,
       );
       setNewEmail("");
       load();
@@ -555,7 +555,7 @@ export function NoHouse() {
                 <p className="text-[16px] font-semibold">Set your ministry up</p>
                 <p className="mt-1 text-[14px] leading-relaxed text-ink-2">
                   Your email is at {ob.email.split("@")[1]}. If that is your ministry&apos;s own domain, you can set it up
-                  now — links, branding, team — and it starts collecting once the Collab approves it.
+                  now (links, branding, team), and it starts collecting once the Collab approves it.
                 </p>
                 <div className="mt-3"><Action primary onClick={() => setSetup(true)}>Set up my ministry →</Action></div>
               </div>
@@ -631,8 +631,8 @@ type SetupCall = {
 export function setupCallMailto(c: Pick<SetupCall, "email" | "org_name">): string {
   const subject = "Your Jesus Following Index setup call";
   const body =
-    `Hi,\n\nThanks for joining the Jesus Following Index with ${c.org_name}. You asked about a 30-minute setup call — ` +
-    `we'll set up your survey together and walk your team through reading the results.\n\n` +
+    `Hi,\n\nThanks for joining the Jesus Following Index with ${c.org_name}. You asked about a 30-minute setup call. ` +
+    `We'll set up your survey together and walk your team through reading the results.\n\n` +
     `What times work for you in the next week or two? Let me know your time zone too.\n\n` +
     `Thanks,\n`;
   return `mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

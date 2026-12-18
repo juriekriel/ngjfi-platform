@@ -99,13 +99,13 @@ export default function SharedViewPage({ params }: { params: { token: string } }
       <Notice
         brand={data.org}
         title="Too many wrong passcodes"
-        body={`This link is locked for now${data.until ? ` — try again after ${new Date(data.until).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}` : ""}. Ask whoever shared it for the passcode.`}
+        body={`This link is locked for now${data.until ? `. Try again after ${new Date(data.until).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}` : ""}. Ask whoever shared it for the passcode.`}
       />
     );
 
   if (data.status === "passcode_required" || data.status === "passcode_wrong")
     return (
-      <Notice brand={data.org} title="Enter the passcode" body="Whoever shared this link has the passcode — it's usually sent separately.">
+      <Notice brand={data.org} title="Enter the passcode" body="Whoever shared this link has the passcode. It's usually sent separately.">
         <form
           className="mt-4 flex gap-2"
           onSubmit={(e) => { e.preventDefault(); if (passcode.trim()) load(passcode); }}
@@ -199,7 +199,7 @@ export default function SharedViewPage({ params }: { params: { token: string } }
               <WorldHeatMap countries={map.countries} tier={tier} reached={map.reached} gate={map.country_gate} />
               <p className="text-[13px] leading-relaxed text-ink-2">
                 {map.published
-                  ? `Each country's color is everyone there who has completed the Jesus Following Index — from any organization — and appears once ${map.country_gate.toLocaleString()} have. `
+                  ? `Each country's color is everyone there who has completed the Jesus Following Index, through any organization, and appears once ${map.country_gate.toLocaleString()} have. `
                   : "Country colors appear once the Collab publishes its shared view. "}
                 Outlined countries are where {inRoom ? "this survey" : org.name} reached {floor.toLocaleString()} or more people.
               </p>
@@ -210,7 +210,7 @@ export default function SharedViewPage({ params }: { params: { token: string } }
               <p className="max-w-lg text-[14.5px] leading-relaxed text-ink-2">
                 {inRoom
                   ? "A single survey holds its own floor, because a small group is exactly where a score could point back to a person. These responses already count toward the organization's overall results."
-                  : "A floor the whole platform holds to. Below this many people an average risks pointing back to one or two real young people, so nothing derived is shown."}
+                  : "Every dashboard uses this minimum. With fewer people, an average could point back to one or two young people, so no scores are shown."}
               </p>
             </div>
           ) : (

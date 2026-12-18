@@ -15,7 +15,7 @@ import { DOMAIN_SHORT, TIER_LABEL } from "@/lib/model";
 import en from "@/data/i18n/en.json";
 
 export const metadata = {
-  title: "The entire survey — The Jesus Following Index",
+  title: "The entire survey · The Jesus Following Index",
   description: "Every question young people are asked today, word for word, in the order they meet them.",
 };
 
@@ -97,7 +97,7 @@ function describeRule(rule: ShowIf, all: InstrumentItem[]): string {
   };
   const parts: string[] = [];
   if (rule.all?.length) parts.push(rule.all.map(clause).join(", and "));
-  if (rule.any?.length) parts.push(rule.any.map(clause).join(" — or "));
+  if (rule.any?.length) parts.push(rule.any.map(clause).join(", or "));
   return `Asked only when ${parts.join(", and ")}.`;
 }
 

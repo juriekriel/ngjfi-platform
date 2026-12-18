@@ -23,7 +23,7 @@ export default function LearnExplorer() {
     <section className="py-10">
       {/* rail */}
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b border-rule pb-3">
-        <p className="figcap mr-1">Six eras</p>
+        <p className="figcap mr-1">Six stages</p>
         {ERAS.map((e) => (
           <a
             key={e.id}

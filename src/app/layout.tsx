@@ -28,7 +28,7 @@ import OfflineShell from "@/components/pwa/OfflineShell";
 export const metadata: Metadata = {
   title: "The Jesus Following Index",
   description:
-    "One instrument any organization can run as their own, so the whole movement finally reads the same scoreboard. Built by the Next Gen Global Collab on the road to 2033.",
+    "One survey any organization can run as its own, so ministries everywhere can measure the same way. Built by the Next Gen Global Collab, working toward 2033.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

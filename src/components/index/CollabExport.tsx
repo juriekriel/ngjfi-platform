@@ -78,8 +78,8 @@ export default function CollabExport({ data }: { data: Insights | null }) {
         <div>
           <h2 id="export-h" className="text-[20px] font-bold tracking-tight">Export</h2>
           <p className="mt-1 max-w-2xl text-[14px] leading-relaxed text-ink-2">
-            Download the Collab&apos;s figures for a report or your own analysis. Aggregates only — every file says what
-            it covers, and anything below its gate is written as suppressed.
+            Download the Collab&apos;s figures for a report or your own analysis. Group results only. Every file says what
+            it covers, and anything below the minimum is marked as suppressed.
           </p>
         </div>
       </div>

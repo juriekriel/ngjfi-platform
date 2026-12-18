@@ -101,7 +101,7 @@ export default function ShareLinksPanel({ sb, orgSlug, orgName }: { sb: Supabase
       await navigator.clipboard.writeText(made.url);
       setCopied(true);
     } catch {
-      setErr("Couldn't copy — select the link text instead.");
+      setErr("Couldn't copy. Select the link text instead.");
     }
   }
 
@@ -121,7 +121,7 @@ export default function ShareLinksPanel({ sb, orgSlug, orgName }: { sb: Supabase
           <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-2">Read-only, no sign-in</p>
           <h2 className="mt-0.5 text-[18px] font-bold tracking-tight">Make a view-only link</h2>
           <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-ink-2">
-            Anyone with the link sees {orgName}&apos;s own results — the J12 index, how many people completed the
+            Anyone with the link sees {orgName}&apos;s own results: the J12 index, how many people completed the
             Index (following and not yet following), the J12 and Unengaged matrices and, if you choose, the heat map
             and the detail panels. Nothing can be changed from it, your figures are never compared with the Collab,
             and it holds the same minimums as this dashboard.
@@ -130,7 +130,7 @@ export default function ShareLinksPanel({ sb, orgSlug, orgName }: { sb: Supabase
 
         {made && (
           <div className="rounded-xl border border-emerald bg-emerald/10 p-4" role="status">
-            <p className="text-[14px] font-semibold">“{made.label}” is ready. Copy it now — this is the only time it&apos;s shown.</p>
+            <p className="text-[14px] font-semibold">“{made.label}” is ready. Copy it now. This is the only time it&apos;s shown.</p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <code className="min-w-0 flex-1 break-all rounded-lg border border-rule bg-plate px-3 py-2 font-mono text-[12.5px]">{made.url}</code>
               <button type="button" onClick={copy} className="rounded-lg bg-ink px-4 py-2 text-[14px] font-semibold text-paper">
@@ -139,7 +139,7 @@ export default function ShareLinksPanel({ sb, orgSlug, orgName }: { sb: Supabase
             </div>
             <p className="mt-2 text-[13px] text-ink-2">
               {made.passcode
-                ? "Send the passcode separately from the link — say it in a meeting, or send it in a different message."
+                ? "Send the passcode separately from the link. Say it in a meeting, or send it in a different message."
                 : "No passcode: whoever has this link can open it until it expires or you revoke it."}{" "}
               Lost it? Make a new one and revoke this one.
             </p>
@@ -150,7 +150,7 @@ export default function ShareLinksPanel({ sb, orgSlug, orgName }: { sb: Supabase
           <label className="flex flex-col gap-1 text-[13px] font-semibold text-ink sm:col-span-2">
             Name
             <input value={label} onChange={(e) => setLabel(e.target.value)} maxLength={80}
-              placeholder="e.g. Field leaders — East Africa" className={input} />
+              placeholder="e.g. Field leaders, East Africa" className={input} />
             <span className="font-normal text-ink-2">Only your team sees this. Shown on the page as who it was shared with.</span>
           </label>
           <label className="flex flex-col gap-1 text-[13px] font-semibold text-ink">
@@ -185,8 +185,8 @@ export default function ShareLinksPanel({ sb, orgSlug, orgName }: { sb: Supabase
 
         {isRoom && (
           <p className="text-[13px] leading-relaxed text-ink-2">
-            One survey holds its own minimum. Until enough people finish it, the link shows the count only — while
-            a link for all surveys, which pools every one, usually already shows a score.
+            A single survey has its own minimum. Until enough people finish it, the link shows only the count.
+            A link for all surveys combines them, so it usually already shows a score.
           </p>
         )}
 
@@ -247,9 +247,9 @@ export default function ShareLinksPanel({ sb, orgSlug, orgName }: { sb: Supabase
       <aside className="flex flex-col gap-2 rounded-2xl border border-rule bg-plate p-5 text-[13.5px] leading-relaxed text-ink-2 shadow-sm">
         <h3 className="text-[15px] font-bold text-ink">What a view-only link never does</h3>
         <p>Show an individual answer. Everything on it is an aggregate, exactly as on this dashboard.</p>
-        <p>Compare you with the Collab. No overlay or benchmark on your matrices. The heat map is the same one you see here — each country colored by everyone there who has completed the Jesus Following Index.</p>
+        <p>Compare you with the Collab. No overlay or benchmark on your matrices. The heat map is the same one you see here: each country colored by everyone there who has completed the Jesus Following Index.</p>
         <p>Mix the two matrices. People not yet following count in your completions, but their answers only ever appear in the Unengaged matrix.</p>
-        <p>Lower a minimum. A survey, a country or a year below the platform&apos;s floor shows its count, or nothing — the same as here.</p>
+        <p>Lower a minimum. A survey, a country or a year below the platform&apos;s floor shows its count, or nothing, the same as here.</p>
         <p>Last forever. Every link expires, and anyone on your team can revoke any link at once.</p>
         <p>Record who opened it. You see how many times, never by whom.</p>
       </aside>

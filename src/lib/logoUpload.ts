@@ -38,8 +38,8 @@ export function fitWithin(w: number, h: number, max = LOGO_MAX_PX): { w: number;
 export function logoProblem(file: { type: string; size: number }): string | null {
   if (!(LOGO_TYPES as readonly string[]).includes(file.type))
     return file.type === "image/svg+xml"
-      ? "SVG logos can't be uploaded — please use a PNG, JPG or WebP."
+      ? "SVG logos can't be uploaded. Please use a PNG, JPG or WebP."
       : "Please choose a PNG, JPG or WebP image.";
-  if (file.size > 10 * LOGO_MAX_BYTES) return "That image is over 10 MB — please choose a smaller one.";
+  if (file.size > 10 * LOGO_MAX_BYTES) return "That image is over 10 MB. Please choose a smaller one.";
   return null;
 }

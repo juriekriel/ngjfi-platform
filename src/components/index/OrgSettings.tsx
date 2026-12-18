@@ -151,7 +151,7 @@ function LookTile({ sb, orgSlug, s, ro, onSaved }: { sb: SupabaseClient; orgSlug
     setUp({ busy: true, err: null });
     try {
       const blob = await shrink(file);
-      if (blob.size > LOGO_MAX_BYTES) throw new Error("Even after shrinking, that image is over 1 MB — try a simpler one.");
+      if (blob.size > LOGO_MAX_BYTES) throw new Error("Even after shrinking, that image is over 1 MB. Try a simpler one.");
       const type = blob.type || file.type;
       const path = logoPath(s.id, Date.now(), type);
       const { error } = await sb.storage.from(LOGO_BUCKET).upload(path, blob, { contentType: type, upsert: false, cacheControl: "31536000" });
@@ -270,7 +270,7 @@ function LinksTile({ orgSlug, origin, name }: { orgSlug: string; origin: string;
         </div>
       ))}
       <p className="text-[12.5px] leading-relaxed text-ink-2">
-        <b className="text-ink">Custom links:</b> “+ Start a new survey” makes a link with its own name and address — {origin.replace(/^https?:\/\//, "")}/{orgSlug}/l/<i>your-name</i> — and its own open and close times. Each one has its own results, and all of them add up into {name}&apos;s overall results.
+        <b className="text-ink">Custom links:</b> “+ Start a new survey” makes a link with its own name and address ({origin.replace(/^https?:\/\//, "")}/{orgSlug}/l/<i>your-name</i>) and its own open and close times. Each one has its own results, and all of them add up into {name}&apos;s overall results.
       </p>
     </Tile>
   );
@@ -293,14 +293,14 @@ function VersionTile({ sb, orgSlug, s, ro, onSaved }: { sb: SupabaseClient; orgS
         /function .*org_set_duration|Could not find the function/i.test(error.message)
           ? "Survey versions need migration 0044, which isn't applied to this database yet."
           : /no survey version called/i.test(error.message)
-            ? "The instrument in the database doesn't define this survey version yet — an administrator needs to re-seed the instrument (npm run db:seed)."
+            ? "The instrument in the database doesn't include this survey version yet. An administrator needs to reload the survey questions (npm run db:seed)."
             : error.message,
       );
       setMsg(null);
       return;
     }
     setErr(null);
-    setMsg("Saved — new respondents get this version. Answers already given keep the version they were given under.");
+    setMsg("Saved. New respondents get this version. Answers already given keep the version they were given under.");
     onSaved();
   }
   return (
@@ -353,14 +353,14 @@ function LanguagesTile({ sb, orgSlug, s }: { sb: SupabaseClient; orgSlug: string
         A language goes live once researchers have checked that every question means the same thing in it.
       </p>
       {sent ? (
-        <p className="rounded-lg bg-green/10 px-3 py-2 text-[13.5px]">Request sent to the Collab. If you can offer a translator or a reviewer who speaks the language, say so when they reply — it speeds things up.</p>
+        <p className="rounded-lg bg-green/10 px-3 py-2 text-[13.5px]">Request sent to the Collab. If you can offer a translator or a reviewer who speaks the language, say so when they reply. It speeds things up.</p>
       ) : (
         <>
           <Field label="Need a language sooner, or one not listed?">
             <select value={lang} onChange={(e) => setLang(e.target.value)} className={input}>
               <option value="">Choose a language…</option>
               {coming.map((l) => <option key={l.code} value={`${l.name} (${l.code})`}>{l.name}</option>)}
-              <option value="another language">Another language — say which below</option>
+              <option value="another language">Another language (say which below)</option>
             </select>
           </Field>
           <Field label="Anything we should know · optional">
@@ -440,7 +440,7 @@ function DashboardTile({ sb, orgSlug, onSaved }: { sb: SupabaseClient; orgSlug: 
     if (!panels) return;
     setState({ busy: true, msg: null, err: null });
     const { error } = await sb.rpc("org_set_dashboard_panels", { p_org_slug: orgSlug, p_panels: panelsPatch(panels) });
-    setState({ busy: false, msg: error ? null : "Saved — your dashboard shows these now.", err: error?.message ?? null });
+    setState({ busy: false, msg: error ? null : "Saved. Your dashboard shows these now.", err: error?.message ?? null });
     if (!error) onSaved();
   }
 
@@ -448,8 +448,8 @@ function DashboardTile({ sb, orgSlug, onSaved }: { sb: SupabaseClient; orgSlug: 
   return (
     <Tile kicker="What your dashboard shows" title="Your dashboard">
       <p className="text-[13.5px] leading-relaxed text-ink-2">
-        Everything is available — switch on what your team wants to see. Wherever a score shows, its sample size
-        shows with it. At least one view stays on.
+        Everything is available. Switch on what your team wants to see. Wherever a score shows, the number of
+        people behind it shows too. At least one view stays on.
       </p>
       {missing && (
         <p className="rounded-lg bg-paper-deep px-3 py-2 text-[13px] text-ink-2">Choosing panels needs migration 0054, which isn&apos;t applied to this database yet. Everything is shown.</p>

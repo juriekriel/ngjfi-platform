@@ -230,7 +230,7 @@ export default function ConsentResource({ orgName, accent = "#ff7a47" }: { orgNa
       </Sec>
 
       <Sec id="countries" title="6 · Country reference">
-        <p>The table covers {CONSENT_COUNTRIES.length} countries and territories — every UN member state, plus a few places ministries commonly work. Requiring a parent&apos;s or guardian&apos;s consent for <b>every 13–17-year-old</b> meets or exceeds the minimum age in every country in the table{CONSENT_PAST_17.length > 0 && <> except {CONSENT_PAST_17.map((c) => `${c.country} (under ${c.parental_consent_under})`).join(", ")}, where a parent&apos;s consent may also be needed for some young adults</>}.</p>
+        <p>The table covers {CONSENT_COUNTRIES.length} countries and territories: every UN member state, plus a few places where ministries often work. Requiring a parent&apos;s or guardian&apos;s consent for <b>every 13–17-year-old</b> meets or exceeds the minimum age in every country in the table{CONSENT_PAST_17.length > 0 && <> except {CONSENT_PAST_17.map((c) => `${c.country} (under ${c.parental_consent_under})`).join(", ")}, where a parent&apos;s consent may also be needed for some young adults</>}.</p>
         <p className="rounded-lg border border-rule bg-paper-deep px-3 py-2 text-[13.5px]"><b className="text-ink">{CONSENT_COUNTRIES.filter(isFirstPass).length} rows are a first pass.</b> {FIRST_PASS_NOTE}</p>
         <p>Truly anonymous data falls outside nearly every law below. The rules apply in full if answers can identify someone, for example through a small town combined with age band and gender. That&apos;s why the Jesus Following Index removes those details after 60 days.</p>
         <CountryReference />

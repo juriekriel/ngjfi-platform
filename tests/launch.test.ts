@@ -109,7 +109,7 @@ test("helpers", () => {
   assert.equal(joinNames(["A", "B", "C"]), "A, B and C");
   assert.equal(daysToLaunch({ ...base, plan: null }.plan), null);
   assert.equal(daysToLaunch({ target_date: "2027-01-10" } as never, new Date("2027-01-01T15:00:00Z")), 9);
-  assert.match(launchSummaryText(base, "https://jfindx.org", cn), /^Word of Life Fellowship — road to launch\n○ An Org Administrator/);
+  assert.match(launchSummaryText(base, "https://jfindx.org", cn), /^Word of Life Fellowship: road to launch\n○ An Org Administrator/);
 });
 
 test("the launch board never shows respondent detail: the lib reads counts and staff facts only", () => {

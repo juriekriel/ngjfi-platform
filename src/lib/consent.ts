@@ -17,7 +17,7 @@ export const CONSENT_STATEMENT_VERSION = "2026-12-v2";
  * then confirmed country by country, when that country's consent is in hand.
  */
 export const CONSENT_STATEMENT: string[] = [
-  "For every survey we send, we will gather the consent our context requires before anyone takes part — including a parent's or guardian's consent for 13-to-17-year-olds wherever our law, denomination or safeguarding policy requires it.",
+  "For every survey we send, we will gather the consent our context requires before anyone takes part, including a parent's or guardian's consent for 13-to-17-year-olds wherever our law, denomination or safeguarding policy requires it.",
   "We will confirm each survey on the platform for each country it runs in, and add a country only once we have gathered consent there.",
   "We will only share our survey links with people aged 13 or over.",
   "We will keep any consent records ourselves. We will not send them to the Jesus Following Index, and the Jesus Following Index will never ask for them.",
@@ -39,7 +39,7 @@ export const PARENTAL_CONSENT_METHODS = [
   { value: "written_form", label: "Signed written form" },
   { value: "verified_email", label: "Verified email from a parent or guardian" },
   { value: "other_documented", label: "Another documented method" },
-  { value: "not_applicable_adults_only", label: "Not needed — this survey invites adults (18+) only" },
+  { value: "not_applicable_adults_only", label: "Not needed: this survey invites adults (18+) only" },
 ] as const;
 export type ParentalConsentMethod = (typeof PARENTAL_CONSENT_METHODS)[number]["value"];
 

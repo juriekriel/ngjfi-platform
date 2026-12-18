@@ -51,7 +51,7 @@ const ORG_MAP_SAMPLE: MapCountry[] = [
  */
 const SAMPLE_LINKS = [
   { name: "Camp 2026", status: "active" as const, n: 340, places: "Córdoba · Rosario" },
-  { name: "Youth group — default", status: "active" as const, n: 812, places: "Buenos Aires +6 more" },
+  { name: "Youth group (main link)", status: "active" as const, n: 812, places: "Buenos Aires +6 more" },
   { name: "Winter retreat", status: "scheduled" as const, n: 0, places: "No responses yet" },
 ];
 const LINK_STATUS_STYLE: Record<"active" | "scheduled", string> = {
@@ -77,8 +77,8 @@ const BEATS = [
   { id: "phone", kicker: "The respondent", title: `About ${itemSetMinutes("full")} minutes, on any phone` },
   { id: "adapt", kicker: "The instrument", title: "It stops asking what it shouldn't" },
   { id: "org", kicker: "The ministry", title: "What lands on your dashboard" },
-  { id: "collab", kicker: "The coalition", title: "What the whole movement sees" },
-  { id: "next", kicker: "The point", title: "So what changes on Monday?" },
+  { id: "collab", kicker: "The coalition", title: "What the Collab sees" },
+  { id: "next", kicker: "Next steps", title: "What do you do with it?" },
 ] as const;
 
 export default function Walkthrough() {
@@ -103,8 +103,8 @@ export default function Walkthrough() {
           How the Jesus Following Index will work.
         </h1>
         <p className="mt-5 max-w-measure text-[17px] leading-relaxed text-ink-2">
-          Every screen in this walkthrough is the real product, running on invented figures. Click
-          through it, or jump to whichever step you came for.
+          Every screen here is the real product, filled with made-up numbers. Go through it in
+          order, or jump to the step you want.
         </p>
       </section>
 
@@ -183,17 +183,16 @@ function BeatModel() {
     <div className="grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-12">
       <div>
         <p className="max-w-measure text-[17px] leading-relaxed">
-          Everything starts here. The <b>three questions</b> are what we measure. The{" "}
+          The <b>three questions</b> are what we measure. The{" "}
           <b>four tiers</b> are how deep it has gone.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-          Every item in the survey carries exactly one question and one tier. That single tagging
-          decision is what lets one short survey be read two completely different ways — by what
-          you are asking about, or by how far it has traveled.
+          Every survey question belongs to one question and one tier. That means one short survey
+          can be read two ways: by topic, or by how deep faith has gone.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-          The columns narrow as you move right. That narrowing is the diagnosis: it shows you exactly
-          where your people stop moving.
+          Scores usually drop as you move right. Where they drop most is where your young people
+          are getting stuck.
         </p>
       </div>
       <Plate label="The J12 · the model" figure="Step 01">
@@ -230,16 +229,16 @@ function BeatPhone() {
           on a bad connection.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-          It carries the organization&apos;s own brand — their logo, their color, their words. The
-          Index sits in the footer. To the respondent it is their youth group asking, because it is.
+          It shows the organization&apos;s own logo, color and words. The Jesus Following Index appears only in the footer.
+          To the young person, it is their own youth group asking.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-          The next step lets you try the actual survey component yourself, end to end.
+          In the next step you can try the survey yourself.
         </p>
         <p className="margin-note mt-5 border-l-2 border-rule pl-3">
-          Respondents are anonymous — no name, no email, no location beyond a country, age as a band.
-          We report only on those who have completed the Jesus Following Index. Consent — including parental consent —
-          is handled by the organization, locally, before anyone reaches this screen.
+          Answers are anonymous: no name, no email, no location beyond a country, and an age range
+          instead of a birthday. We report only on those who have completed the Jesus Following Index. The organization
+          gathers consent, including parents&apos; consent, before anyone reaches this screen.
         </p>
       </div>
       <div>
@@ -258,8 +257,7 @@ function BeatPhone() {
           </div>
         </Plate>
         <p className="figcap mt-3 leading-relaxed">
-          Opens the same in-memory survey demo used in the next step — nothing scanned here is ever
-          written to a database.
+          Opens the same demo survey as the next step. Nothing you answer is saved.
         </p>
       </div>
     </div>
@@ -272,7 +270,7 @@ const PERSONAS: { id: string; label: string; note: string; answers: Record<strin
   {
     id: "never",
     label: "Has never heard the story",
-    note: "Exposure is still measured — that is the whole point of the tier. Everything downstream would be meaningless, so it is not asked.",
+    note: "Exposure is still measured, since that is what the tier is for. The later questions would not make sense, so they are skipped.",
     answers: { age_band: "13_17", heard_story: "no", orientation: "open_not_exploring" },
   },
   {
@@ -290,7 +288,7 @@ const PERSONAS: { id: string; label: string; note: string; answers: Record<strin
   {
     id: "committed",
     label: "Committed, actively growing",
-    note: "The full path, including the multiplication items — is anyone growing because of you?",
+    note: "The full path, including the multiplication questions: is anyone growing in faith because of you?",
     answers: { age_band: "23_30", heard_story: "yes", orientation: "committed_growing", identify_as_follower: 5 },
   },
 ];
@@ -307,16 +305,15 @@ function BeatAdapt() {
     <div className="grid gap-8 md:grid-cols-[1fr_1.35fr] md:gap-12">
       <div>
         <p className="max-w-measure text-[17px] leading-relaxed">
-          The survey stops asking questions the respondent&apos;s own answers have made meaningless.
+          The survey skips questions that no longer make sense after someone&apos;s earlier answers.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
           Someone who has just said they are confident God does not exist should not then be asked how
-          often they read scripture. It wastes their patience, and worse, it puts a meaningless answer
-          into the average.
+          often they read scripture. It wastes their time and adds a meaningless answer to the average.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-          The rules live in the instrument as configuration, not in code — so a researcher can re-gate
-          a question without a developer. Pick a respondent and watch the path change.
+          These rules are stored with the survey questions, not written into the code, so a
+          researcher can change them without a developer. Pick a person below to see the path change.
         </p>
 
         <div className="mt-6 flex flex-col gap-1.5">
@@ -339,11 +336,11 @@ function BeatAdapt() {
       <div>
         <p className="figcap">Try it yourself</p>
         <h3 className="mt-2 text-[19px] font-bold leading-tight">
-          This is not a picture of the survey — it is the survey component.
+          This is the real survey, not a picture of it.
         </h3>
         <p className="mt-2 max-w-measure text-[14.5px] leading-relaxed text-ink-2">
-          Mounted here with nothing written to a database. Walk it end to end and watch it stop
-          asking questions your own answers have already made meaningless.
+          Nothing you answer here is saved. Go through it and see how it skips questions based on
+          your earlier answers.
         </p>
         <div className="mt-5">
           <SurveyDemo />
@@ -357,8 +354,8 @@ function BeatAdapt() {
         Skipped items are not stored.
       </h3>
       <p className="mt-3 max-w-measure text-[16px] leading-relaxed text-ink-2">
-        Because visibility is a pure function of the instrument plus the answers, we can always
-        recompute what someone was asked — so nothing is lost by not writing a row.
+        Which questions someone saw depends only on the survey version and their answers, so we can
+        always work it out again later. Nothing is lost by not saving them.
       </p>
       <div className="mt-6">
         <Plate
@@ -401,18 +398,16 @@ function BeatOrg() {
       <div className="grid gap-8 md:grid-cols-[1fr_1.6fr] md:gap-12">
         <div>
           <p className="max-w-measure text-[17px] leading-relaxed">
-            The same day, this is what the ministry gets back. <b>Aggregates only</b> — never a single
-            young person&apos;s answers, not even to the leader who ran it.
+            This is what the ministry sees the same day. <b>Group results only.</b> No one, including
+            the leader who ran it, sees a single young person&apos;s answers.
           </p>
           <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-            The headline number is the least interesting thing on the page. The funnel is where the
-            diagnosis is: it shows where people stop moving. In this sample, belief is strong and
-            formation is holding — but multiplication falls off a cliff, which is a completely
-            different problem from low belief and needs a completely different response.
+            The overall number matters less than the funnel, which shows where people get stuck. In
+            this sample, belief is strong and formation is steady, but multiplication drops sharply.
+            That is a different problem from low belief, and it needs a different response.
           </p>
           <p className="margin-note mt-5 border-l-2 border-emerald pl-3">
-            These are the live dashboard&apos;s own components. What you are looking at is what a
-            partner will see, not an artist&apos;s impression of it.
+            These are the same parts the live dashboard uses. This is what a partner will see.
           </p>
         </div>
 
@@ -458,16 +453,16 @@ function BeatOrg() {
             <Plate label="Where it's coming from" figure="vi">
               <WorldHeatMap countries={ORG_MAP_SAMPLE} tier="multiplication" />
               <p className="margin-note mt-2">
-                An organization&apos;s own respondents, by country — never compared to the Collab at
-                this scope. That comparison lives on the Matrix above and the global picture, not here.
+                An organization&apos;s own respondents, by country. This map is not compared with the
+                Collab. That comparison is on the grid above and in the global view.
               </p>
             </Plate>
           </div>
           <div className="mt-7">
             <Plate label="Links active" figure="vii">
               <p className="margin-note">
-                Every organization gets its own shareable links — one per camp, campus or group — each
-                tracked separately but still rolling into the total above.
+                Each organization can make a link for every camp, campus or group. Each link is counted
+                on its own and also adds to the total above.
               </p>
               <div className="mt-3 space-y-2">
                 {SAMPLE_LINKS.map((l) => (
@@ -488,7 +483,7 @@ function BeatOrg() {
               </div>
             </Plate>
           </div>
-          <IntegrityNote extra="Sample data — synthetic, labeled, never quoted." />
+          <IntegrityNote extra="Sample data, made up for this demo." />
         </div>
       </div>
     </div>
@@ -512,23 +507,22 @@ function BeatCollab() {
     <div className="grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-12">
       <div>
         <p className="max-w-measure text-[17px] leading-relaxed">
-          Every organization&apos;s anonymized results pool into one shared picture. This is the thing
-          no single study could ever buy: the same instrument, run by hundreds of independent
-          organizations, in dozens of countries, every year.
+          Anonymous results from every organization are combined into one shared picture: the same
+          survey, run by many organizations, in many countries, every year. No single study could
+          afford that.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-          A benchmark for a country only appears once enough people there have completed the Jesus Following Index. Up
-          to that point the row shows what it honestly is — a count of organizations taking part, and
-          nothing else.
+          A country&apos;s comparison only appears once enough people there have completed the Jesus Following Index.
+          Until then, its row shows only how many organizations are taking part.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-          No organization is ever named against another&apos;s score. There are no league tables, and
-          there will not be.
+          No organization is ever shown next to another&apos;s score. We do not rank organizations,
+          and we will not.
         </p>
         <p className="margin-note mt-5 border-l-2 border-rule pl-3">
-          Coverage beats count. Sixty organizations spread across forty countries unlocks nothing —
-          every geography sits below the gate. The same sixty concentrated in ten countries unlocks
-          all ten.
+          Where organizations are matters more than how many there are. Sixty organizations spread
+          across forty countries may not open a single country&apos;s results. The same sixty in ten
+          countries could open all ten.
         </p>
       </div>
 
@@ -538,7 +532,7 @@ function BeatCollab() {
           n={33730}
           change={3.1}
           edition="JX:NG · all reporting partners · Field II"
-          caption="Fig. — the composite the whole coalition watches"
+          caption="Fig. · the combined score across the Collab"
         />
         <div className="mt-7">
           <Plate label="Reporting regions" figure="Step 05">
@@ -564,7 +558,7 @@ function BeatCollab() {
                         className="tabular py-2.5 text-right text-[10px] uppercase tracking-[0.13em]"
                         style={{ color: unlocked ? EMERALD : MUTED }}
                       >
-                        {unlocked ? "Unlocked" : "Gathering"}
+                        {unlocked ? "Showing" : "Not yet"}
                       </td>
                     </tr>
                   );
@@ -578,7 +572,7 @@ function BeatCollab() {
             <JourneyFunnel tiers={d.tiers} />
           </Plate>
         </div>
-        <IntegrityNote extra="Sample data — synthetic, labeled, never quoted." />
+        <IntegrityNote extra="Sample data, made up for this demo." />
       </div>
     </div>
   );
@@ -596,23 +590,23 @@ function BeatNext() {
     <div className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:gap-12">
       <div>
         <p className="max-w-measure text-[17px] leading-relaxed">
-          A number that changes nothing is a vanity metric. The Jesus Following Index earns its place by making one
-          question answerable: <i>what should we do differently next season?</i>
+          A number is only useful if it changes what you do. The Jesus Following Index is built to help answer one
+          question: <i>what should we do differently next season?</i>
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
           In this sample the weakest tier is <b>{TIER_LABEL[weakest]}</b>, at{" "}
-          <span className="tabular">{fig(d.tiers[weakest])}</span>. That is not a grade. It is a
-          diagnosis with an obvious next move — the people in this network are being formed and are
-          not yet reproducing, so the intervention is mentoring capacity, not more events.
+          <span className="tabular">{fig(d.tiers[weakest])}</span>. That points to a next step.
+          Young people in this network are growing in faith but not yet helping others grow, so the
+          answer is more mentoring, not more events.
         </p>
         <p className="mt-4 max-w-measure text-[16px] leading-relaxed text-ink-2">
-          Run it again next season and the same figure tells you whether the intervention worked. That
-          is the entire proposition: <b>width and time</b>, not depth — fewer questions, over a longer
-          period, in as many places as possible.
+          Run it again next season and the same figure shows whether the change worked. The idea is
+          <b> breadth and time</b> rather than depth: fewer questions, asked over years, in as many
+          places as possible.
         </p>
         <p className="mt-6 max-w-measure text-[16px] leading-relaxed">
-          And because everyone is running the same shared instrument, you finally see your answer
-          next to your country and the world, instead of alone.
+          And because everyone asks the same questions, you can see your results next to your
+          country and the world.
         </p>
       </div>
 
@@ -621,7 +615,7 @@ function BeatNext() {
         <div className="mt-4 flex flex-col gap-6">
           {[
             { href: "/join", h: "Join the first round →", p: "For organizations and churches." },
-            { href: "/learn", h: "Read how we got here →", p: "The short version, two minutes." },
+            { href: "/learn", h: "Learn what it measures →", p: "The short version, two minutes." },
           ].map((c) => (
             <Link key={c.href} href={c.href} className="group no-underline">
               <GradientRule />

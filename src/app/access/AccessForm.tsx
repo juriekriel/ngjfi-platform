@@ -96,7 +96,7 @@ export default function AccessForm() {
     if (mode === "request" && !requestRecorded) {
       // The link still went out, but the review-queue entry didn't save — say
       // so, rather than letting the visitor believe both things happened.
-      setError("The sign-in link is on its way, but we could not record your request — please also email us directly so a person follows up.");
+      setError("The sign-in link is on its way, but we couldn't save your request. Please also email us so someone can follow up.");
     }
     setSent(true);
   }
@@ -145,7 +145,7 @@ export default function AccessForm() {
         <p className="mt-4 text-[16px] leading-relaxed text-ink-2">
           {mode === "signin" ? (
             <>
-              A sign-in link is on its way to <b>{email}</b>. It opens the build console directly — there
+              A sign-in link is on its way to <b>{email}</b>. It opens the build console directly. There
               is no password to remember, and the link works once.
             </>
           ) : (
@@ -179,11 +179,11 @@ export default function AccessForm() {
         {mode === "signin" ? (
           <>
             There is no password. Enter your ministry email and we send a one-time link that takes you
-            straight in — which means nothing to share, and nothing to leak.
+            straight in. There is no password to share or lose.
           </>
         ) : (
           <>
-            Use your organization&apos;s email address — the one on your website domain. That is what
+            Use your organization&apos;s email address, the one on your website domain. That is what
             the platform verifies against.
           </>
         )}
@@ -220,7 +220,7 @@ export default function AccessForm() {
               placeholder="Research panel · instrument · a pilot cluster · the platform · something else"
             />
             <p className="margin-note mt-1">
-              Optional, but it is what gets a request approved quickly.
+              Optional, but it helps us approve your request quickly.
             </p>
           </div>
         )}

@@ -122,10 +122,10 @@ export default function DashboardTour({
         body: (
           <>
             <p>
-              Two minutes, a few stops, and you&apos;ll know your way around. Skip any time — the <b>Walkthrough</b> button brings it back.
+              Two minutes, a few stops, and you&apos;ll know your way around. Skip any time. The <b>Walkthrough</b> button brings it back.
             </p>
             <p>
-              One promise first: you&apos;ll only ever see results added together. Nobody — not you, not us — can see one young person&apos;s answers.
+              First, a promise: you&apos;ll only ever see results added together. Nobody, including you and us, can see one young person&apos;s answers.
             </p>
           </>
         ),
@@ -137,7 +137,7 @@ export default function DashboardTour({
         body: (
           <>
             <p>
-              <b>All {orgName} surveys</b> is every response from every {orgName} link. Each survey link you make — a camp, a youth night, a small group — is its own{" "}
+              <b>All {orgName} surveys</b> is every response from every {orgName} link. Each survey link you make, for a camp, a youth night or a small group, is its own{" "}
               <b>survey</b>, with its own results, and every survey adds up into {orgName}&apos;s overall picture.
             </p>
             <p>Click a card to see the dashboard for just that survey. Click &ldquo;All {orgName} surveys&rdquo; to come back.</p>
@@ -151,7 +151,7 @@ export default function DashboardTour({
         body: (
           <>
             <p>
-              This makes a new link with its own QR code. Tick <b>Test</b> to try it yourself first — test answers never count anywhere and are deleted
+              This makes a new link with its own QR code. Tick <b>Test</b> to try it yourself first. Test answers never count anywhere and are deleted
               after a week.
             </p>
             <p>About {WELCOME_MINUTES} minutes on a phone, works on a weak signal, and nobody needs an account.</p>
@@ -161,14 +161,14 @@ export default function DashboardTour({
       {
         target: "figures",
         kicker: "The three numbers",
-        title: "Every score comes with its n",
+        title: "Every score shows how many people it's based on",
         body: (
           <>
             <p>
-              <b>J12 index</b> — your overall score on a 1–5 scale. <b>Completed the Jesus Following Index</b> — how many people it rests on.{" "}
-              <b>Countries active</b> — a country lights up on the shared map once {countryGate.toLocaleString()} people there have taken part.
+              <b>J12 index</b>: your overall score on a 1–5 scale. <b>Completed the Jesus Following Index</b>: how many people it is based on.{" "}
+              <b>Countries active</b>: a country is colored on the shared map once {countryGate.toLocaleString()} people there have taken part.
             </p>
-            <p>Every number here is about those who completed the Jesus Following Index — never your whole community.</p>
+            <p>Every number here is about those who completed the Jesus Following Index, not your whole community.</p>
           </>
         ),
       },
@@ -179,8 +179,8 @@ export default function DashboardTour({
         body: (
           <>
             <p>
-              Rows are the three questions — <b>Follow</b>, <b>Mission</b>, <b>World</b>. Columns are how deep it has gone —{" "}
-              <b>Exposure → Response → Formation → Multiplication</b>. Read it left to right as a journey: where it&apos;s strong, and where it narrows.
+              Rows are the three questions: <b>Follow</b>, <b>Mission</b>, <b>World</b>. Columns are how deep it has gone:{" "}
+              <b>Exposure → Response → Formation → Multiplication</b>. Read it left to right to see where it&apos;s strong and where scores drop.
             </p>
             <p>
               A score appears once {floor.toLocaleString()} people have completed it, so no number can point back to one person.
@@ -205,8 +205,8 @@ export default function DashboardTour({
         title: "Overlay the Collab",
         body: (
           <p>
-            Lay the pooled picture from every ministry in the Next Gen Global Collab over your own, cell by cell. Comparison uses all {orgName} surveys together — a
-            single survey is never compared on its own.
+            Show the combined results from every ministry in the Next Gen Global Collab beside your own, cell by cell. The comparison uses all {orgName} surveys together.
+            A single survey is never compared on its own.
           </p>
         ),
       },
@@ -216,8 +216,7 @@ export default function DashboardTour({
         title: "What does this mean?",
         body: (
           <p>
-            Stuck on what a number means, or what to do about it? Ask here. Your question goes to the Collab team, who&apos;ll help you turn the score into
-            your next move.
+            Stuck on what a number means, or what to do about it? Ask here. Your question goes to the Collab team, who&apos;ll help you work out what to do next.
           </p>
         ),
       },
@@ -229,7 +228,7 @@ export default function DashboardTour({
             body: (
               <>
                 <p>
-                  <b>Edit your dashboard</b> holds your brand, which panels show, and <b>consent</b> — a link won&apos;t accept answers until you&apos;ve
+                  <b>Edit your dashboard</b> holds your brand, which panels show, and <b>consent</b>. A link won&apos;t accept answers until you&apos;ve
                   confirmed it, for {orgName} and for each survey you send.
                 </p>
                 <p>
@@ -244,7 +243,7 @@ export default function DashboardTour({
             title: "Who runs what",
             body: (
               <p>
-                As a Coordinator you can make survey links, read results and export them. Settings, consent and the team belong to your Org Administrator —{" "}
+                As a Coordinator you can make survey links, read results and export them. Settings, consent and the team are managed by your Org Administrator.{" "}
                 <b>Your team &amp; access</b> shows who that is.
               </p>
             ),
@@ -256,7 +255,7 @@ export default function DashboardTour({
           <ol className="list-decimal space-y-1 pl-5">
             {isAdmin ? (
               <li>
-                Confirm consent under <b>Edit your dashboard</b> —{" "}
+                Confirm consent under <b>Edit your dashboard</b> and{" "}
                 <a href="/resources/consent" target="_blank" rel="noreferrer">
                   read the consent guide
                 </a>

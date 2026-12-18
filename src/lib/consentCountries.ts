@@ -43,7 +43,7 @@ export const isFirstPass = (c: CountryRule) => c.reference_version !== CHECKED_V
 export const CARE_LABEL: Record<CareLevel, string> = {
   standard: "Standard",
   care: "Extra care",
-  high: "High risk — local advice strongly recommended",
+  high: "High risk: local advice strongly recommended",
   block_until_advice: "Blocked until local legal advice is recorded",
 };
 

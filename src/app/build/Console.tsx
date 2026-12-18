@@ -138,7 +138,7 @@ export default function Console() {
       typeof window !== "undefined"
         ? linkError(window.location.search, window.location.hash) ??
           (new URLSearchParams(window.location.search).has("code")
-            ? "That link was opened in a different browser than the one that asked for it, or a newer link has been requested since. Request a fresh link and open it on this device — or use the newest email."
+            ? "That link was opened in a different browser than the one that asked for it, or a newer link has been requested since. Request a fresh link and open it on this device, or use the newest email."
             : null)
         : null;
     return (
@@ -146,7 +146,7 @@ export default function Console() {
         <Band
           letter="—"
           title={fromLink ? "That link didn't sign you in" : "Not signed in"}
-          gloss={fromLink ?? "The Jesus Following Index is the working engine behind jfindx.org. It needs a ministry email and a one-time sign-in link."}
+          gloss={fromLink ?? "The console runs jfindx.org behind the scenes. Sign in with your ministry email and a one-time link."}
         >
           <Link
             href="/access"
@@ -206,13 +206,13 @@ function OrgConsole({ short, name }: { short: string; name: string }) {
     <div className="space-y-10">
       {err && <Trouble message={err} />}
 
-      <Band letter="A" title="Waiting on you" gloss="A worklist, not a dashboard. If nothing is on it, nothing is blocked." figure={`${wl?.items.length ?? 0} item${wl?.items.length === 1 ? "" : "s"}`}>
+      <Band letter="A" title="Waiting on you" gloss="Things that need you. If the list is empty, nothing is held up." figure={`${wl?.items.length ?? 0} item${wl?.items.length === 1 ? "" : "s"}`}>
         <Worklist items={wl?.items ?? []} empty="Nothing pending. Your survey is set up and running." />
       </Band>
 
       <Band letter="B" title="Surveys" gloss={`Your survey, your brand, your links. About ${WELCOME_MINUTES} minutes on a phone.`} figure={short}>
         <Link href="/build/instrument" className="mb-4 inline-block rounded-lg border border-rule-2 px-4 py-2.5 text-[14px] font-semibold text-ink no-underline hover:border-ink">
-            The instrument — items, checks, proposals →
+            Survey questions, checks and suggested changes →
           </Link>
         {wizard ? (
           <SurveyWizard
@@ -236,20 +236,20 @@ function OrgConsole({ short, name }: { short: string; name: string }) {
             )}
             {wl?.links && (
               <p className="margin-note mt-3 border-l-2 border-emerald pl-3">
-                Two links, one survey. The comparison between them is the single most useful thing
-                a ministry gets out of the Jesus Following Index: what is true of the young people you already
-                reach, against what is true of the ones you do not.
+                Two links, one survey. Comparing them is one of the most useful things a ministry can
+                do with the Jesus Following Index: it shows how the young people you already reach differ
+                from those you don&apos;t.
               </p>
             )}
           </>
         )}
       </Band>
 
-      <Band letter="C" title="The reading" gloss="Yours, the moment the first response lands. Nobody else's, and never an individual answer — not even your own respondents'." figure={`n ${wl?.responses ?? 0}`}>
+      <Band letter="C" title="The reading" gloss="Your results, from the first response. Only your team sees them, and never anyone's individual answers." figure={`n ${wl?.responses ?? 0}`}>
         {(wl?.responses ?? 0) === 0 ? (
           <Awaiting
             what="No responses yet"
-            why="Your index, journey funnel and the community-versus-public comparison appear here as soon as someone finishes. Until then there is nothing to show, and showing a zero would be a lie."
+            why="Your index, journey funnel and the comparison between your two links appear here once someone finishes. Until then there is nothing to show."
           />
         ) : (
           <>
@@ -266,14 +266,14 @@ function OrgConsole({ short, name }: { short: string; name: string }) {
         )}
       </Band>
 
-      <Band letter="D" title="The roll" gloss="Who else at your organization can see this. Small, deliberately." figure={name}>
-        <Awaiting what="Invitations" why="Adding colleagues arrives with the next build step. For now, ask an administrator to attach someone." />
+      <Band letter="D" title="The roll" gloss="Who else at your organization can see this. We keep the list small on purpose." figure={name}>
+        <Awaiting what="Invitations" why="Adding colleagues here is coming next. For now, ask an administrator to add someone." />
       </Band>
 
-      <Band letter="E" title="Your brand" gloss="Everything a respondent sees: your brand at the top, the Jesus Following Index in the footer, nothing in between that says us." figure="white-label">
+      <Band letter="E" title="Your brand" gloss="What a respondent sees: your brand at the top and the Jesus Following Index only in the footer." figure="white-label">
         <Awaiting
           what="Logo, color, welcome and closing message"
-          why="These exist as columns on your organization and are already read by the survey. The editing surface is the next build step."
+          why="The survey already uses these settings. Editing them here is coming next."
         />
       </Band>
     </div>
@@ -325,11 +325,11 @@ function NetworkConsole({ short, name }: { short: string; name: string }) {
     <div className="space-y-10">
       {err && <Trouble message={err} />}
 
-      <Band letter="A" title="Waiting on you" gloss="A network's worklist is its members: who has not started, who has not consented, who has not been asked." figure={`${wl?.items.length ?? 0} item${wl?.items.length === 1 ? "" : "s"}`}>
+      <Band letter="A" title="Waiting on you" gloss="For a network, the list is its members: who hasn't started, who hasn't consented, and who hasn't been asked." figure={`${wl?.items.length ?? 0} item${wl?.items.length === 1 ? "" : "s"}`}>
         <Worklist items={wl?.items ?? []} empty="Nothing pending. Every member has fielded and consented." />
       </Band>
 
-      <Band letter="B" title="Surveys" gloss="A network fields through an organization — always. Responses need an owner that can be counted exactly once, and a network is counted as the sum of its members." figure={short}>
+      <Band letter="B" title="Surveys" gloss="A network always runs surveys through an organization. Each response needs one owner so it is counted once. A network's total is the sum of its members." figure={short}>
         {wizard ? (
           <SurveyWizard
             onDone={() => {
@@ -344,21 +344,20 @@ function NetworkConsole({ short, name }: { short: string; name: string }) {
               Field for an organization →
             </Action>
             <p className="margin-note mt-4 border-l-2 border-emerald pl-3">
-              To run <b>{name}</b>&apos;s own survey — its camp, its event, its audience — {name} needs
-              to exist as an organization too, and join its own network. That is not a workaround:
-              a ministry running an event genuinely is a different object from a container holding
-              churches, and saying so keeps the arithmetic honest. Its responses then roll into
-              this network&apos;s picture automatically.
+              To run <b>{name}</b>&apos;s own survey (for its own camp, event or audience), {name} needs
+              to be set up as an organization too, and join its own network. A ministry running an
+              event is different from a group of churches, and keeping them separate keeps the
+              totals right. Its responses then count in this network&apos;s results automatically.
             </p>
           </>
         )}
       </Band>
 
-      <Band letter="C" title="The reading" gloss="Aggregate across all members, always. Per-member only where that member consented — and the rest appear as a count, because a blank row is still a disclosure." figure={`n ${responses}`}>
+      <Band letter="C" title="The reading" gloss="Combined across all members. A member is shown on its own only if it has agreed. The others appear only as a count, since even a blank row could reveal something." figure={`n ${responses}`}>
         {responses === 0 ? (
           <Awaiting
             what="No responses across the network yet"
-            why="One index, one funnel and one matrix pooled from every member — consented or not — appear here as soon as a member fields."
+            why="One index, funnel and grid combined from every member appear here once any member runs a survey."
           />
         ) : (
           <Rows>
@@ -377,7 +376,7 @@ function NetworkConsole({ short, name }: { short: string; name: string }) {
         )}
       </Band>
 
-      <Band letter="D" title="The roll" gloss="The membership, and the two consents that govern it. Being added to a network is not consent to be seen, and it is not consent to be fielded for." figure={`${members.length} member${members.length === 1 ? "" : "s"}`}>
+      <Band letter="D" title="The roll" gloss="The members, and the two permissions each one sets. Being added to a network does not mean a member agrees to be shown, or to have surveys run for it." figure={`${members.length} member${members.length === 1 ? "" : "s"}`}>
         {members.length === 0 ? (
           <Awaiting what="No members yet" why="Invite an organization and it appears here with both consents set to off." />
         ) : (
@@ -394,8 +393,8 @@ function NetworkConsole({ short, name }: { short: string; name: string }) {
         )}
       </Band>
 
-      <Band letter="E" title="Member brands" gloss="A member's survey always carries the member's brand, never the network's. White-label means theirs." figure={`jfindx.org/${short}`}>
-        <Awaiting what="Network brand and invitations" why="The next build step. The network page and the invite flow read the columns that already exist." />
+      <Band letter="E" title="Member brands" gloss="A member's survey always shows the member's brand, not the network's." figure={`jfindx.org/${short}`}>
+        <Awaiting what="Network brand and invitations" why="Coming next." />
       </Band>
     </div>
   );
@@ -521,7 +520,7 @@ function CollabConsole() {
           letter="C"
           figure="reading · roll"
           title="Collab Intelligence"
-          gloss="The pooled picture, and the coverage arithmetic that decides which benchmarks unlock."
+          gloss="Combined results, and the numbers that decide which comparisons can be shown."
           selected={section === "intelligence"}
           onClick={() => setSection("intelligence")}
         />
@@ -564,11 +563,11 @@ function CollabConsole() {
         <Band
           letter="A"
           title="Organizations"
-          gloss="Every organization taking part in the live space. A roster, not a reading — no scores and no per-organization figures here."
+          gloss="Every organization taking part with real data. A list only: no scores or figures per organization."
           figure={`${orgs.length} total`}
         >
           <Link href="/build/pitch" className="mb-4 inline-block rounded-lg border border-rule-2 px-4 py-2.5 text-[14px] font-semibold text-ink no-underline hover:border-ink">
-            Pitch engine — a pitch for one organization, in its language →
+            Pitch engine: write a pitch for one organization, in its language →
           </Link>
           {orgs.length ? (
             <Rows>
@@ -585,7 +584,7 @@ function CollabConsole() {
             </Rows>
           ) : (
             <p className="text-[15px] leading-relaxed text-ink-2">
-              None yet. The live space stays empty on purpose until a real organization arrives.
+              None yet. This stays empty until a real organization joins.
             </p>
           )}
         </Band>
@@ -595,7 +594,7 @@ function CollabConsole() {
         <Band
           letter="B"
           title="Surveys sent out"
-          gloss="Convening is the Collab's verb. A unique respondent is one anonymous pass through the survey — a session, never a person we could identify."
+          gloss="The Collab brings organizations together to survey at the same time. A unique respondent is one anonymous run through the survey, never a person we could identify."
           figure={`n ${started.toLocaleString()}`}
         >
           {started ? (
@@ -631,7 +630,7 @@ function CollabConsole() {
           ) : (
             <Awaiting
               what="No respondents yet"
-              why="Language totals and completion appear here as soon as the first respondent in the live space opens a survey."
+              why="Totals by language and completion rates appear here once the first real respondent opens a survey."
             />
           )}
 
@@ -661,8 +660,8 @@ function CollabConsole() {
           ) : (
             <div className="mt-2">
               <Awaiting
-                what="No wave convened yet"
-                why="A wave collects nothing itself — it is a shape campaigns are cut to, which is what makes forty organizations comparable rather than merely simultaneous."
+                what="No survey round scheduled yet"
+                why="A round is a shared time window. When organizations survey in the same window, their results can be compared."
               />
             </div>
           )}
@@ -671,7 +670,7 @@ function CollabConsole() {
 
       {section === "intelligence" && (
         <div className="space-y-10">
-          <Band letter="C" title="The reading" gloss="The pooled picture — live space only, never the sandbox. Every figure carries its sample size, and no geography is named until it passes the gate." figure="live space">
+          <Band letter="C" title="The reading" gloss="Combined results from real data only, never sample data. Every figure shows how many people it is based on, and no place is named until it has enough responses." figure="live space">
             <Link
               href="/intelligence"
               className="inline-block rounded-lg bg-gradient-to-r from-violet via-violet-deep to-violet-deeper px-4 py-2.5 text-[14px] font-semibold text-plate no-underline hover:opacity-90"
@@ -680,8 +679,8 @@ function CollabConsole() {
             </Link>
           </Band>
 
-          <Band letter="C" title="The roll" gloss="Cohorts, countries and the coverage arithmetic. Concentration beats count: sixty organizations across forty countries unlocks nothing; the same sixty across ten unlocks all ten." figure={`gate ${gate.toLocaleString()}`}>
-            <Worklist items={wl?.items ?? []} empty="No completions yet, so no coverage to steer." />
+          <Band letter="C" title="The roll" gloss="Age groups, countries and coverage. Where organizations are matters more than how many: sixty organizations across forty countries may not open any country, while the same sixty across ten could open all ten." figure={`gate ${gate.toLocaleString()}`}>
+            <Worklist items={wl?.items ?? []} empty="No completed surveys yet." />
           </Band>
         </div>
       )}
@@ -690,7 +689,7 @@ function CollabConsole() {
         <Band
           letter="E"
           title="Consulting Requests"
-          gloss="Every “What does this mean?” from an organization’s dashboard. Each carries the question and the aggregate view the organization was looking at — never a respondent’s answers."
+          gloss="Every “What does this mean?” from an organization’s dashboard. Each includes the question and the group results the organization was looking at, never a respondent’s answers."
           figure="from either dashboard tab"
         >
           <ConsultingRequestsBand {...consulting} />
@@ -700,7 +699,7 @@ function CollabConsole() {
       {section === "development" && (
         <Band letter="D" title="The instrument" gloss="The instrument is researcher-owned. This tier reads every version and proposes changes; it cannot edit a published one, because responses are bound to the version they were captured under." figure="read + propose">
           <Link href="/build/instrument" className="mb-4 inline-block rounded-lg border border-rule-2 px-4 py-2.5 text-[14px] font-semibold text-ink no-underline hover:border-ink">
-            The instrument — items, checks, proposals →
+            Survey questions, checks and suggested changes →
           </Link>
           <HouseRows house={house} />
           <p className="margin-note mt-3 border-l-2 border-rule pl-3">
@@ -856,7 +855,7 @@ function PlatformControls({ wl, onChanged }: { wl: Worklist | null; onChanged: (
             <div>
               <p className="text-[15px] font-semibold text-ink">Publish the global view</p>
               <p className="mt-0.5 text-[12.5px] leading-snug text-ink-2">
-                The one switch that can overclaim. While off, /intelligence shows its honest empty state.
+                Turn this on only when the combined results are ready to share. While it is off, /intelligence says nothing is published yet.
               </p>
             </div>
             <span
@@ -919,7 +918,7 @@ function PlatformControls({ wl, onChanged }: { wl: Worklist | null; onChanged: (
         <div className="rounded-2xl border border-rule bg-plate p-5 shadow-sm">
           <p className="text-[15px] font-semibold text-ink">Instrument</p>
           <p className="mt-0.5 text-[13px] text-ink-2">
-            {wl?.instrument ? `${wl.instrument.version} · ${wl.instrument.items} items · ${wl.instrument.status}` : "Not loaded — run npm run db:seed"}
+            {wl?.instrument ? `${wl.instrument.version} · ${wl.instrument.items} items · ${wl.instrument.status}` : "Not loaded. Run npm run db:seed"}
           </p>
           <Link href="/build/instrument" className="mt-2 inline-block text-[13px] font-semibold text-violet-deeper no-underline hover:underline">
             Open the instrument →
@@ -1062,7 +1061,7 @@ function AdminConsole() {
 
   const pending: WorkItem[] = [
     ...(wl?.access_requests ?? []).map((a) => ({ urgency: "high", label: a.email, meta: a.reason ?? undefined })),
-    ...(!wl?.instrument ? [{ urgency: "high", label: "No instrument version loaded — the survey rejects every question key", meta: "run npm run db:seed" }] : []),
+    ...(!wl?.instrument ? [{ urgency: "high", label: "No survey version loaded, so the survey will reject every answer", meta: "run npm run db:seed" }] : []),
     ...(wl?.organisations ?? [])
       .filter((o) => o.campaigns > 0 && o.responses === 0)
       .map((o) => ({ urgency: "high", label: `${o.name} has a live survey and no responses`, meta: "nudge" })),
@@ -1119,7 +1118,7 @@ function AdminConsole() {
           letter="B"
           figure={launch.orgs ? `${readyOrLive} of ${launch.orgs.length} ready` : `${liveCount} live`}
           title="Surveys out"
-          gloss="Every organization's road to launch: its next step, its plan, and an email written for it."
+          gloss="Where each organization is on the way to launch: its next step, its plan, and an email ready to send."
           selected={section === "surveys"}
           onClick={() => setSection("surveys")}
         />
@@ -1128,7 +1127,7 @@ function AdminConsole() {
           letter="C"
           figure="public view"
           title="Collab Intelligence"
-          gloss="The aggregate, coalition-wide picture — opens the public view."
+          gloss="Combined results across the Collab. Opens the public view."
           href="/intelligence"
         />
 
@@ -1155,7 +1154,7 @@ function AdminConsole() {
           letter="F"
           figure={`${LANGUAGE_FIGURES.live} live · ${LANGUAGE_FIGURES.translating} translating`}
           title="Translations"
-          gloss="Every language on the site, from live to aspirational — open the survey in each, or download it."
+          gloss="Every language on the site, from live to planned. Open the survey in each, or download it."
           selected={section === "translations"}
           onClick={() => setSection("translations")}
         />
@@ -1174,7 +1173,7 @@ function AdminConsole() {
         <Band
           letter="G"
           title="Ministry Suite"
-          gloss="Door 4. Each organization's counts — gatherings, events, responses, groups — beside its Jesus Following Index results, and a yearly reflection on why they moved. Counts only: nothing here is about a person."
+          gloss="Door 4. Each organization's counts (gatherings, events, responses, groups) beside its Jesus Following Index results, with a yearly look at why they changed. Counts only: nothing here is about a person."
           figure="administrators only"
         >
           <SuiteDoor sb={sb} {...suite} />
@@ -1196,7 +1195,7 @@ function AdminConsole() {
         <Band
           letter="E"
           title="Communication"
-          gloss="Updates to every Org Administrator, and the six-step onboarding sequence — each email filled in with that person's name, organization and links."
+          gloss="Updates to every Org Administrator, and the six onboarding emails, each filled in with that person's name, organization and links."
           figure="org administrators"
         >
           <CommsBoard sb={sb} />
@@ -1230,7 +1229,7 @@ function AdminConsole() {
         <div className="space-y-12">
           <Band
             title="Platform controls"
-            gloss="The settings that change what every number on the platform may say. Each change is checked and logged in the database."
+            gloss="Settings that control what the platform's numbers can show. Each change is checked and logged."
             figure={wl?.instrument ? `instrument ${wl.instrument.version}` : "instrument not loaded"}
           >
             <PlatformControls wl={wl} onChanged={load} />
@@ -1244,7 +1243,7 @@ function AdminConsole() {
             <VersionHistory activeInDatabase={wl?.instrument?.version ?? null} />
           </Band>
 
-          <Band title="Pilot readiness" gloss="Run this before any organization hands out a real link." figure="pre-flight">
+          <Band title="Pilot readiness" gloss="Run this before any organization hands out a real link." figure="before launch">
             <PilotReadiness sb={sb} />
           </Band>
 
@@ -1335,7 +1334,7 @@ function AdminConsole() {
 
           <Band
             title="Consent register"
-            gloss="Which organizations have confirmed consent, for the organization and for each survey — for what, by whom and when."
+            gloss="Which organizations have confirmed consent, for the organization and for each survey: for what, by whom and when."
             figure="two levels"
           >
             <ConsentRegister sb={sb} />
@@ -1478,12 +1477,12 @@ function OrgDetailPanel({ shortName }: { shortName: string }) {
                 <p className="rounded-xl border border-rule bg-paper-deep p-4 text-[14px] leading-relaxed text-ink-2">
                   Nobody has signed in yet. Anyone with a{" "}
                   <span className="tabular">@{detail.org.website_domain ?? "…"}</span> email can claim
-                  access from their own dashboard sign-in screen — there is no invite to send from here.
+                  access from their own dashboard sign-in screen. There is no invite to send from here.
                 </p>
               )}
               <p className="margin-note mt-3 border-l-2 border-rule pl-3">
                 No passwords exist on the Jesus Following Index. &quot;Resend link&quot; sends a fresh one-time sign-in
-                email via Supabase Auth — the same link a person would request themselves.
+                email, the same link a person would request themselves.
               </p>
             </div>
 
@@ -1555,7 +1554,7 @@ function Shell({
             {tier || "The Jesus Following Index"}
           </h1>
           <p className="mt-3 max-w-measure text-[16px] leading-relaxed text-ink-2">
-            What is on this page is what is waiting on a person.
+            Everything here is waiting on someone.
           </p>
 
           {houses.length > 1 && (

@@ -108,7 +108,7 @@ export async function POST(req: Request) {
 
   if (!audience.length) return NextResponse.json({ sent: 0, failed: 0, count: 0, note: "Nobody to send to." });
   if (audience.length > MAX_RECIPIENTS)
-    return NextResponse.json({ error: `That's ${audience.length} people — more than ${MAX_RECIPIENTS} at once. Narrow it first.` }, { status: 400 });
+    return NextResponse.json({ error: `That's ${audience.length} people, more than the ${MAX_RECIPIENTS} allowed at once. Choose fewer first.` }, { status: 400 });
 
   // Global Perspective emails quote live figures (0063). Fetched fresh, as the
   // database sees them now — never typed by hand, never from the request.

@@ -67,7 +67,7 @@ function rowsFor(code) {
   }
   for (const it of [...inst.items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) {
     const ctx = [it.section, it.question_domain, it.tier !== "na" ? it.tier : null, it.scored ? "scored" : null].filter(Boolean).join(" · ");
-    rows.push([`item:${it.key}`, ctx, it.text?.en ?? "", item(it.key).text ?? it.text?.[code] ?? "", it.scored ? "A scored question: keep the meaning exact — a researcher checks this one." : ""]);
+    rows.push([`item:${it.key}`, ctx, it.text?.en ?? "", item(it.key).text ?? it.text?.[code] ?? "", it.scored ? "A scored question: keep the meaning exact. A researcher checks this one." : ""]);
     if (it.help?.en) rows.push([`help:${it.key}`, ctx + " · help", it.help.en, item(it.key).help ?? it.help?.[code] ?? "", ""]);
     for (const o of it.options ?? [])
       rows.push([`option:${it.key}:${o.value}`, `${it.key} · answer`, o.text?.en ?? "", item(it.key).options?.[String(o.value)] ?? o.text?.[code] ?? "", ""]);

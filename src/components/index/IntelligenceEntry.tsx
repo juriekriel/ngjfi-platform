@@ -98,8 +98,8 @@ function CollabTab({
           title: "The Collab's pooled view isn't published yet",
           body:
             collab.reason === "below_critical_mass"
-              ? `It opens once ${(collab.gate ?? 400).toLocaleString()} people across the Collab have completed the Jesus Following Index — ${(collab.completions ?? 0).toLocaleString()} so far. Until then there is nothing honest to show.`
-              : "The numbers exist, but the Collab publishes the pooled picture deliberately, once it has been checked. Until then this stays empty rather than showing an early, unreviewed figure.",
+              ? `It opens once ${(collab.gate ?? 400).toLocaleString()} people across the Collab have completed the Jesus Following Index. ${(collab.completions ?? 0).toLocaleString()} so far. Until then there is nothing reliable to show.`
+              : "The numbers exist, but the Collab publishes the combined results only after checking them. Until then this stays empty instead of showing an early, unchecked figure.",
         };
 
   return (
@@ -121,7 +121,7 @@ function CollabTab({
             <span className="mt-auto text-[13px] font-semibold">n {n == null ? "—" : n.toLocaleString()}</span>
           </div>
           <div className="flex flex-col justify-center gap-1.5 rounded-2xl border border-dashed border-rule-2 bg-plate px-4 py-4 lg:col-span-4">
-            <span className="text-[15px] font-semibold">The same screen as your dashboard, read across everyone.</span>
+            <span className="text-[15px] font-semibold">The same screen as your dashboard, for everyone combined.</span>
             <span className="max-w-3xl text-[13.5px] leading-relaxed text-ink-2">
               No organization is named or broken out here. Overlay puts {org.name}&apos;s overall result on top of
               the pool, so you can see where you sit.

@@ -143,7 +143,7 @@ export function sheetRows(code: string, items: SheetItem[], enUi: Record<string,
   }
   for (const it of [...items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) {
     const ctx = [it.section, it.question_domain, it.tier !== "na" ? it.tier : null, it.scored ? "scored" : null].filter(Boolean).join(" · ");
-    rows.push([`item:${it.key}`, ctx, it.text?.en ?? "", item(it.key).text ?? it.text?.[code] ?? "", it.scored ? "A scored question: keep the meaning exact — a researcher checks this one." : ""]);
+    rows.push([`item:${it.key}`, ctx, it.text?.en ?? "", item(it.key).text ?? it.text?.[code] ?? "", it.scored ? "A scored question: keep the meaning exact. A researcher checks this one." : ""]);
     if (it.help?.en) rows.push([`help:${it.key}`, ctx + " · help", it.help.en, item(it.key).help ?? it.help?.[code] ?? "", ""]);
     for (const o of it.options ?? [])
       rows.push([`option:${it.key}:${o.value}`, `${it.key} · answer`, o.text?.en ?? "", item(it.key).options?.[String(o.value)] ?? o.text?.[code] ?? "", ""]);
@@ -192,7 +192,7 @@ export function surveyText(opts: {
   const ORG = "[your organization]";
   const out: string[] = [];
   const pct = Math.round(opts.coverage * 100);
-  out.push(`The Jesus Following Index — the survey in ${opts.name} (${code})`);
+  out.push(`The Jesus Following Index: the survey in ${opts.name} (${code})`);
   out.push(`Instrument ${opts.version} · stage: ${STAGES.find((s) => s.key === opts.stage)?.label ?? opts.stage} · ${pct}% translated${opts.date ? ` · exported ${opts.date}` : ""}`);
   if (code !== "en") out.push("Lines starting [EN] have no translation yet and show in English.");
   out.push("Respondent-facing text only. Every response is anonymous; no answer here is ever linked to a person.");
@@ -297,12 +297,12 @@ export function translationEmail(o: {
   const body = [
     "Hi,",
     "",
-    `I'm ${TRANSLATION_SENDER.name}, Collaboration Research Coordinator for the Next Gen Global Collab — a coalition of 30+ ministries working toward one goal: to see every young person have a real opportunity to follow Jesus by 2033.`,
+    `I'm ${TRANSLATION_SENDER.name}, Collaboration Research Coordinator for the Next Gen Global Collab, a group of 30+ ministries working toward one goal: to see every young person have a real opportunity to follow Jesus by 2033.`,
     "",
     `The Jesus Following Index is a short, anonymous survey (about ${o.minutes} minutes, on any phone) that helps ministries see where young people${o.ages ? ` aged ${o.ages}` : ""} are with Jesus. It only works if every question means the same thing in every language, so we're asking leaders we trust to help us get ${L} right. Would you be willing to help?`,
     "",
     "WHAT'S ATTACHED",
-    `${o.file} — a spreadsheet with one row for each piece of text in the survey (${o.lines} rows).`,
+    `${o.file}: a spreadsheet with one row for each piece of text in the survey (${o.lines} rows).`,
     o.stage === "live"
       ? `The "translation" column holds the ${L} text respondents see today. We'd value a fluent ${L} speaker reading every row and correcting anything that is wrong, unclear or unnatural.`
       : review
@@ -312,7 +312,7 @@ export function translationEmail(o: {
     "HOW IT WORKS",
     "1. Open the file in Excel, Google Sheets or Numbers.",
     `2. ${review ? "Check, and correct where needed," : "Fill in"} only the "translation" column. Leave the id, context and english columns exactly as they are.`,
-    "3. Keep anything in {curly brackets} or [square brackets] exactly as written — the survey fills these in or highlights them.",
+    "3. Keep anything in {curly brackets} or [square brackets] exactly as written. The survey fills these in or highlights them.",
     `4. Rows marked "scored" are measured questions. Keep their meaning as close to the English as you can, even if a freer wording sounds nicer. If a question doesn't carry across well, explain why in the "note" column.`,
     "5. Write the way the young people taking it would naturally speak: clear and everyday, not formal or churchy.",
     "6. Save the file as CSV, keeping its name, and reply to this email with it attached.",

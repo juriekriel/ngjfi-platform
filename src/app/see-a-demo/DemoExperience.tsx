@@ -116,7 +116,7 @@ export default function DemoExperience() {
           See the Jesus Following Index at work
         </h1>
         <p className="mt-4 max-w-measure text-[18px] leading-relaxed text-ink-2">
-          Pick the view that fits you — a ministry, a church or an organization. Then scroll through the whole dashboard: setting up your survey, inviting your young people and reading your results. At the end, see how everyone else&apos;s results look worldwide, for comparison.
+          Pick the view that fits you: a ministry, a church or an organization. Then scroll through the whole dashboard: setting up your survey, inviting your young people and reading your results. At the end, see how everyone else&apos;s results look worldwide, for comparison.
         </p>
         <div className="mt-5">
           <DataLabel kind="demo" />
@@ -281,7 +281,7 @@ function Season({ view }: { view: DemoView }) {
         </DemoFrame>
       </Step>
 
-      <Step n={4} title="You get to take the next step" lead="A starting point for your leaders' conversation, as informed by your results.">
+      <Step n={4} title="You get to take the next step" lead="A starting point for your leaders' conversation, based on your results.">
         <DemoFrame label="Demo reading">
           <ol className="grid gap-4 md:grid-cols-3">
             {reading.map((r, i) => (

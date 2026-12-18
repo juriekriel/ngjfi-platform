@@ -13,10 +13,10 @@ export function checkState(c: ReadinessCheck): "pass" | "info" | "fail" {
 
 /** The one-line headline. Only a blocking failure turns it red. */
 export function headline(r: { ready: boolean; checks: ReadinessCheck[] }): string {
-  if (!r.ready) return "Not ready yet — see the red items.";
+  if (!r.ready) return "Not ready yet. See the red items.";
   return r.checks.some((c) => checkState(c) === "info")
-    ? "Ready to pilot — the amber items are for information. Now confirm the list below by hand."
-    : "The database is ready — now confirm the list below by hand.";
+    ? "Ready to pilot. The amber items are for information. Now confirm the list below by hand."
+    : "The database is ready. Now confirm the list below by hand.";
 }
 
 /** A hand-confirmed item (0051): the things no database can see. */

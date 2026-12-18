@@ -66,7 +66,7 @@ export default function UnengagedMatrix({ data, scopeLine }: { data: UnengagedDa
           {data.n.toLocaleString()} of {data.floor.toLocaleString()} people not yet following needed to unlock
         </p>
         <p className="max-w-lg text-[14.5px] leading-relaxed text-ink-2">
-          The same floor the J12 holds. Below it an average risks pointing back to one or two real young people,
+          The same minimum as the J12. With fewer people, an average could point back to one or two young people,
           so only the count is shown. They already count in your completions.
         </p>
       </div>
@@ -77,7 +77,7 @@ export default function UnengagedMatrix({ data, scopeLine }: { data: UnengagedDa
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="max-w-xl text-[13.5px] leading-relaxed text-ink-2">
           For those who completed the Jesus Following Index but don&apos;t yet identify as following Jesus. Same 3 × 4 model and the
-          same maths as the J12 — never added to it, averaged with it or compared cell for cell as one score.
+          same math as the J12, but never added to it, averaged with it or treated as one score.
         </p>
         <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-violet">n {data.n.toLocaleString()}</span>
       </div>

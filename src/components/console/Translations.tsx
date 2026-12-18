@@ -179,7 +179,7 @@ export default function Translations() {
     const order = r.onSite ? chain(r.code, REGISTRY) : ["en"];
     return surveyText({
       code: r.onSite ? r.code : "en",
-      name: r.onSite ? r.name : `${r.name} — English source, not yet translated`,
+      name: r.onSite ? r.name : `${r.name} (English source, not yet translated)`,
       stage: r.stage,
       version: instrument.version,
       order,
@@ -217,14 +217,14 @@ export default function Translations() {
   function openInMail(r: Row) {
     download(csvName(r), csvFor(r), "text/csv;charset=utf-8");
     window.location.href = mailtoLink(mailTo, mailSubject, mailBody);
-    setMailNote(`${csvName(r)} downloaded — attach it to the email before you send.`);
+    setMailNote(`${csvName(r)} downloaded. Attach it to the email before you send.`);
   }
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(`Subject: ${mailSubject}\n\n${mailBody}`);
       setMailNote("Copied. Paste it into a new email and attach the CSV.");
     } catch {
-      setMailNote("Couldn't copy — select the text above and copy it by hand.");
+      setMailNote("Couldn't copy. Select the text above and copy it by hand.");
     }
   }
 
@@ -336,17 +336,17 @@ export default function Translations() {
           <summary className="cursor-pointer font-semibold text-ink">How this is worked out</summary>
           <div className="mt-2 max-w-measure space-y-2 text-[12.5px] leading-relaxed">
             <p>
-              <b className="text-ink">Under 30</b> — everyone aged 0–29 in each country where the language is spoken, times the share who speak
+              <b className="text-ink">Under 30</b>: everyone aged 0–29 in each country where the language is spoken, times the share who speak
               it (first or second language), added up across countries. A person who speaks two languages counts in both, so the column adds up
               to more than the world&apos;s young people.
             </p>
             <p>
-              <b className="text-ink">Accessible</b> — of those who can read it (this is a written survey), the share who are online, weighted by
+              <b className="text-ink">Accessible</b>: of those who can read it (this is a written survey), the share who are online, weighted by
               how open their country is to running a faith survey. Open uses the World Watch List bands:{" "}
               {REACH_DOC.open_factors.map((f) => `${f.band} × ${f.factor}`).join(", ")}. Hover a bar for the parts.
             </p>
             <p>
-              <b className="text-ink">Reachable</b> — under 30 × can read it × accessible. Priority is this number, highest first.
+              <b className="text-ink">Reachable</b>: under 30 × can read it × accessible. Priority is this number, highest first.
             </p>
             <div>
               <p className="font-semibold text-ink">Sources</p>
@@ -366,7 +366,7 @@ export default function Translations() {
               </p>
             </div>
             <p>
-              Estimates, for ordering work — not a count of anyone. They assume a language is spoken by the same share at every age, and the open
+              These are estimates to help set priorities, not a count of anyone. They assume a language is spoken by the same share at every age, and the open
               factor is a judgment for researchers to set, not a measure of where the Church should be.
             </p>
           </div>
@@ -510,10 +510,10 @@ export default function Translations() {
                           <p className="text-[13.5px] leading-relaxed text-ink-2">
                             A request from Ulrich to {r.stage === "translating" || r.stage === "live" ? "review" : "translate"} <b className="text-ink">{r.name}</b>. Edit it if you
                             like. <b className="text-ink">Open in mail app</b> downloads <span className="font-mono text-[12.5px]">{csvName(r)}</span> and opens
-                            the draft — attach the file before you send. Send it from Ulrich&apos;s account so replies reach him.
+                            the draft. Attach the file before you send. Send it from Ulrich&apos;s account so replies reach him.
                           </p>
                           <label className="block text-[12.5px] font-semibold text-ink">
-                            To <span className="font-normal text-muted">(optional — you can add it in your mail app)</span>
+                            To <span className="font-normal text-muted">(optional; you can add it in your mail app)</span>
                             <input
                               type="email"
                               value={mailTo}
@@ -594,7 +594,7 @@ export default function Translations() {
       <p className="max-w-measure text-[13px] leading-relaxed text-ink-2">
         The CSV is the translation sheet: translate the <i>translation</i> column, then import it with{" "}
         <code className="font-mono">node scripts/translation-sheet.mjs import &lt;code&gt; &lt;file&gt;</code>. For an aspirational language, add it to{" "}
-        <code className="font-mono">src/data/locales.json</code> first. A language moves stage only through a reviewed change — see{" "}
+        <code className="font-mono">src/data/locales.json</code> first. A language changes stage only through a reviewed change. See{" "}
         <code className="font-mono">docs/TRANSLATION.md</code>.
       </p>
     </div>

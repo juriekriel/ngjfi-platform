@@ -128,7 +128,7 @@ export default function RoomCards({
       setCopied(id);
       setTimeout(() => setCopied((c) => (c === id ? null : c)), 1600);
     } catch {
-      setErr("Couldn't copy — select the link text instead.");
+      setErr("Couldn't copy. Select the link text instead.");
     }
   }
 
@@ -396,7 +396,7 @@ function Modal({ label, onClose, children, wide = false }: { label: string; onCl
 function NeedsConsent({ on }: { on: boolean }) {
   return (
     <p className={`rounded-md border border-dashed px-2 py-1 text-[12.5px] leading-snug ${on ? "border-paper/40 text-paper/85" : "border-rule-2 text-ink-2"}`}>
-      Needs consent — the link and QR appear once your Org Administrator confirms it.
+      Needs consent. The link and QR code appear once your Org Administrator confirms it.
     </p>
   );
 }

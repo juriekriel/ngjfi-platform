@@ -72,7 +72,7 @@ export default function OrgTeam({ sb, orgSlug, orgName }: { sb: SupabaseClient; 
         ? `${to} is on your team, but the sign-in email didn't send (${sendErr}). They can sign in themselves at ${window.location.host}/${orgSlug}/dashboard with that address.`
         : attached
           ? `${to} has access now. We've emailed them a sign-in link.`
-          : `${to} is invited. We've emailed them a sign-in link — access starts the moment they use it.`,
+          : `${to} is invited. We've emailed them a sign-in link. Access starts when they use it.`,
     );
     load();
   }
@@ -219,7 +219,7 @@ export default function OrgTeam({ sb, orgSlug, orgName }: { sb: SupabaseClient; 
         <dl className="flex flex-col gap-2.5 text-[13.5px] leading-relaxed">
           <div>
             <dt className="font-semibold">Org Administrator · one</dt>
-            <dd className="text-ink-2">Everything coordinators can do, plus survey settings, consent, your look, and this team. Hand it over here — it&apos;s never left empty.</dd>
+            <dd className="text-ink-2">Everything coordinators can do, plus survey settings, consent, your look, and this team. Hand it over here. This role is never left empty.</dd>
           </div>
           <div>
             <dt className="font-semibold">Coordinator · up to {team.coordinator_limit ?? "any number in the sandbox"}</dt>
@@ -231,7 +231,7 @@ export default function OrgTeam({ sb, orgSlug, orgName }: { sb: SupabaseClient; 
           </div>
         </dl>
         <p className="text-[12.5px] leading-relaxed text-ink-2">
-          A coordinator signs in with the exact address you add — any address works, including a personal one. Every change
+          A coordinator signs in with the exact address you add. Any address works, including a personal one. Every change
           here is recorded.
         </p>
       </section>

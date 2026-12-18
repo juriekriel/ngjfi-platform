@@ -68,7 +68,7 @@ export default function CollabCompletion({ sb }: { sb: SupabaseClient | null }) 
       </table>
       <p className="mt-2 text-[12px] text-muted">
         Rates count only surveys started more than two days ago, and show once 10 have had time to finish. The attention
-        check is for researchers — organizations never see it.
+        check is for researchers. Organizations never see it.
       </p>
     </div>
   );

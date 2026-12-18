@@ -37,8 +37,8 @@ type Fieldable = {
 const AUTHORITY_GLOSS: Record<string, string> = {
   own_organisation: "your organization",
   network_delegated: "granted survey management",
-  administrator: "administrator — this will be logged",
-  collab: "Collab — this will be logged",
+  administrator: "administrator (this will be logged)",
+  collab: "Collab (this will be logged)",
 };
 
 export default function SurveyWizard({
@@ -114,14 +114,14 @@ export default function SurveyWizard({
       {step === 0 && (
         <div className="mt-5">
           <p className="max-w-measure text-[15.5px] leading-relaxed text-ink-2">
-            Every survey is owned by exactly one organization, so its responses can be counted
-            once and removed on request. Which organization is this one for?
+            Every survey belongs to one organization, so its responses are counted once and can be
+            removed on request. Which organization is this one for?
           </p>
           {orgs === null && <p className="mt-4 text-[15px] text-muted">Loading…</p>}
           {orgs?.length === 0 && (
             <p className="mt-4 max-w-measure text-[15px] leading-relaxed text-ink-2">
-              There is no organization you may field for yet. A network can field for a member
-              only once that member has granted it, and that consent defaults to off.
+              There is no organization you can run a survey for yet. A network can only run a survey
+              for a member once that member allows it. This is off by default.
             </p>
           )}
           {orgs && orgs.length > 0 && (
@@ -157,16 +157,16 @@ export default function SurveyWizard({
       {step === 1 && (
         <div className="mt-5">
           <p className="max-w-measure text-[15.5px] leading-relaxed text-ink-2">
-            The instrument version is fixed to the current published one, so your results stay
-            comparable with everyone else&apos;s. Choose how much of it to ask — each respondent only sees
-            the questions their answers lead to.
+            Every survey uses the current published version, so your results compare with everyone
+            else&apos;s. Choose how much of it to ask. Each person only sees the questions their answers
+            lead to.
           </p>
           <div className="mt-5 max-w-xl">
             <SurveyVersionPicker id="wizard-item-set" value={itemSet} onChange={(n) => setItemSet(n as typeof itemSet)} />
           </div>
           <p className="margin-note mt-4 border-l-2 border-rule pl-3">
-            Every version asks the twelve-cell grid the same way, so every result sits in the same
-            benchmark — no cell is ever empty because a shorter version was chosen.
+            Both versions ask the twelve core questions the same way, so results always compare, and
+            no cell is left empty by choosing the shorter one.
           </p>
         </div>
       )}
@@ -175,7 +175,7 @@ export default function SurveyWizard({
       {step === 2 && (
         <div className="mt-5">
           <p className="max-w-measure text-[15.5px] leading-relaxed text-ink-2">
-            One link for everyone you invite — camps, services, groups, social media. Make named
+            One link for everyone you invite: camps, services, groups, social media. Make named
             links later from the dashboard if you want to see where answers came from.
           </p>
           <div className="mt-5">
@@ -209,11 +209,11 @@ export default function SurveyWizard({
       {step === 3 && (
         <div className="mt-5">
           <p className="max-w-measure text-[15.5px] leading-relaxed text-ink-2">
-            Consent is handled by you, at the edge, because you are the one who knows these
-            families. Here is everything the Jesus Following Index stores about a respondent:
+            You handle consent, because you know these families. Here is everything the Jesus
+            Following Index stores about a respondent:
           </p>
           <Rows>
-            <Row label="Their answers" meta="bound to the instrument version" tone="good" />
+            <Row label="Their answers" meta="linked to the survey version" tone="good" />
             <Row label="An age band" meta="never a birthdate" tone="good" />
             <Row label="A country, and optionally a city" meta="coarse, never precise" tone="good" />
             <Row label="A name, email or phone number" meta="never asked" />
@@ -221,9 +221,9 @@ export default function SurveyWizard({
             <Row label="An under-13" meta="the survey ends at the age question and keeps nothing" />
           </Rows>
           <p className="margin-note mt-4 border-l-2 border-emerald pl-3">
-            Nothing on that list can identify a young person, which is what makes it safe to run
-            with 13-to-17s. Parental consent, where your context requires it, is yours to gather
-            before you hand out the link — we deliberately never hold it centrally.
+            Nothing on that list can identify a young person, which is why it is safe to run with
+            13-to-17-year-olds. Where parents&apos; consent is required, you gather it before you share
+            the link. We never store it.
           </p>
           <div className="mt-5 rounded-xl border border-rule bg-paper-deep p-4">
             {org && <ConsentAttestation sb={sb} orgSlug={org} onChange={() => consent.reload()} />}
@@ -247,13 +247,13 @@ export default function SurveyWizard({
             <Row label="Language" meta={REGISTRY.find((l) => l.code === locale)?.native ?? locale} />
             <Row
               label="Consent"
-              meta={consentDone ? "confirmed" : "not yet confirmed — the links will refuse answers until an organization admin confirms"}
+              meta={consentDone ? "confirmed" : "not yet confirmed. The link won't accept answers until an organization admin confirms"}
             />
           </Rows>
           {chosen && chosen.authority !== "own_organisation" && (
             <p className="margin-note mt-4 border-l-2 border-vermillion pl-3">
-              You are setting this up on behalf of another organization. That is allowed and it is
-              recorded — your name, the organization and the time go into the action log.
+              You are setting this up for another organization. That is allowed, and your name, the
+              organization and the time are recorded in the action log.
             </p>
           )}
         </div>
@@ -271,9 +271,9 @@ export default function SurveyWizard({
             </ul>
           )}
           <p className="margin-note mt-4 border-l-2 border-emerald pl-3">
-            Your own results appear the moment the first person finishes. A benchmark for your
-            country appears once enough people there have completed the Jesus Following Index — until then the
-            dashboard says so, rather than showing you a number it cannot stand behind.
+            Your own results appear once enough people finish. A comparison with your country
+            appears once enough people there have completed the Jesus Following Index. Until then, the dashboard
+            tells you it is waiting instead of showing an unreliable number.
           </p>
         </div>
       )}

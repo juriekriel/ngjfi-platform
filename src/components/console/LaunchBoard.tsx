@@ -165,7 +165,7 @@ export default function LaunchBoard({
         })}
       </ul>
       <p className="text-[12.5px] text-muted">
-        Each checklist is read from the platform itself — sign-in, consent, countries confirmed, test runs, completions (counts only). Only the
+        Each checklist comes from the platform itself: sign-in, consent, countries confirmed, test runs and completions (counts only). Only the
         launch plan is typed by you.
       </p>
     </div>
@@ -370,7 +370,7 @@ function PlanForm({ sb, o, onSaved }: { sb: SupabaseClient | null; o: LaunchOrg;
         </button>
         {note && <span className={`text-[13px] ${note === "Saved." ? "text-ink-2" : "text-vermillion"}`} role="status">{note}</span>}
       </div>
-      <p className="mt-2 text-[12px] text-muted">Staff planning only — never anything about a young person.</p>
+      <p className="mt-2 text-[12px] text-muted">Staff planning only. Never anything about a young person.</p>
     </section>
   );
 }
@@ -417,7 +417,7 @@ function BallRolling({ sb, o, template, onSent }: { sb: SupabaseClient | null; o
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
-      setNote("Couldn't copy — select the text instead.");
+      setNote("Couldn't copy. Select the text instead.");
     }
   }
 

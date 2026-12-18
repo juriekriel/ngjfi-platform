@@ -38,9 +38,9 @@ export function consultContext(v: ConsultView): ConsultContext {
     v.view === "heatmap"
       ? `Heat map, ${v.tierLabel}`
       : v.view === "insights"
-        ? "Insights — reach, languages and locality conversion"
+        ? "Insights: reach, languages and repeat participation by place"
         : v.view === "unengaged"
-          ? "Unengaged matrix — those not yet following, scored apart from the J12"
+          ? "Unengaged matrix: those not yet following, scored separately from the J12"
         : `J12 matrix${v.overlay ? (v.tab === "collab" ? `, ${v.orgName} overlay on` : ", Collab overlay on") : ""}`;
   const ctx: ConsultContext = {
     tab: v.tab,

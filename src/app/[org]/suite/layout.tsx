@@ -4,7 +4,7 @@
  * platform administrators only, until an organisation is invited.
  */
 export const metadata = {
-  title: "Ministry Suite — The Jesus Following Index",
+  title: "Ministry Suite · The Jesus Following Index",
   robots: { index: false, follow: false },
 };
 
