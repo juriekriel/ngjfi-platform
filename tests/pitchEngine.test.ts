@@ -48,3 +48,14 @@ test("the route asks the database who may use it, and keeps the key server-side"
   const ui = readFileSync("src/app/build/pitch/PitchEngine.tsx", "utf8");
   assert.ok(!/ANTHROPIC_API_KEY\b(?!<)/.test(ui.replace(/<code>ANTHROPIC_API_KEY<\/code>/, "")), "the key never appears in client code");
 });
+
+test("a failed model call names the cause an administrator can fix", async () => {
+  const { modelFailureMessage } = await import("../src/lib/pitchEngine.ts");
+  const err = (type: string, message: string) => JSON.stringify({ type: "error", error: { type, message } });
+  assert.match(modelFailureMessage(401, err("authentication_error", "invalid x-api-key")), /API key was rejected[\s\S]*invalid x-api-key/);
+  assert.match(modelFailureMessage(400, err("invalid_request_error", "Your credit balance is too low to access the Anthropic API.")), /out of credit/);
+  assert.match(modelFailureMessage(404, err("not_found_error", "model: claude-x")), /PITCH_MODEL/);
+  assert.match(modelFailureMessage(403, err("permission_error", "no")), /isn't allowed/);
+  assert.match(modelFailureMessage(429, err("rate_limit_error", "slow down")), /busy/);
+  assert.match(modelFailureMessage(500, "not json"), /status 500[\s\S]*not json/);
+});

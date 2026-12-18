@@ -18,7 +18,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { AGE_RANGE, WELCOME_MINUTES, instrument } from "@/lib/instrument";
-import { cleanRequest, parsePitch, systemPrompt, unexpectedNumbers, userPrompt, type PitchFacts } from "@/lib/pitchEngine";
+import { cleanRequest, modelFailureMessage, parsePitch, systemPrompt, unexpectedNumbers, userPrompt, type PitchFacts } from "@/lib/pitchEngine";
 import world from "@/data/languages.world.json";
 
 export const dynamic = "force-dynamic";
@@ -85,7 +85,7 @@ export async function POST(req: Request) {
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
     console.error("pitch engine: model call failed", res.status, detail.slice(0, 300));
-    return NextResponse.json({ error: res.status === 429 ? "The model is busy. Try again in a minute." : "The model couldn't write a pitch just now. Try again." }, { status: 502 });
+    return NextResponse.json({ error: modelFailureMessage(res.status, detail) }, { status: 502 });
   }
   const out = (await res.json()) as { content?: { type: string; text?: string }[] };
   const text = (out.content ?? []).filter((c) => c.type === "text").map((c) => c.text ?? "").join("");

@@ -174,3 +174,35 @@ export function unexpectedNumbers(p: Pitch, f: PitchFacts): string[] {
   const found = (text.match(/\d+(?:[.,]\d+)?%?/g) ?? []).filter((n) => !allowed.has(n.replace(/%$/, "")));
   return [...new Set(found)];
 }
+
+/**
+ * When the model call fails, say why in words an administrator can act on.
+ * The route is for administrators and the Collab only, so naming the cause is
+ * safe; the API key itself never appears (Anthropic's error text doesn't carry
+ * it, and nothing here reads it). Without this the page said only "couldn't
+ * write a pitch", and the reason sat in Netlify's function log.
+ */
+export function modelFailureMessage(status: number, body: string): string {
+  let type = "";
+  let detail = "";
+  try {
+    const j = JSON.parse(body) as { error?: { type?: string; message?: string } };
+    type = j.error?.type ?? "";
+    detail = (j.error?.message ?? "").slice(0, 200);
+  } catch {
+    detail = body.slice(0, 200);
+  }
+  const low = detail.toLowerCase();
+  const tail = detail ? ` (Anthropic: "${detail}")` : "";
+  if (status === 401 || type === "authentication_error")
+    return "The Anthropic API key was rejected. Check ANTHROPIC_API_KEY in Netlify's environment variables, then redeploy." + tail;
+  if (low.includes("credit balance") || type === "billing_error")
+    return "The Anthropic account is out of credit. Add credit under Billing at console.anthropic.com." + tail;
+  if (status === 403 || type === "permission_error")
+    return "The Anthropic API key isn't allowed to use this model." + tail;
+  if (status === 404 || type === "not_found_error")
+    return "The model name wasn't found. Remove PITCH_MODEL in Netlify to use the default." + tail;
+  if (status === 429 || type === "rate_limit_error") return "The model is busy. Try again in a minute.";
+  if (status === 529 || type === "overloaded_error") return "Anthropic is overloaded right now. Try again in a few minutes.";
+  return `The model couldn't write a pitch (status ${status}).` + tail;
+}
